@@ -1,7 +1,7 @@
-
 import { Request, Response, NextFunction } from "express";
 import supabase from "../lib/supabase";
 import prisma from "../lib/prisma";
+import { verifyPhoneOtpToken } from "../utils/phoneOtpToken";
 
 const authenticate = async (
     req: Request,
@@ -27,19 +27,36 @@ const authenticate = async (
             });
         }
 
-        const { data, error } = await supabase.auth.getUser(token);
+        let userId: string;
+        let authUser: any;
 
-        if (error || !data.user) {
-            return res.status(401).json({
-                success: false,
-                message: "Invalid or expired authentication token.",
-            });
+        try {
+            const payload = verifyPhoneOtpToken(token);
+
+            if (payload.authMethod !== "PHONE_OTP") {
+                throw new Error("Invalid token type.");
+            }
+
+            userId = payload.userId;
+            authUser = { id: userId };
+            res.locals.authMethod = "PHONE_OTP";
+        } catch {
+            const { data, error } = await supabase.auth.getUser(token);
+
+            if (error || !data.user) {
+                return res.status(401).json({
+                    success: false,
+                    message: "Invalid or expired authentication token.",
+                });
+            }
+
+            userId = data.user.id;
+            authUser = data.user;
+            res.locals.authMethod = "SUPABASE";
         }
 
         const user = await prisma.user.findUnique({
-            where: {
-                id: data.user.id,
-            },
+            where: { id: userId },
             select: {
                 id: true,
                 name: true,
@@ -56,12 +73,12 @@ const authenticate = async (
             });
         }
 
-        res.locals.user = data.user;
+        res.locals.user = authUser;
         res.locals.profile = user;
         res.locals.userRole = user.role;
         res.locals.accessToken = token;
 
-        next();
+        return next();
     } catch (error) {
         console.error("AUTHENTICATION ERROR:", error);
 

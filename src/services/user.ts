@@ -41,20 +41,24 @@ router.post("/register", async (req: Request, res: Response) => {
 
         const normalizedEmail = email.trim().toLowerCase();
         // const normalizedPhone = phone.trim();
+
         const rawPhone = phone.trim();
 
         let normalizedPhone = rawPhone;
 
         if (/^01[3-9]\d{8}$/.test(rawPhone)) {
+            // Bangladesh local number
             normalizedPhone = `+88${rawPhone}`;
-        } else if (/^\+8801[3-9]\d{8}$/.test(rawPhone)) {
+        } else if (/^\+[1-9]\d{7,14}$/.test(rawPhone)) {
+            // International number: keep unchanged
             normalizedPhone = rawPhone;
         } else {
             return res.status(400).json({
                 success: false,
-                message: "Please provide a valid Bangladeshi phone number.",
+                message: "Please provide a valid international phone number.",
             });
         }
+
         // Email validation
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 

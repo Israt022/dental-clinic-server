@@ -1,4 +1,3 @@
-
 import { Request, Response, Router } from "express";
 import supabase from "../lib/supabase";
 import prisma from "../lib/prisma";
@@ -6,6 +5,8 @@ import authenticate from "../middleware/auth";
 import createAuditLog from "./audit";
 import { createClient } from "@supabase/supabase-js";
 import authorize from "../middleware/authorize";
+import { randomInt, createHash, timingSafeEqual } from "crypto";
+import { createPhoneOtpToken } from "../utils/phoneOtpToken";
 
 const router = Router();
 
@@ -113,129 +114,167 @@ router.post("/login", async (req: Request, res: Response) => {
 });
 
 
-// Patient - Send SMS OTP
+
+const normalizePhone = (phone: unknown): string | null => {
+    if (typeof phone !== "string") return null;
+
+    const normalized = phone.trim();
+
+    return /^\+[1-9]\d{7,14}$/.test(normalized)
+        ? normalized
+        : null;
+};
+
+const hashOtp = (phone: string, otp: string) =>
+    createHash("sha256")
+        .update(`${phone}:${otp}`)
+        .digest("hex");
+
+// Patient - Send Backend Generated OTP
 router.post("/otp/send", async (req: Request, res: Response) => {
     try {
-        const { phone } = req.body;
+        const phone = normalizePhone(req.body.phone);
 
-        if (typeof phone !== "string") {
+        if (!phone) {
             return res.status(400).json({
                 success: false,
-                message: "Please provide a valid phone number.",
+                message: "Enter a valid international phone number.",
             });
         }
 
-        const rawPhone = phone.trim();
-
-        let normalizedPhone = rawPhone;
-
-        if (/^01[3-9]\d{8}$/.test(rawPhone)) {
-            normalizedPhone = `+88${rawPhone}`;
-        } else if (/^\+8801[3-9]\d{8}$/.test(rawPhone)) {
-            normalizedPhone = rawPhone;
-        } else {
-            return res.status(400).json({
-                success: false,
-                message: "Please provide a valid Bangladeshi phone number.",
-            });
-        }
-
-        // Check whether this phone belongs to an existing patient
         const patient = await prisma.user.findFirst({
-            where: {
-                phone: normalizedPhone,
-                role: "Patient",
-            },
-            select: {
-                id: true,
-            },
+            where: { phone, role: "Patient" },
+            select: { id: true },
         });
 
-        // Keep the response generic to avoid revealing registered numbers
         if (!patient) {
             return res.status(200).json({
                 success: true,
-                message:
-                    "If this number is registered, an OTP will be sent.",
+                message: "If this number is registered, an OTP will be available.",
             });
         }
 
-        // Send OTP without creating a new Supabase Auth user
-        const { error } = await supabase.auth.signInWithOtp({
-            phone: normalizedPhone,
-            options: {
-                shouldCreateUser: false,
+        const now = new Date();
+
+        // Remove previous unused OTPs for this phone
+        await prisma.otpVerification.deleteMany({
+            where: {
+                phone,
+                purpose: "LOGIN",
+                consumedAt: null,
             },
         });
 
-        if (error) {
-            console.error("SUPABASE OTP ERROR:", error.message);
+        const otp = randomInt(100000, 1000000).toString();
 
-            return res.status(400).json({
-                success: false,
-                message: "Unable to send OTP. Please try again.",
-            });
+        await prisma.otpVerification.create({
+            data: {
+                phone,
+                codeHash: hashOtp(phone, otp),
+                purpose: "LOGIN",
+                expiresAt: new Date(now.getTime() + 5 * 60 * 1000),
+            },
+        });
+
+        // Development only: show OTP in backend terminal
+        if (process.env.NODE_ENV !== "production") {
+            console.log(`[DEV OTP] ${phone}: ${otp}`);
         }
 
         return res.status(200).json({
             success: true,
-            message: "OTP sent successfully.",
+            message: "If this number is registered, an OTP will be available.",
         });
     } catch (error) {
         console.error("OTP SEND ERROR:", error);
 
         return res.status(500).json({
             success: false,
-            message: "Failed to send OTP.",
+            message: "Failed to generate OTP.",
         });
     }
 });
 
 
-
-// Patient - Verify SMS OTP
+// Patient - Verify Backend Generated OTP
 router.post("/otp/verify", async (req: Request, res: Response) => {
     try {
-        const { phone, token } = req.body;
+        const phone = normalizePhone(req.body.phone);
+        const { token } = req.body;
 
-        if (
-            typeof phone !== "string" ||
-            !/^\+?[0-9]{10,15}$/.test(phone.trim())
-        ) {
+        if (!phone) {
             return res.status(400).json({
                 success: false,
-                message: "Please provide a valid phone number.",
+                message: "Invalid phone number.",
             });
         }
 
-        if (
-            typeof token !== "string" ||
-            !/^[0-9]{6}$/.test(token.trim())
-        ) {
+        if (typeof token !== "string" || !/^\d{6}$/.test(token.trim())) {
             return res.status(400).json({
                 success: false,
-                message: "Please provide a valid 6-digit OTP.",
+                message: "Enter a valid 6-digit OTP.",
             });
         }
 
-        const normalizedPhone = phone.trim();
-
-        const { data, error } = await supabase.auth.verifyOtp({
-            phone: normalizedPhone,
-            token: token.trim(),
-            type: "sms",
+        const otpRecord = await prisma.otpVerification.findFirst({
+            where: {
+                phone,
+                purpose: "LOGIN",
+                consumedAt: null,
+                expiresAt: { gt: new Date() },
+                attempts: { lt: 5 },
+            },
+            orderBy: { createdAt: "desc" },
         });
 
-        if (error || !data.user || !data.session) {
+        if (!otpRecord) {
             return res.status(401).json({
                 success: false,
                 message: "Invalid or expired OTP.",
             });
         }
 
-        const user = await prisma.user.findUnique({
+        const submittedHash = Buffer.from(hashOtp(phone, token.trim()), "hex");
+        const savedHash = Buffer.from(otpRecord.codeHash, "hex");
+
+        const isValid =
+            submittedHash.length === savedHash.length &&
+            timingSafeEqual(submittedHash, savedHash);
+
+        if (!isValid) {
+            await prisma.otpVerification.update({
+                where: { id: otpRecord.id },
+                data: { attempts: { increment: 1 } },
+            });
+
+            return res.status(401).json({
+                success: false,
+                message: "Invalid or expired OTP.",
+            });
+        }
+
+        // Consume OTP only once
+        const consumed = await prisma.otpVerification.updateMany({
             where: {
-                id: data.user.id,
+                id: otpRecord.id,
+                consumedAt: null,
+                attempts: { lt: 5 },
+                expiresAt: { gt: new Date() },
+            },
+            data: { consumedAt: new Date() },
+        });
+
+        if (consumed.count !== 1) {
+            return res.status(401).json({
+                success: false,
+                message: "OTP has already been used or expired.",
+            });
+        }
+
+        const user = await prisma.user.findFirst({
+            where: {
+                phone,
+                role: "Patient",
             },
             select: {
                 id: true,
@@ -246,19 +285,14 @@ router.post("/otp/verify", async (req: Request, res: Response) => {
             },
         });
 
-        if (
-            !user ||
-            user.role !== "Patient" ||
-            user.phone !== normalizedPhone
-        ) {
-            // Do not leave an authenticated session for an invalid profile
-            await supabase.auth.signOut({ scope: "local" });
-
+        if (!user) {
             return res.status(403).json({
                 success: false,
                 message: "Patient profile not found.",
             });
         }
+
+        const accessToken = createPhoneOtpToken(user.id);
 
         await createAuditLog({
             req,
@@ -268,10 +302,12 @@ router.post("/otp/verify", async (req: Request, res: Response) => {
 
         return res.status(200).json({
             success: true,
-            message: "OTP verification successful.",
+            message: "Phone OTP login successful.",
             data: {
                 user,
-                session: data.session,
+                accessToken,
+                tokenType: "Bearer",
+                expiresIn: 86400,
             },
         });
     } catch (error) {
@@ -283,6 +319,7 @@ router.post("/otp/verify", async (req: Request, res: Response) => {
         });
     }
 });
+
 
 
 // Patient - Send Phone Verification OTP

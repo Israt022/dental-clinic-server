@@ -55,6 +55,11 @@ export type MedicalIntake = Prisma.MedicalIntakeModel
  */
 export type Appointment = Prisma.AppointmentModel
 /**
+ * Model OtpVerification
+ * 
+ */
+export type OtpVerification = Prisma.OtpVerificationModel
+/**
  * Model AuditLog
  * 
  */

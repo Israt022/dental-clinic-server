@@ -74,6 +74,21 @@ model Appointment {
   @@map("appointments")
 }
 
+model OtpVerification {
+  id          String    @id @default(uuid())
+  phone       String
+  codeHash    String
+  purpose     String    @default("LOGIN")
+  expiresAt   DateTime
+  attempts    Int       @default(0)
+  consumedAt  DateTime?
+  createdAt   DateTime  @default(now())
+
+  @@index([phone, purpose, createdAt])
+  @@map("otp_verifications")
+}
+
+
 model AuditLog {
   id        String   @id @default(uuid())
   userId    String?

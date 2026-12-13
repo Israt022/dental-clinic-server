@@ -6,7 +6,7 @@ const supabasePublishableKey = process.env.SUPABASE_PUBLISHABLE_KEY;
 if (!supabaseUrl || !supabasePublishableKey) {
     throw new Error("Supabase environment variables are missing!");
 }
-
+console.log("SUPABASE URL:", supabaseUrl);
 const supabase = createClient(
     supabaseUrl,
     supabasePublishableKey,

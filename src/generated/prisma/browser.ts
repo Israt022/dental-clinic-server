@@ -23,7 +23,17 @@ export * from './enums';
  */
 export type User = Prisma.UserModel
 /**
+ * Model MedicalIntake
+ * 
+ */
+export type MedicalIntake = Prisma.MedicalIntakeModel
+/**
  * Model Appointment
  * 
  */
 export type Appointment = Prisma.AppointmentModel
+/**
+ * Model AuditLog
+ * 
+ */
+export type AuditLog = Prisma.AuditLogModel

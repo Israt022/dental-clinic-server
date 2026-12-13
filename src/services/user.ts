@@ -1,42 +1,202 @@
 
 import { Request, Response, Router } from "express";
 import prisma from "../lib/prisma";
-import bcrypt from "bcryptjs";
+import supabase from "../lib/supabase";
 
 const router = Router();
 
-// POST - Create User
-router.post("/", async (req: Request, res: Response) => {
+
+// POST - Patient Registration
+router.post("/register", async (req: Request, res: Response) => {
     try {
-        const { name, email, password, role } = req.body;
+        const {
+            name,
+            email,
+            phone,
+            password,
+            dateOfBirth,
+            gender,
+            drugAllergies,
+            hasBloodPressure,
+            hasDiabetes,
+            isPregnant,
+            currentMedications,
+            privacyConsent,
+        } = req.body;
 
-        if (!name || !email || !password || !role) {
+        // Required fields
+        if (
+            !name?.trim() ||
+            !email?.trim() ||
+            !phone?.trim() ||
+            !password ||
+            !dateOfBirth ||
+            !gender
+        ) {
             return res.status(400).json({
                 success: false,
-                message: "Name, email, password, and role are required",
+                message: "Please provide all required personal information.",
             });
         }
 
-        if (!["Patient", "Dentist", "Admin"].includes(role)) {
+        const normalizedEmail = email.trim().toLowerCase();
+        // const normalizedPhone = phone.trim();
+        const rawPhone = phone.trim();
+
+        let normalizedPhone = rawPhone;
+
+        if (/^01[3-9]\d{8}$/.test(rawPhone)) {
+            normalizedPhone = `+88${rawPhone}`;
+        } else if (/^\+8801[3-9]\d{8}$/.test(rawPhone)) {
+            normalizedPhone = rawPhone;
+        } else {
             return res.status(400).json({
                 success: false,
-                message: "Invalid user role",
+                message: "Please provide a valid Bangladeshi phone number.",
+            });
+        }
+        // Email validation
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailRegex.test(normalizedEmail)) {
+            return res.status(400).json({
+                success: false,
+                message: "Please provide a valid email address.",
             });
         }
 
-        const hashedPassword = await bcrypt.hash(password, 10);
+        // Password validation
+        if (password.length < 8) {
+            return res.status(400).json({
+                success: false,
+                message: "Password must be at least 8 characters.",
+            });
+        }
 
+        // Phone validation
+        // if (!/^\+?[0-9]{10,15}$/.test(normalizedPhone)) {
+        //     return res.status(400).json({
+        //         success: false,
+        //         message: "Please provide a valid phone number.",
+        //     });
+        // }
+
+        // Gender validation
+        const validGenders = [
+            "Male",
+            "Female",
+            "Other",
+            "PreferNotToSay",
+        ];
+
+        if (!validGenders.includes(gender)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid gender value.",
+            });
+        }
+
+        // Date of birth validation
+        const dob = new Date(dateOfBirth);
+
+        if (
+            Number.isNaN(dob.getTime()) ||
+            dob >= new Date()
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "Please provide a valid date of birth.",
+            });
+        }
+
+        // Privacy consent
+        if (privacyConsent !== true) {
+            return res.status(400).json({
+                success: false,
+                message: "Privacy consent is required.",
+            });
+        }
+
+        // Medical intake validation
+        if (
+            typeof hasBloodPressure !== "boolean" ||
+            typeof hasDiabetes !== "boolean" ||
+            (isPregnant !== null && typeof isPregnant !== "boolean")
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid medical intake information.",
+            });
+        }
+
+        // Check existing Prisma profile
+        const existingUser = await prisma.user.findFirst({
+            where: {
+                OR: [
+                    { email: normalizedEmail },
+                    { phone: normalizedPhone },
+                ],
+            },
+            select: {
+                email: true,
+                phone: true,
+            },
+        });
+
+        if (existingUser) {
+            return res.status(409).json({
+                success: false,
+                message: "An account with this email or phone already exists.",
+            });
+        }
+
+        // Create Supabase Auth account
+        const { data, error } = await supabase.auth.signUp({
+            email: normalizedEmail,
+            password,
+            options: {
+                data: {
+                    name: name.trim(),
+                    phone: normalizedPhone,
+                },
+            },
+        });
+
+        if (error || !data.user) {
+            return res.status(400).json({
+                success: false,
+                message: error?.message || "Registration failed.",
+            });
+        }
+
+        // Create Prisma profile and medical intake
         const user = await prisma.user.create({
             data: {
-                name,
-                email,
-                password: hashedPassword,
-                role,
+                id: data.user.id,
+                name: name.trim(),
+                email: normalizedEmail,
+                phone: normalizedPhone,
+                dateOfBirth: dob,
+                gender,
+                role: "Patient",
+                medicalIntake: {
+                    create: {
+                        drugAllergies: drugAllergies?.trim() || null,
+                        hasBloodPressure,
+                        hasDiabetes,
+                        isPregnant: isPregnant ?? null,
+                        currentMedications:
+                            currentMedications?.trim() || null,
+                        privacyConsent: true,
+                        consentedAt: new Date(),
+                    },
+                },
             },
             select: {
                 id: true,
                 name: true,
                 email: true,
+                phone: true,
                 role: true,
                 createdAt: true,
             },
@@ -44,50 +204,22 @@ router.post("/", async (req: Request, res: Response) => {
 
         return res.status(201).json({
             success: true,
-            message: "User created successfully!",
-            data: user,
-        });
-
-    } catch (error) {
-        console.error("CREATE USER ERROR:", error);
-
-        return res.status(500).json({
-            success: false,
-            message: "Failed to create user!",
-            error: error instanceof Error ? error.message : String(error),
-        });
-    }
-});
-
-
-// GET - All Users
-router.get("/", async (req: Request, res: Response) => {
-    try {
-        const users = await prisma.user.findMany({
-            select: {
-                id: true,
-                name: true,
-                email: true,
-                phone: true,
-                avatar: true,
-                role: true,
-                createdAt: true,
+            message: "Patient registered successfully.",
+            data: {
+                user,
+                requiresEmailVerification: !data.session,
             },
         });
 
-        return res.status(200).json({
-            success: true,
-            message: "Users retrieved successfully!",
-            data: users,
-        });
-
     } catch (error) {
+        console.error("PATIENT REGISTRATION ERROR:", error);
+
         return res.status(500).json({
             success: false,
-            message: "Failed to retrieve users!",
-            error: error instanceof Error ? error.message : String(error),
+            message: "Patient registration failed.",
         });
     }
 });
+
 
 export default router;

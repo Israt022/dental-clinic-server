@@ -12,10 +12,21 @@
 export const UserRole = {
   Patient: 'Patient',
   Dentist: 'Dentist',
-  Admin: 'Admin'
+  Receptionist: 'Receptionist',
+  ClinicAdmin: 'ClinicAdmin'
 } as const
 
 export type UserRole = (typeof UserRole)[keyof typeof UserRole]
+
+
+export const Gender = {
+  Male: 'Male',
+  Female: 'Female',
+  Other: 'Other',
+  PreferNotToSay: 'PreferNotToSay'
+} as const
+
+export type Gender = (typeof Gender)[keyof typeof Gender]
 
 
 export const AppointmentStatus = {

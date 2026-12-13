@@ -13,16 +13,19 @@ datasource db {
 }
 
 model User {
-  id       String   @id @default(uuid())
-  name     String
-  email    String   @unique
-  password String
-  phone    String?
-  avatar   String?
-  role     UserRole @default(Patient)
+  id          String    @id
+  name        String
+  email       String?   @unique
+  phone       String?   @unique
+  avatar      String?
+  role        UserRole  @default(Patient)
+  dateOfBirth DateTime?
+  gender      Gender?
 
   patientAppointments Appointment[] @relation("PatientAppointments")
   dentistAppointments Appointment[] @relation("DentistAppointments")
+
+  medicalIntake MedicalIntake?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -31,10 +34,23 @@ model User {
   @@map("users")
 }
 
-enum UserRole {
-  Patient
-  Dentist
-  Admin
+model MedicalIntake {
+  id                 String    @id @default(uuid())
+  userId             String    @unique
+  drugAllergies      String?
+  hasBloodPressure   Boolean   @default(false)
+  hasDiabetes        Boolean   @default(false)
+  isPregnant         Boolean?
+  currentMedications String?
+  privacyConsent     Boolean   @default(false)
+  consentedAt        DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("medical_intakes")
 }
 
 model Appointment {
@@ -56,6 +72,32 @@ model Appointment {
   @@index([patientId])
   @@index([dentistId, appointmentDate])
   @@map("appointments")
+}
+
+model AuditLog {
+  id        String   @id @default(uuid())
+  userId    String?
+  action    String
+  ipAddress String?
+  device    String?
+  createdAt DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@map("audit_logs")
+}
+
+enum UserRole {
+  Patient
+  Dentist
+  Receptionist
+  ClinicAdmin
+}
+
+enum Gender {
+  Male
+  Female
+  Other
+  PreferNotToSay
 }
 
 enum AppointmentStatus {

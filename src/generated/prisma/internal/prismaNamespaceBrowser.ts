@@ -52,7 +52,9 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   User: 'User',
-  Appointment: 'Appointment'
+  MedicalIntake: 'MedicalIntake',
+  Appointment: 'Appointment',
+  AuditLog: 'AuditLog'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -75,15 +77,33 @@ export const UserScalarFieldEnum = {
   id: 'id',
   name: 'name',
   email: 'email',
-  password: 'password',
   phone: 'phone',
   avatar: 'avatar',
   role: 'role',
+  dateOfBirth: 'dateOfBirth',
+  gender: 'gender',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const MedicalIntakeScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  drugAllergies: 'drugAllergies',
+  hasBloodPressure: 'hasBloodPressure',
+  hasDiabetes: 'hasDiabetes',
+  isPregnant: 'isPregnant',
+  currentMedications: 'currentMedications',
+  privacyConsent: 'privacyConsent',
+  consentedAt: 'consentedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MedicalIntakeScalarFieldEnum = (typeof MedicalIntakeScalarFieldEnum)[keyof typeof MedicalIntakeScalarFieldEnum]
 
 
 export const AppointmentScalarFieldEnum = {
@@ -98,6 +118,18 @@ export const AppointmentScalarFieldEnum = {
 } as const
 
 export type AppointmentScalarFieldEnum = (typeof AppointmentScalarFieldEnum)[keyof typeof AppointmentScalarFieldEnum]
+
+
+export const AuditLogScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  action: 'action',
+  ipAddress: 'ipAddress',
+  device: 'device',
+  createdAt: 'createdAt'
+} as const
+
+export type AuditLogScalarFieldEnum = (typeof AuditLogScalarFieldEnum)[keyof typeof AuditLogScalarFieldEnum]
 
 
 export const SortOrder = {

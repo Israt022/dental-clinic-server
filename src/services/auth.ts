@@ -301,8 +301,15 @@ router.post("/otp/verify", async (req: Request, res: Response) => {
                 patientId: user.id,
             },
         });
-        const accessToken = createPhoneOtpToken(user.id);
+        const { accessToken, jti } = createPhoneOtpToken(user.id);
 
+        await prisma.phoneOtpSession.create({
+            data: {
+                userId: user.id,
+                jti,
+                expiresAt: new Date(Date.now() + 24 * 60 * 60 * 1000),
+            },
+        });
         await createAuditLog({
             req,
             action: "PATIENT_OTP_LOGIN",
@@ -561,145 +568,94 @@ router.post("/forgot-password", async (req: Request, res: Response) => {
 
 
 // Reset Password - Recovery Session Only
-router.post(
-    "/reset-password",
-    authenticate,
-    async (req: Request, res: Response) => {
-        try {
-            // Reject custom phone OTP and other non-Supabase sessions.
-            if (res.locals.authMethod !== "SUPABASE") {
-                return res.status(403).json({
-                    success: false,
-                    message: "A valid password recovery session is required.",
-                });
-            }
+// router.post(
+//     "/reset-password/complete",
+//     authenticate,
+//     async (req: Request, res: Response) => {
+//         try {
+//             if (res.locals.authMethod !== "SUPABASE") {
+//                 return res.status(403).json({
+//                     success: false,
+//                     message: "A valid Supabase session is required.",
+//                 });
+//             }
 
-            const accessToken = res.locals.accessToken;
+//             const accessToken = res.locals.accessToken;
 
-            if (!accessToken) {
-                return res.status(401).json({
-                    success: false,
-                    message: "Authentication token is required.",
-                });
-            }
+//             if (!accessToken) {
+//                 return res.status(401).json({
+//                     success: false,
+//                     message: "Authentication required.",
+//                 });
+//             }
 
-            // Verify the JWT and inspect its signed claims.
-            const { data, error: claimsError } =
-                await supabase.auth.getClaims(accessToken);
+//             const { data, error: claimsError } =
+//                 await supabase.auth.getClaims(accessToken);
 
-            if (claimsError || !data?.claims) {
-                return res.status(401).json({
-                    success: false,
-                    message: "Unable to verify recovery session.",
-                });
-            }
+//             if (claimsError || !data?.claims) {
+//                 return res.status(401).json({
+//                     success: false,
+//                     message: "Invalid authentication session.",
+//                 });
+//             }
 
-            const claims = data.claims as Record<string, unknown>;
+//             const claims = data.claims as Record<string, unknown>;
 
-            console.log(
-                "PASSWORD RESET AMR:",
-                JSON.stringify(claims.amr)
-            );
+//             if (claims.sub !== res.locals.profile.id) {
+//                 return res.status(403).json({
+//                     success: false,
+//                     message: "User verification failed.",
+//                 });
+//             }
 
-            // Ensure the verified token belongs to the authenticated profile.
-            if (claims.sub !== res.locals.profile.id) {
-                return res.status(403).json({
-                    success: false,
-                    message: "Recovery session does not match the user.",
-                });
-            }
+//             if (res.locals.profile.role !== "Patient") {
+//                 return res.status(403).json({
+//                     success: false,
+//                     message: "Only patients can use this recovery flow.",
+//                 });
+//             }
 
-            // Only allow a token issued through account recovery.
-            const amr = claims.amr;
+//             const authClient = createUserSupabaseClient(accessToken);
 
-            const isRecoverySession =
-                Array.isArray(amr) &&
-                amr.some(
-                    (item) =>
-                        typeof item === "object" &&
-                        item !== null &&
-                        "method" in item &&
-                        item.method === "recovery"
-                );
+//             // Revoke refresh tokens across all devices.
+//             const { error: signOutError } =
+//                 await authClient.auth.signOut({
+//                     scope: "global",
+//                 });
 
-            if (!isRecoverySession) {
-                return res.status(403).json({
-                    success: false,
-                    message: "Password recovery verification is required.",
-                    code: "RECOVERY_REQUIRED",
-                });
-            }
+//             if (signOutError) {
+//                 console.error(
+//                     "GLOBAL SESSION REVOCATION ERROR:",
+//                     signOutError
+//                 );
 
-            // Password reset is for patient accounts only.
-            if (res.locals.profile.role !== "Patient") {
-                return res.status(403).json({
-                    success: false,
-                    message: "Only patient accounts can reset passwords here.",
-                });
-            }
+//                 return res.status(500).json({
+//                     success: false,
+//                     message: "Password changed, but session revocation failed.",
+//                 });
+//             }
 
-            const { password } = req.body;
+//             await createAuditLog({
+//                 req,
+//                 action: "PASSWORD_RESET",
+//                 userId: res.locals.profile.id,
+//             });
 
-            const strongPasswordRegex =
-                /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;
+//             return res.status(200).json({
+//                 success: true,
+//                 message:
+//                     "Password reset completed. All sessions have been revoked.",
+//             });
+//         } catch (error) {
+//             console.error("PASSWORD RESET COMPLETION ERROR:", error);
 
-            if (
-                typeof password !== "string" ||
-                !strongPasswordRegex.test(password)
-            ) {
-                return res.status(400).json({
-                    success: false,
-                    message:
-                        "Password must be at least 8 characters and include uppercase, lowercase, number, and special character.",
-                });
-            }
-
-            const authClient = createUserSupabaseClient(accessToken);
-
-            const { error } = await authClient.auth.updateUser({
-                password,
-            });
-
-            if (error) {
-                return res.status(400).json({
-                    success: false,
-                    message: error.message,
-                });
-            }
-
-            await createAuditLog({
-                req,
-                action: "PASSWORD_RESET",
-                userId: res.locals.profile.id,
-            });
-
-            const { error: signOutError } =
-                await authClient.auth.signOut({
-                    scope: "global",
-                });
-
-            if (signOutError) {
-                console.error(
-                    "SESSION REVOCATION ERROR:",
-                    signOutError
-                );
-            }
-
-            return res.status(200).json({
-                success: true,
-                message:
-                    "Password updated successfully. Please sign in again.",
-            });
-        } catch (error) {
-            console.error("RESET PASSWORD ERROR:", error);
-
-            return res.status(500).json({
-                success: false,
-                message: "Password reset failed.",
-            });
-        }
-    }
-);
+//             return res.status(500).json({
+//                 success: false,
+//                 message: "Unable to complete password reset.",
+//             });
+//         }
+//     }
+// );
 
 /* STAFF LOGIN - EMAIL & PASSWORD + MFA CHALLENGE */
 router.post("/staff/login", async (req: Request, res: Response) => {
@@ -942,19 +898,41 @@ router.post(
 // Logout
 router.post("/logout", authenticate, async (req: Request, res: Response) => {
     try {
-        const authClient = createUserSupabaseClient(
-            res.locals.accessToken
-        );
+        if (res.locals.authMethod === "PHONE_OTP") {
+            const sessionId = res.locals.phoneOtpSessionId;
 
-        const { error } = await authClient.auth.signOut({
-            scope: "local",
-        });
+            if (!sessionId) {
+                return res.status(401).json({
+                    success: false,
+                    message: "Phone OTP session not found.",
+                });
+            }
 
-        if (error) {
-            return res.status(400).json({
-                success: false,
-                message: error.message,
+            await prisma.phoneOtpSession.updateMany({
+                where: {
+                    id: sessionId,
+                    userId: res.locals.profile.id,
+                    revokedAt: null,
+                },
+                data: {
+                    revokedAt: new Date(),
+                },
             });
+        } else {
+            const authClient = createUserSupabaseClient(
+                res.locals.accessToken
+            );
+
+            const { error } = await authClient.auth.signOut({
+                scope: "local",
+            });
+
+            if (error) {
+                return res.status(400).json({
+                    success: false,
+                    message: error.message,
+                });
+            }
         }
 
         await createAuditLog({

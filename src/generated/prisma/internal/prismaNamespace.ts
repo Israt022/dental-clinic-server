@@ -401,6 +401,7 @@ export const ModelName = {
   MedicalIntake: 'MedicalIntake',
   Appointment: 'Appointment',
   OtpVerification: 'OtpVerification',
+  PhoneOtpSession: 'PhoneOtpSession',
   AuditLog: 'AuditLog'
 } as const
 
@@ -417,7 +418,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "medicalIntake" | "appointment" | "otpVerification" | "auditLog"
+    modelProps: "user" | "medicalIntake" | "appointment" | "otpVerification" | "phoneOtpSession" | "auditLog"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -717,6 +718,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    PhoneOtpSession: {
+      payload: Prisma.$PhoneOtpSessionPayload<ExtArgs>
+      fields: Prisma.PhoneOtpSessionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PhoneOtpSessionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PhoneOtpSessionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PhoneOtpSessionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PhoneOtpSessionPayload>
+        }
+        findFirst: {
+          args: Prisma.PhoneOtpSessionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PhoneOtpSessionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PhoneOtpSessionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PhoneOtpSessionPayload>
+        }
+        findMany: {
+          args: Prisma.PhoneOtpSessionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PhoneOtpSessionPayload>[]
+        }
+        create: {
+          args: Prisma.PhoneOtpSessionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PhoneOtpSessionPayload>
+        }
+        createMany: {
+          args: Prisma.PhoneOtpSessionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PhoneOtpSessionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PhoneOtpSessionPayload>[]
+        }
+        delete: {
+          args: Prisma.PhoneOtpSessionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PhoneOtpSessionPayload>
+        }
+        update: {
+          args: Prisma.PhoneOtpSessionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PhoneOtpSessionPayload>
+        }
+        deleteMany: {
+          args: Prisma.PhoneOtpSessionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PhoneOtpSessionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PhoneOtpSessionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PhoneOtpSessionPayload>[]
+        }
+        upsert: {
+          args: Prisma.PhoneOtpSessionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PhoneOtpSessionPayload>
+        }
+        aggregate: {
+          args: Prisma.PhoneOtpSessionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePhoneOtpSession>
+        }
+        groupBy: {
+          args: Prisma.PhoneOtpSessionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PhoneOtpSessionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PhoneOtpSessionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PhoneOtpSessionCountAggregateOutputType> | number
+        }
+      }
+    }
     AuditLog: {
       payload: Prisma.$AuditLogPayload<ExtArgs>
       fields: Prisma.AuditLogFieldRefs
@@ -892,6 +967,18 @@ export const OtpVerificationScalarFieldEnum = {
 } as const
 
 export type OtpVerificationScalarFieldEnum = (typeof OtpVerificationScalarFieldEnum)[keyof typeof OtpVerificationScalarFieldEnum]
+
+
+export const PhoneOtpSessionScalarFieldEnum = {
+  id: 'id',
+  jti: 'jti',
+  userId: 'userId',
+  expiresAt: 'expiresAt',
+  revokedAt: 'revokedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type PhoneOtpSessionScalarFieldEnum = (typeof PhoneOtpSessionScalarFieldEnum)[keyof typeof PhoneOtpSessionScalarFieldEnum]
 
 
 export const AuditLogScalarFieldEnum = {
@@ -1195,6 +1282,7 @@ export type GlobalOmitConfig = {
   medicalIntake?: Prisma.MedicalIntakeOmit
   appointment?: Prisma.AppointmentOmit
   otpVerification?: Prisma.OtpVerificationOmit
+  phoneOtpSession?: Prisma.PhoneOtpSessionOmit
   auditLog?: Prisma.AuditLogOmit
 }
 

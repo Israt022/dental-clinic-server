@@ -2,6 +2,7 @@ import { Request, Response, NextFunction } from "express";
 import supabase from "../lib/supabase";
 import prisma from "../lib/prisma";
 import { verifyPhoneOtpToken } from "../utils/phoneOtpToken";
+import jwt from "jsonwebtoken";
 
 const authenticate = async (
     req: Request,
@@ -30,17 +31,52 @@ const authenticate = async (
         let userId: string;
         let authUser: any;
 
-        try {
-            const payload = verifyPhoneOtpToken(token);
+        const decoded = jwt.decode(token);
 
-            if (payload.authMethod !== "PHONE_OTP") {
-                throw new Error("Invalid token type.");
+        if (
+            decoded &&
+            typeof decoded !== "string" &&
+            decoded.authMethod === "PHONE_OTP"
+        ) {
+            let payload;
+
+            try {
+                payload = verifyPhoneOtpToken(token);
+            } catch {
+                return res.status(401).json({
+                    success: false,
+                    message: "Invalid or expired Phone OTP token.",
+                });
+            }
+
+            if (!payload.jti || !payload.userId) {
+                return res.status(401).json({
+                    success: false,
+                    message: "Invalid Phone OTP token.",
+                });
+            }
+
+            const activeSession = await prisma.phoneOtpSession.findFirst({
+                where: {
+                    jti: payload.jti,
+                    userId: payload.userId,
+                    revokedAt: null,
+                    expiresAt: { gt: new Date() },
+                },
+            });
+
+            if (!activeSession) {
+                return res.status(401).json({
+                    success: false,
+                    message: "Session expired or revoked. Please login again.",
+                });
             }
 
             userId = payload.userId;
             authUser = { id: userId };
             res.locals.authMethod = "PHONE_OTP";
-        } catch {
+            res.locals.phoneOtpSessionId = activeSession.id;
+        } else {
             const { data, error } = await supabase.auth.getUser(token);
 
             if (error || !data.user) {

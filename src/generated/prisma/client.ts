@@ -60,6 +60,11 @@ export type Appointment = Prisma.AppointmentModel
  */
 export type OtpVerification = Prisma.OtpVerificationModel
 /**
+ * Model PhoneOtpSession
+ * 
+ */
+export type PhoneOtpSession = Prisma.PhoneOtpSessionModel
+/**
  * Model AuditLog
  * 
  */

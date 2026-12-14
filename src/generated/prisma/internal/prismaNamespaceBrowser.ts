@@ -55,6 +55,7 @@ export const ModelName = {
   MedicalIntake: 'MedicalIntake',
   Appointment: 'Appointment',
   OtpVerification: 'OtpVerification',
+  PhoneOtpSession: 'PhoneOtpSession',
   AuditLog: 'AuditLog'
 } as const
 
@@ -136,6 +137,18 @@ export const OtpVerificationScalarFieldEnum = {
 } as const
 
 export type OtpVerificationScalarFieldEnum = (typeof OtpVerificationScalarFieldEnum)[keyof typeof OtpVerificationScalarFieldEnum]
+
+
+export const PhoneOtpSessionScalarFieldEnum = {
+  id: 'id',
+  jti: 'jti',
+  userId: 'userId',
+  expiresAt: 'expiresAt',
+  revokedAt: 'revokedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type PhoneOtpSessionScalarFieldEnum = (typeof PhoneOtpSessionScalarFieldEnum)[keyof typeof PhoneOtpSessionScalarFieldEnum]
 
 
 export const AuditLogScalarFieldEnum = {

@@ -96,6 +96,17 @@ model OtpVerification {
   @@map("otp_verifications")
 }
 
+model PhoneOtpSession {
+  id        String    @id @default(uuid())
+  jti       String    @unique
+  userId    String
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId, expiresAt])
+  @@map("phone_otp_sessions")
+}
 
 model AuditLog {
   id        String   @id @default(uuid())

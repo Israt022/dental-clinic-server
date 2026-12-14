@@ -1,6 +1,7 @@
-
 import { Request, Response, Router } from "express";
 import prisma from "../lib/prisma";
+import authenticate from "../middleware/auth";
+
 
 const router = Router();
 
@@ -128,6 +129,180 @@ router.get("/", async (req: Request, res: Response) => {
             success: false,
             message: "Failed to retrieve appointments!",
             error: error instanceof Error ? error.message : String(error),
+        });
+    }
+});
+
+
+// POST - Create Guest Appointment
+router.post("/guest", async (req: Request, res: Response) => {
+    try {
+        const {
+            name,
+            email,
+            phone,
+            dentistId,
+            appointmentDate,
+            reason,
+        } = req.body;
+
+        if (
+            !name?.trim() ||
+            !phone?.trim() ||
+            !dentistId ||
+            !appointmentDate
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "Name, phone, dentist, and appointment date are required.",
+            });
+        }
+
+        const dentist = await prisma.user.findUnique({
+            where: { id: dentistId },
+        });
+
+        if (!dentist || dentist.role !== "Dentist") {
+            return res.status(404).json({
+                success: false,
+                message: "Valid dentist not found.",
+            });
+        }
+
+        const date = new Date(appointmentDate);
+
+        if (isNaN(date.getTime()) || date <= new Date()) {
+            return res.status(400).json({
+                success: false,
+                message: "Please provide a valid future appointment date.",
+            });
+        }
+
+        const guestAppointment = await prisma.appointment.create({
+            data: {
+                guestName: name.trim(),
+                guestEmail: email?.trim().toLowerCase() || null,
+                guestPhone: phone.trim(),
+                dentistId,
+                appointmentDate: date,
+                reason: reason?.trim() || null,
+            },
+            include: {
+                dentist: {
+                    select: {
+                        id: true,
+                        name: true,
+                    },
+                },
+            },
+        });
+
+        return res.status(201).json({
+            success: true,
+            message: "Guest appointment created successfully.",
+            data: guestAppointment,
+        });
+    } catch (error) {
+        console.error("GUEST APPOINTMENT ERROR:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Failed to create guest appointment.",
+        });
+    }
+});
+
+// POST - Guest Booking Lookup
+router.post("/guest/lookup", async (req: Request, res: Response) => {
+    try {
+        const { appointmentId, phone } = req.body;
+
+        if (
+            typeof appointmentId !== "string" ||
+            !appointmentId.trim() ||
+            typeof phone !== "string" ||
+            !phone.trim()
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "Appointment ID and phone number are required.",
+            });
+        }
+
+        const appointment = await prisma.appointment.findFirst({
+            where: {
+                id: appointmentId.trim(),
+                guestPhone: phone.trim(),
+            },
+            select: {
+                id: true,
+                guestName: true,
+                guestEmail: true,
+                guestPhone: true,
+                appointmentDate: true,
+                reason: true,
+                status: true,
+                createdAt: true,
+                dentist: {
+                    select: {
+                        name: true,
+                    },
+                },
+            },
+        });
+
+        if (!appointment) {
+            return res.status(404).json({
+                success: false,
+                message: "No appointment found. Please check your appointment ID and phone number.",
+            });
+        }
+
+        return res.status(200).json({
+            success: true,
+            message: "Appointment found successfully.",
+            data: appointment,
+        });
+
+    } catch (error) {
+        console.error("GUEST BOOKING LOOKUP ERROR:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Failed to look up appointment.",
+        });
+    }
+});
+
+// Get all active Dentist profiles
+router.get("/doctors", async (req: Request, res: Response) => {
+    try {
+        const doctors = await prisma.user.findMany({
+            where: {
+                role: "Dentist",
+            },
+            select: {
+                id: true,
+                name: true,
+                avatar: true,
+                email: true,
+                phone: true,
+            },
+            orderBy: {
+                name: "asc",
+            },
+        });
+
+        return res.status(200).json({
+            success: true,
+            data: doctors,
+        });
+    } catch (error) {
+        console.error("GET DOCTORS ERROR:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Failed to fetch doctors.",
         });
     }
 });

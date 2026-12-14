@@ -28,6 +28,9 @@ export type AppointmentMinAggregateOutputType = {
   id: string | null
   patientId: string | null
   dentistId: string | null
+  guestName: string | null
+  guestEmail: string | null
+  guestPhone: string | null
   appointmentDate: Date | null
   reason: string | null
   status: $Enums.AppointmentStatus | null
@@ -39,6 +42,9 @@ export type AppointmentMaxAggregateOutputType = {
   id: string | null
   patientId: string | null
   dentistId: string | null
+  guestName: string | null
+  guestEmail: string | null
+  guestPhone: string | null
   appointmentDate: Date | null
   reason: string | null
   status: $Enums.AppointmentStatus | null
@@ -50,6 +56,9 @@ export type AppointmentCountAggregateOutputType = {
   id: number
   patientId: number
   dentistId: number
+  guestName: number
+  guestEmail: number
+  guestPhone: number
   appointmentDate: number
   reason: number
   status: number
@@ -63,6 +72,9 @@ export type AppointmentMinAggregateInputType = {
   id?: true
   patientId?: true
   dentistId?: true
+  guestName?: true
+  guestEmail?: true
+  guestPhone?: true
   appointmentDate?: true
   reason?: true
   status?: true
@@ -74,6 +86,9 @@ export type AppointmentMaxAggregateInputType = {
   id?: true
   patientId?: true
   dentistId?: true
+  guestName?: true
+  guestEmail?: true
+  guestPhone?: true
   appointmentDate?: true
   reason?: true
   status?: true
@@ -85,6 +100,9 @@ export type AppointmentCountAggregateInputType = {
   id?: true
   patientId?: true
   dentistId?: true
+  guestName?: true
+  guestEmail?: true
+  guestPhone?: true
   appointmentDate?: true
   reason?: true
   status?: true
@@ -167,8 +185,11 @@ export type AppointmentGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inte
 
 export type AppointmentGroupByOutputType = {
   id: string
-  patientId: string
+  patientId: string | null
   dentistId: string
+  guestName: string | null
+  guestEmail: string | null
+  guestPhone: string | null
   appointmentDate: Date
   reason: string | null
   status: $Enums.AppointmentStatus
@@ -199,21 +220,27 @@ export type AppointmentWhereInput = {
   OR?: Prisma.AppointmentWhereInput[]
   NOT?: Prisma.AppointmentWhereInput | Prisma.AppointmentWhereInput[]
   id?: Prisma.StringFilter<"Appointment"> | string
-  patientId?: Prisma.StringFilter<"Appointment"> | string
+  patientId?: Prisma.StringNullableFilter<"Appointment"> | string | null
   dentistId?: Prisma.StringFilter<"Appointment"> | string
+  guestName?: Prisma.StringNullableFilter<"Appointment"> | string | null
+  guestEmail?: Prisma.StringNullableFilter<"Appointment"> | string | null
+  guestPhone?: Prisma.StringNullableFilter<"Appointment"> | string | null
   appointmentDate?: Prisma.DateTimeFilter<"Appointment"> | Date | string
   reason?: Prisma.StringNullableFilter<"Appointment"> | string | null
   status?: Prisma.EnumAppointmentStatusFilter<"Appointment"> | $Enums.AppointmentStatus
   createdAt?: Prisma.DateTimeFilter<"Appointment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Appointment"> | Date | string
-  patient?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  patient?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   dentist?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }
 
 export type AppointmentOrderByWithRelationInput = {
   id?: Prisma.SortOrder
-  patientId?: Prisma.SortOrder
+  patientId?: Prisma.SortOrderInput | Prisma.SortOrder
   dentistId?: Prisma.SortOrder
+  guestName?: Prisma.SortOrderInput | Prisma.SortOrder
+  guestEmail?: Prisma.SortOrderInput | Prisma.SortOrder
+  guestPhone?: Prisma.SortOrderInput | Prisma.SortOrder
   appointmentDate?: Prisma.SortOrder
   reason?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -228,21 +255,27 @@ export type AppointmentWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.AppointmentWhereInput | Prisma.AppointmentWhereInput[]
   OR?: Prisma.AppointmentWhereInput[]
   NOT?: Prisma.AppointmentWhereInput | Prisma.AppointmentWhereInput[]
-  patientId?: Prisma.StringFilter<"Appointment"> | string
+  patientId?: Prisma.StringNullableFilter<"Appointment"> | string | null
   dentistId?: Prisma.StringFilter<"Appointment"> | string
+  guestName?: Prisma.StringNullableFilter<"Appointment"> | string | null
+  guestEmail?: Prisma.StringNullableFilter<"Appointment"> | string | null
+  guestPhone?: Prisma.StringNullableFilter<"Appointment"> | string | null
   appointmentDate?: Prisma.DateTimeFilter<"Appointment"> | Date | string
   reason?: Prisma.StringNullableFilter<"Appointment"> | string | null
   status?: Prisma.EnumAppointmentStatusFilter<"Appointment"> | $Enums.AppointmentStatus
   createdAt?: Prisma.DateTimeFilter<"Appointment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Appointment"> | Date | string
-  patient?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  patient?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   dentist?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }, "id">
 
 export type AppointmentOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
-  patientId?: Prisma.SortOrder
+  patientId?: Prisma.SortOrderInput | Prisma.SortOrder
   dentistId?: Prisma.SortOrder
+  guestName?: Prisma.SortOrderInput | Prisma.SortOrder
+  guestEmail?: Prisma.SortOrderInput | Prisma.SortOrder
+  guestPhone?: Prisma.SortOrderInput | Prisma.SortOrder
   appointmentDate?: Prisma.SortOrder
   reason?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -258,8 +291,11 @@ export type AppointmentScalarWhereWithAggregatesInput = {
   OR?: Prisma.AppointmentScalarWhereWithAggregatesInput[]
   NOT?: Prisma.AppointmentScalarWhereWithAggregatesInput | Prisma.AppointmentScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Appointment"> | string
-  patientId?: Prisma.StringWithAggregatesFilter<"Appointment"> | string
+  patientId?: Prisma.StringNullableWithAggregatesFilter<"Appointment"> | string | null
   dentistId?: Prisma.StringWithAggregatesFilter<"Appointment"> | string
+  guestName?: Prisma.StringNullableWithAggregatesFilter<"Appointment"> | string | null
+  guestEmail?: Prisma.StringNullableWithAggregatesFilter<"Appointment"> | string | null
+  guestPhone?: Prisma.StringNullableWithAggregatesFilter<"Appointment"> | string | null
   appointmentDate?: Prisma.DateTimeWithAggregatesFilter<"Appointment"> | Date | string
   reason?: Prisma.StringNullableWithAggregatesFilter<"Appointment"> | string | null
   status?: Prisma.EnumAppointmentStatusWithAggregatesFilter<"Appointment"> | $Enums.AppointmentStatus
@@ -269,19 +305,25 @@ export type AppointmentScalarWhereWithAggregatesInput = {
 
 export type AppointmentCreateInput = {
   id?: string
+  guestName?: string | null
+  guestEmail?: string | null
+  guestPhone?: string | null
   appointmentDate: Date | string
   reason?: string | null
   status?: $Enums.AppointmentStatus
   createdAt?: Date | string
   updatedAt?: Date | string
-  patient: Prisma.UserCreateNestedOneWithoutPatientAppointmentsInput
+  patient?: Prisma.UserCreateNestedOneWithoutPatientAppointmentsInput
   dentist: Prisma.UserCreateNestedOneWithoutDentistAppointmentsInput
 }
 
 export type AppointmentUncheckedCreateInput = {
   id?: string
-  patientId: string
+  patientId?: string | null
   dentistId: string
+  guestName?: string | null
+  guestEmail?: string | null
+  guestPhone?: string | null
   appointmentDate: Date | string
   reason?: string | null
   status?: $Enums.AppointmentStatus
@@ -291,19 +333,25 @@ export type AppointmentUncheckedCreateInput = {
 
 export type AppointmentUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  guestName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  guestEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  guestPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   appointmentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  patient?: Prisma.UserUpdateOneRequiredWithoutPatientAppointmentsNestedInput
+  patient?: Prisma.UserUpdateOneWithoutPatientAppointmentsNestedInput
   dentist?: Prisma.UserUpdateOneRequiredWithoutDentistAppointmentsNestedInput
 }
 
 export type AppointmentUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  patientId?: Prisma.StringFieldUpdateOperationsInput | string
+  patientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dentistId?: Prisma.StringFieldUpdateOperationsInput | string
+  guestName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  guestEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  guestPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   appointmentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
@@ -313,8 +361,11 @@ export type AppointmentUncheckedUpdateInput = {
 
 export type AppointmentCreateManyInput = {
   id?: string
-  patientId: string
+  patientId?: string | null
   dentistId: string
+  guestName?: string | null
+  guestEmail?: string | null
+  guestPhone?: string | null
   appointmentDate: Date | string
   reason?: string | null
   status?: $Enums.AppointmentStatus
@@ -324,6 +375,9 @@ export type AppointmentCreateManyInput = {
 
 export type AppointmentUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  guestName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  guestEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  guestPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   appointmentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
@@ -333,8 +387,11 @@ export type AppointmentUpdateManyMutationInput = {
 
 export type AppointmentUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  patientId?: Prisma.StringFieldUpdateOperationsInput | string
+  patientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dentistId?: Prisma.StringFieldUpdateOperationsInput | string
+  guestName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  guestEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  guestPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   appointmentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
@@ -356,6 +413,9 @@ export type AppointmentCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   patientId?: Prisma.SortOrder
   dentistId?: Prisma.SortOrder
+  guestName?: Prisma.SortOrder
+  guestEmail?: Prisma.SortOrder
+  guestPhone?: Prisma.SortOrder
   appointmentDate?: Prisma.SortOrder
   reason?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -367,6 +427,9 @@ export type AppointmentMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   patientId?: Prisma.SortOrder
   dentistId?: Prisma.SortOrder
+  guestName?: Prisma.SortOrder
+  guestEmail?: Prisma.SortOrder
+  guestPhone?: Prisma.SortOrder
   appointmentDate?: Prisma.SortOrder
   reason?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -378,6 +441,9 @@ export type AppointmentMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   patientId?: Prisma.SortOrder
   dentistId?: Prisma.SortOrder
+  guestName?: Prisma.SortOrder
+  guestEmail?: Prisma.SortOrder
+  guestPhone?: Prisma.SortOrder
   appointmentDate?: Prisma.SortOrder
   reason?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -475,6 +541,9 @@ export type EnumAppointmentStatusFieldUpdateOperationsInput = {
 
 export type AppointmentCreateWithoutPatientInput = {
   id?: string
+  guestName?: string | null
+  guestEmail?: string | null
+  guestPhone?: string | null
   appointmentDate: Date | string
   reason?: string | null
   status?: $Enums.AppointmentStatus
@@ -486,6 +555,9 @@ export type AppointmentCreateWithoutPatientInput = {
 export type AppointmentUncheckedCreateWithoutPatientInput = {
   id?: string
   dentistId: string
+  guestName?: string | null
+  guestEmail?: string | null
+  guestPhone?: string | null
   appointmentDate: Date | string
   reason?: string | null
   status?: $Enums.AppointmentStatus
@@ -505,17 +577,23 @@ export type AppointmentCreateManyPatientInputEnvelope = {
 
 export type AppointmentCreateWithoutDentistInput = {
   id?: string
+  guestName?: string | null
+  guestEmail?: string | null
+  guestPhone?: string | null
   appointmentDate: Date | string
   reason?: string | null
   status?: $Enums.AppointmentStatus
   createdAt?: Date | string
   updatedAt?: Date | string
-  patient: Prisma.UserCreateNestedOneWithoutPatientAppointmentsInput
+  patient?: Prisma.UserCreateNestedOneWithoutPatientAppointmentsInput
 }
 
 export type AppointmentUncheckedCreateWithoutDentistInput = {
   id?: string
-  patientId: string
+  patientId?: string | null
+  guestName?: string | null
+  guestEmail?: string | null
+  guestPhone?: string | null
   appointmentDate: Date | string
   reason?: string | null
   status?: $Enums.AppointmentStatus
@@ -554,8 +632,11 @@ export type AppointmentScalarWhereInput = {
   OR?: Prisma.AppointmentScalarWhereInput[]
   NOT?: Prisma.AppointmentScalarWhereInput | Prisma.AppointmentScalarWhereInput[]
   id?: Prisma.StringFilter<"Appointment"> | string
-  patientId?: Prisma.StringFilter<"Appointment"> | string
+  patientId?: Prisma.StringNullableFilter<"Appointment"> | string | null
   dentistId?: Prisma.StringFilter<"Appointment"> | string
+  guestName?: Prisma.StringNullableFilter<"Appointment"> | string | null
+  guestEmail?: Prisma.StringNullableFilter<"Appointment"> | string | null
+  guestPhone?: Prisma.StringNullableFilter<"Appointment"> | string | null
   appointmentDate?: Prisma.DateTimeFilter<"Appointment"> | Date | string
   reason?: Prisma.StringNullableFilter<"Appointment"> | string | null
   status?: Prisma.EnumAppointmentStatusFilter<"Appointment"> | $Enums.AppointmentStatus
@@ -582,6 +663,9 @@ export type AppointmentUpdateManyWithWhereWithoutDentistInput = {
 export type AppointmentCreateManyPatientInput = {
   id?: string
   dentistId: string
+  guestName?: string | null
+  guestEmail?: string | null
+  guestPhone?: string | null
   appointmentDate: Date | string
   reason?: string | null
   status?: $Enums.AppointmentStatus
@@ -591,7 +675,10 @@ export type AppointmentCreateManyPatientInput = {
 
 export type AppointmentCreateManyDentistInput = {
   id?: string
-  patientId: string
+  patientId?: string | null
+  guestName?: string | null
+  guestEmail?: string | null
+  guestPhone?: string | null
   appointmentDate: Date | string
   reason?: string | null
   status?: $Enums.AppointmentStatus
@@ -601,6 +688,9 @@ export type AppointmentCreateManyDentistInput = {
 
 export type AppointmentUpdateWithoutPatientInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  guestName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  guestEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  guestPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   appointmentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
@@ -612,6 +702,9 @@ export type AppointmentUpdateWithoutPatientInput = {
 export type AppointmentUncheckedUpdateWithoutPatientInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   dentistId?: Prisma.StringFieldUpdateOperationsInput | string
+  guestName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  guestEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  guestPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   appointmentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
@@ -622,6 +715,9 @@ export type AppointmentUncheckedUpdateWithoutPatientInput = {
 export type AppointmentUncheckedUpdateManyWithoutPatientInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   dentistId?: Prisma.StringFieldUpdateOperationsInput | string
+  guestName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  guestEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  guestPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   appointmentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
@@ -631,17 +727,23 @@ export type AppointmentUncheckedUpdateManyWithoutPatientInput = {
 
 export type AppointmentUpdateWithoutDentistInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  guestName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  guestEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  guestPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   appointmentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  patient?: Prisma.UserUpdateOneRequiredWithoutPatientAppointmentsNestedInput
+  patient?: Prisma.UserUpdateOneWithoutPatientAppointmentsNestedInput
 }
 
 export type AppointmentUncheckedUpdateWithoutDentistInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  patientId?: Prisma.StringFieldUpdateOperationsInput | string
+  patientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  guestName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  guestEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  guestPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   appointmentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
@@ -651,7 +753,10 @@ export type AppointmentUncheckedUpdateWithoutDentistInput = {
 
 export type AppointmentUncheckedUpdateManyWithoutDentistInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  patientId?: Prisma.StringFieldUpdateOperationsInput | string
+  patientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  guestName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  guestEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  guestPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   appointmentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
@@ -665,12 +770,15 @@ export type AppointmentSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   id?: boolean
   patientId?: boolean
   dentistId?: boolean
+  guestName?: boolean
+  guestEmail?: boolean
+  guestPhone?: boolean
   appointmentDate?: boolean
   reason?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  patient?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  patient?: boolean | Prisma.Appointment$patientArgs<ExtArgs>
   dentist?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["appointment"]>
 
@@ -678,12 +786,15 @@ export type AppointmentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   id?: boolean
   patientId?: boolean
   dentistId?: boolean
+  guestName?: boolean
+  guestEmail?: boolean
+  guestPhone?: boolean
   appointmentDate?: boolean
   reason?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  patient?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  patient?: boolean | Prisma.Appointment$patientArgs<ExtArgs>
   dentist?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["appointment"]>
 
@@ -691,12 +802,15 @@ export type AppointmentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   id?: boolean
   patientId?: boolean
   dentistId?: boolean
+  guestName?: boolean
+  guestEmail?: boolean
+  guestPhone?: boolean
   appointmentDate?: boolean
   reason?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  patient?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  patient?: boolean | Prisma.Appointment$patientArgs<ExtArgs>
   dentist?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["appointment"]>
 
@@ -704,6 +818,9 @@ export type AppointmentSelectScalar = {
   id?: boolean
   patientId?: boolean
   dentistId?: boolean
+  guestName?: boolean
+  guestEmail?: boolean
+  guestPhone?: boolean
   appointmentDate?: boolean
   reason?: boolean
   status?: boolean
@@ -711,30 +828,33 @@ export type AppointmentSelectScalar = {
   updatedAt?: boolean
 }
 
-export type AppointmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "patientId" | "dentistId" | "appointmentDate" | "reason" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["appointment"]>
+export type AppointmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "patientId" | "dentistId" | "guestName" | "guestEmail" | "guestPhone" | "appointmentDate" | "reason" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["appointment"]>
 export type AppointmentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  patient?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  patient?: boolean | Prisma.Appointment$patientArgs<ExtArgs>
   dentist?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 export type AppointmentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  patient?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  patient?: boolean | Prisma.Appointment$patientArgs<ExtArgs>
   dentist?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 export type AppointmentIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  patient?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  patient?: boolean | Prisma.Appointment$patientArgs<ExtArgs>
   dentist?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 
 export type $AppointmentPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Appointment"
   objects: {
-    patient: Prisma.$UserPayload<ExtArgs>
+    patient: Prisma.$UserPayload<ExtArgs> | null
     dentist: Prisma.$UserPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
-    patientId: string
+    patientId: string | null
     dentistId: string
+    guestName: string | null
+    guestEmail: string | null
+    guestPhone: string | null
     appointmentDate: Date
     reason: string | null
     status: $Enums.AppointmentStatus
@@ -1134,7 +1254,7 @@ readonly fields: AppointmentFieldRefs;
  */
 export interface Prisma__AppointmentClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  patient<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  patient<T extends Prisma.Appointment$patientArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Appointment$patientArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   dentist<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1168,6 +1288,9 @@ export interface AppointmentFieldRefs {
   readonly id: Prisma.FieldRef<"Appointment", 'String'>
   readonly patientId: Prisma.FieldRef<"Appointment", 'String'>
   readonly dentistId: Prisma.FieldRef<"Appointment", 'String'>
+  readonly guestName: Prisma.FieldRef<"Appointment", 'String'>
+  readonly guestEmail: Prisma.FieldRef<"Appointment", 'String'>
+  readonly guestPhone: Prisma.FieldRef<"Appointment", 'String'>
   readonly appointmentDate: Prisma.FieldRef<"Appointment", 'DateTime'>
   readonly reason: Prisma.FieldRef<"Appointment", 'String'>
   readonly status: Prisma.FieldRef<"Appointment", 'AppointmentStatus'>
@@ -1571,6 +1694,25 @@ export type AppointmentDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.I
    * Limit how many Appointments to delete.
    */
   limit?: number
+}
+
+/**
+ * Appointment.patient
+ */
+export type Appointment$patientArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
 }
 
 /**

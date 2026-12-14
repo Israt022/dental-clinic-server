@@ -53,26 +53,34 @@ model MedicalIntake {
   @@map("medical_intakes")
 }
 
+
 model Appointment {
   id String @id @default(uuid())
 
-  patientId String
+  patientId String?
   dentistId String
+
+  guestName  String?
+  guestEmail String?
+  guestPhone String?
 
   appointmentDate DateTime
   reason          String?
   status          AppointmentStatus @default(Pending)
 
-  patient User @relation("PatientAppointments", fields: [patientId], references: [id])
-  dentist User @relation("DentistAppointments", fields: [dentistId], references: [id])
+  patient User? @relation("PatientAppointments", fields: [patientId], references: [id])
+  dentist User  @relation("DentistAppointments", fields: [dentistId], references: [id])
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   @@index([patientId])
+  @@index([guestPhone])
+  @@index([guestEmail])
   @@index([dentistId, appointmentDate])
   @@map("appointments")
 }
+
 
 model OtpVerification {
   id          String    @id @default(uuid())

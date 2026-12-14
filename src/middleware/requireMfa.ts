@@ -1,5 +1,7 @@
 import { Request, Response, NextFunction } from "express";
-import { createClient } from "@supabase/supabase-js";
+import supabase from "../lib/supabase";
+
+const STAFF_ROLES = ["Dentist", "Receptionist", "ClinicAdmin"];
 
 const requireMfa = async (
     req: Request,
@@ -8,6 +10,18 @@ const requireMfa = async (
 ) => {
     try {
         const accessToken = res.locals.accessToken;
+        const authMethod = res.locals.authMethod;
+        const userRole = res.locals.userRole;
+
+        if (
+            authMethod !== "SUPABASE" ||
+            !STAFF_ROLES.includes(userRole)
+        ) {
+            return res.status(403).json({
+                success: false,
+                message: "Staff MFA authentication is required.",
+            });
+        }
 
         if (!accessToken) {
             return res.status(401).json({
@@ -16,49 +30,25 @@ const requireMfa = async (
             });
         }
 
-        const supabaseUrl = process.env.SUPABASE_URL;
-        const supabaseKey = process.env.SUPABASE_PUBLISHABLE_KEY;
-
-        if (!supabaseUrl || !supabaseKey) {
-            throw new Error("Supabase configuration is missing.");
-        }
-
-        const authClient = createClient(
-            supabaseUrl,
-            supabaseKey,
-            {
-                global: {
-                    headers: {
-                        Authorization: `Bearer ${accessToken}`,
-                    },
-                },
-                auth: {
-                    autoRefreshToken: false,
-                    persistSession: false,
-                    detectSessionInUrl: false,
-                },
-            }
-        );
-
         const { data, error } =
-            await authClient.auth.mfa.getAuthenticatorAssuranceLevel();
+            await supabase.auth.getClaims(accessToken);
 
-        if (error) {
+        if (error || !data?.claims) {
             return res.status(401).json({
                 success: false,
-                message: "Unable to verify MFA status.",
+                message: "Unable to verify authentication level.",
             });
         }
 
-        if (data.currentLevel !== "aal2") {
+        if (data.claims.aal !== "aal2") {
             return res.status(403).json({
                 success: false,
                 message: "MFA verification is required.",
-                mfaRequired: true,
+                code: "MFA_REQUIRED",
             });
         }
 
-        next();
+        return next();
     } catch (error) {
         console.error("MFA VERIFICATION ERROR:", error);
 

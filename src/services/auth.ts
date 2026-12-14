@@ -291,7 +291,16 @@ router.post("/otp/verify", async (req: Request, res: Response) => {
                 message: "Patient profile not found.",
             });
         }
-
+        // Link previous guest appointments to the verified patient
+        const linkedAppointments = await prisma.appointment.updateMany({
+            where: {
+                patientId: null,
+                guestPhone: user.phone,
+            },
+            data: {
+                patientId: user.id,
+            },
+        });
         const accessToken = createPhoneOtpToken(user.id);
 
         await createAuditLog({

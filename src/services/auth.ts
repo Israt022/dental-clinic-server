@@ -559,15 +559,87 @@ router.post("/forgot-password", async (req: Request, res: Response) => {
 });
 
 
-// Reset Password - Requires a valid authenticated recovery session
+
+// Reset Password - Recovery Session Only
 router.post(
     "/reset-password",
     authenticate,
     async (req: Request, res: Response) => {
         try {
+            // Reject custom phone OTP and other non-Supabase sessions.
+            if (res.locals.authMethod !== "SUPABASE") {
+                return res.status(403).json({
+                    success: false,
+                    message: "A valid password recovery session is required.",
+                });
+            }
+
+            const accessToken = res.locals.accessToken;
+
+            if (!accessToken) {
+                return res.status(401).json({
+                    success: false,
+                    message: "Authentication token is required.",
+                });
+            }
+
+            // Verify the JWT and inspect its signed claims.
+            const { data, error: claimsError } =
+                await supabase.auth.getClaims(accessToken);
+
+            if (claimsError || !data?.claims) {
+                return res.status(401).json({
+                    success: false,
+                    message: "Unable to verify recovery session.",
+                });
+            }
+
+            const claims = data.claims as Record<string, unknown>;
+
+            console.log(
+                "PASSWORD RESET AMR:",
+                JSON.stringify(claims.amr)
+            );
+
+            // Ensure the verified token belongs to the authenticated profile.
+            if (claims.sub !== res.locals.profile.id) {
+                return res.status(403).json({
+                    success: false,
+                    message: "Recovery session does not match the user.",
+                });
+            }
+
+            // Only allow a token issued through account recovery.
+            const amr = claims.amr;
+
+            const isRecoverySession =
+                Array.isArray(amr) &&
+                amr.some(
+                    (item) =>
+                        typeof item === "object" &&
+                        item !== null &&
+                        "method" in item &&
+                        item.method === "recovery"
+                );
+
+            if (!isRecoverySession) {
+                return res.status(403).json({
+                    success: false,
+                    message: "Password recovery verification is required.",
+                    code: "RECOVERY_REQUIRED",
+                });
+            }
+
+            // Password reset is for patient accounts only.
+            if (res.locals.profile.role !== "Patient") {
+                return res.status(403).json({
+                    success: false,
+                    message: "Only patient accounts can reset passwords here.",
+                });
+            }
+
             const { password } = req.body;
 
-            // Strong password validation
             const strongPasswordRegex =
                 /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;
 
@@ -582,10 +654,7 @@ router.post(
                 });
             }
 
-            // Use the authenticated user's Supabase client
-            const authClient = createUserSupabaseClient(
-                res.locals.accessToken
-            );
+            const authClient = createUserSupabaseClient(accessToken);
 
             const { error } = await authClient.auth.updateUser({
                 password,
@@ -604,7 +673,6 @@ router.post(
                 userId: res.locals.profile.id,
             });
 
-            // Revoke all active sessions after password reset
             const { error: signOutError } =
                 await authClient.auth.signOut({
                     scope: "global",
@@ -632,8 +700,6 @@ router.post(
         }
     }
 );
-
-
 
 /* STAFF LOGIN - EMAIL & PASSWORD + MFA CHALLENGE */
 router.post("/staff/login", async (req: Request, res: Response) => {

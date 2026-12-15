@@ -642,17 +642,17 @@ router.post("/staff/login", async (req: Request, res: Response) => {
             });
         }
 
-        const { data: challenge, error: challengeError } =
-            await authClient.auth.mfa.challenge({
-                factorId: verifiedFactor.id,
-            });
+        // const { data: challenge, error: challengeError } =
+        //     await authClient.auth.mfa.challenge({
+        //         factorId: verifiedFactor.id,
+        //     });
 
-        if (challengeError) {
-            return res.status(400).json({
-                success: false,
-                message: challengeError.message,
-            });
-        }
+        // if (challengeError) {
+        //     return res.status(400).json({
+        //         success: false,
+        //         message: challengeError.message,
+        //     });
+        // }
 
         return res.status(200).json({
             success: true,
@@ -661,7 +661,7 @@ router.post("/staff/login", async (req: Request, res: Response) => {
             data: {
                 user,
                 factorId: verifiedFactor.id,
-                challengeId: challenge.id,
+                // challengeId: challenge.id,
                 session: data.session,
             },
         });
@@ -729,8 +729,8 @@ router.post(
     authorize("Dentist", "Receptionist", "ClinicAdmin"),
     async (req: Request, res: Response) => {
         try {
-            const { factorId, challengeId, code } = req.body;
-
+            // const { factorId, challengeId, code } = req.body;
+            const { factorId, code } = req.body;
             if (!factorId || !code) {
                 return res.status(400).json({
                     success: false,
@@ -742,32 +742,11 @@ router.post(
                 res.locals.accessToken
             );
 
-            let challengeIdToVerify = challengeId;
-
-            // During initial enrollment, create a challenge first.
-            if (!challengeIdToVerify) {
-                const { data: challenge, error: challengeError } =
-                    await authClient.auth.mfa.challenge({
-                        factorId,
-                    });
-
-                if (challengeError) {
-                    return res.status(400).json({
-                        success: false,
-                        message: challengeError.message,
-                    });
-                }
-
-                challengeIdToVerify = challenge.id;
-            }
-
             const { data, error } =
-                await authClient.auth.mfa.verify({
+                await authClient.auth.mfa.challengeAndVerify({
                     factorId,
-                    challengeId: challengeIdToVerify,
                     code,
                 });
-
             if (error || !data.user || !data.access_token) {
                 return res.status(401).json({
                     success: false,

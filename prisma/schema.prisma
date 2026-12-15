@@ -19,6 +19,7 @@ model User {
   phone       String?   @unique
   avatar      String?
   role        UserRole  @default(Patient)
+  isActive Boolean @default(true)
   dateOfBirth DateTime?
   gender      Gender?
 

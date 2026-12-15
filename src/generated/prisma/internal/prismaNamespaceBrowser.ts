@@ -82,6 +82,7 @@ export const UserScalarFieldEnum = {
   phone: 'phone',
   avatar: 'avatar',
   role: 'role',
+  isActive: 'isActive',
   dateOfBirth: 'dateOfBirth',
   gender: 'gender',
   createdAt: 'createdAt',

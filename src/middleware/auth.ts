@@ -99,6 +99,7 @@ const authenticate = async (
                 email: true,
                 phone: true,
                 role: true,
+                isActive: true,
             },
         });
 
@@ -108,9 +109,16 @@ const authenticate = async (
                 message: "User profile not found.",
             });
         }
+        if (!user.isActive) {
+            return res.status(403).json({
+                success: false,
+                message: "Your account has been deactivated. Please contact the clinic administrator.",
+            });
+        }
 
         res.locals.user = authUser;
-        res.locals.profile = user;
+        const { isActive, ...profile } = user;
+        res.locals.profile = profile;
         res.locals.userRole = user.role;
         res.locals.accessToken = token;
 

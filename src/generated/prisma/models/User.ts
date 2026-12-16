@@ -232,6 +232,7 @@ export type UserWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   patientAppointments?: Prisma.AppointmentListRelationFilter
   dentistAppointments?: Prisma.AppointmentListRelationFilter
+  blogPosts?: Prisma.BlogPostListRelationFilter
   medicalIntake?: Prisma.XOR<Prisma.MedicalIntakeNullableScalarRelationFilter, Prisma.MedicalIntakeWhereInput> | null
 }
 
@@ -249,6 +250,7 @@ export type UserOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   patientAppointments?: Prisma.AppointmentOrderByRelationAggregateInput
   dentistAppointments?: Prisma.AppointmentOrderByRelationAggregateInput
+  blogPosts?: Prisma.BlogPostOrderByRelationAggregateInput
   medicalIntake?: Prisma.MedicalIntakeOrderByWithRelationInput
 }
 
@@ -269,6 +271,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   patientAppointments?: Prisma.AppointmentListRelationFilter
   dentistAppointments?: Prisma.AppointmentListRelationFilter
+  blogPosts?: Prisma.BlogPostListRelationFilter
   medicalIntake?: Prisma.XOR<Prisma.MedicalIntakeNullableScalarRelationFilter, Prisma.MedicalIntakeWhereInput> | null
 }, "id" | "email" | "phone">
 
@@ -320,6 +323,7 @@ export type UserCreateInput = {
   updatedAt?: Date | string
   patientAppointments?: Prisma.AppointmentCreateNestedManyWithoutPatientInput
   dentistAppointments?: Prisma.AppointmentCreateNestedManyWithoutDentistInput
+  blogPosts?: Prisma.BlogPostCreateNestedManyWithoutAuthorInput
   medicalIntake?: Prisma.MedicalIntakeCreateNestedOneWithoutUserInput
 }
 
@@ -337,6 +341,7 @@ export type UserUncheckedCreateInput = {
   updatedAt?: Date | string
   patientAppointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutPatientInput
   dentistAppointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutDentistInput
+  blogPosts?: Prisma.BlogPostUncheckedCreateNestedManyWithoutAuthorInput
   medicalIntake?: Prisma.MedicalIntakeUncheckedCreateNestedOneWithoutUserInput
 }
 
@@ -354,6 +359,7 @@ export type UserUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   patientAppointments?: Prisma.AppointmentUpdateManyWithoutPatientNestedInput
   dentistAppointments?: Prisma.AppointmentUpdateManyWithoutDentistNestedInput
+  blogPosts?: Prisma.BlogPostUpdateManyWithoutAuthorNestedInput
   medicalIntake?: Prisma.MedicalIntakeUpdateOneWithoutUserNestedInput
 }
 
@@ -371,6 +377,7 @@ export type UserUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   patientAppointments?: Prisma.AppointmentUncheckedUpdateManyWithoutPatientNestedInput
   dentistAppointments?: Prisma.AppointmentUncheckedUpdateManyWithoutDentistNestedInput
+  blogPosts?: Prisma.BlogPostUncheckedUpdateManyWithoutAuthorNestedInput
   medicalIntake?: Prisma.MedicalIntakeUncheckedUpdateOneWithoutUserNestedInput
 }
 
@@ -540,6 +547,22 @@ export type UserUpdateOneRequiredWithoutDentistAppointmentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutDentistAppointmentsInput, Prisma.UserUpdateWithoutDentistAppointmentsInput>, Prisma.UserUncheckedUpdateWithoutDentistAppointmentsInput>
 }
 
+export type UserCreateNestedOneWithoutBlogPostsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutBlogPostsInput, Prisma.UserUncheckedCreateWithoutBlogPostsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutBlogPostsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutBlogPostsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutBlogPostsInput, Prisma.UserUncheckedCreateWithoutBlogPostsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutBlogPostsInput
+  upsert?: Prisma.UserUpsertWithoutBlogPostsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutBlogPostsInput, Prisma.UserUpdateWithoutBlogPostsInput>, Prisma.UserUncheckedUpdateWithoutBlogPostsInput>
+}
+
 export type UserCreateWithoutMedicalIntakeInput = {
   id: string
   name: string
@@ -554,6 +577,7 @@ export type UserCreateWithoutMedicalIntakeInput = {
   updatedAt?: Date | string
   patientAppointments?: Prisma.AppointmentCreateNestedManyWithoutPatientInput
   dentistAppointments?: Prisma.AppointmentCreateNestedManyWithoutDentistInput
+  blogPosts?: Prisma.BlogPostCreateNestedManyWithoutAuthorInput
 }
 
 export type UserUncheckedCreateWithoutMedicalIntakeInput = {
@@ -570,6 +594,7 @@ export type UserUncheckedCreateWithoutMedicalIntakeInput = {
   updatedAt?: Date | string
   patientAppointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutPatientInput
   dentistAppointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutDentistInput
+  blogPosts?: Prisma.BlogPostUncheckedCreateNestedManyWithoutAuthorInput
 }
 
 export type UserCreateOrConnectWithoutMedicalIntakeInput = {
@@ -602,6 +627,7 @@ export type UserUpdateWithoutMedicalIntakeInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   patientAppointments?: Prisma.AppointmentUpdateManyWithoutPatientNestedInput
   dentistAppointments?: Prisma.AppointmentUpdateManyWithoutDentistNestedInput
+  blogPosts?: Prisma.BlogPostUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMedicalIntakeInput = {
@@ -618,6 +644,7 @@ export type UserUncheckedUpdateWithoutMedicalIntakeInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   patientAppointments?: Prisma.AppointmentUncheckedUpdateManyWithoutPatientNestedInput
   dentistAppointments?: Prisma.AppointmentUncheckedUpdateManyWithoutDentistNestedInput
+  blogPosts?: Prisma.BlogPostUncheckedUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserCreateWithoutPatientAppointmentsInput = {
@@ -633,6 +660,7 @@ export type UserCreateWithoutPatientAppointmentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   dentistAppointments?: Prisma.AppointmentCreateNestedManyWithoutDentistInput
+  blogPosts?: Prisma.BlogPostCreateNestedManyWithoutAuthorInput
   medicalIntake?: Prisma.MedicalIntakeCreateNestedOneWithoutUserInput
 }
 
@@ -649,6 +677,7 @@ export type UserUncheckedCreateWithoutPatientAppointmentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   dentistAppointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutDentistInput
+  blogPosts?: Prisma.BlogPostUncheckedCreateNestedManyWithoutAuthorInput
   medicalIntake?: Prisma.MedicalIntakeUncheckedCreateNestedOneWithoutUserInput
 }
 
@@ -670,6 +699,7 @@ export type UserCreateWithoutDentistAppointmentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   patientAppointments?: Prisma.AppointmentCreateNestedManyWithoutPatientInput
+  blogPosts?: Prisma.BlogPostCreateNestedManyWithoutAuthorInput
   medicalIntake?: Prisma.MedicalIntakeCreateNestedOneWithoutUserInput
 }
 
@@ -686,6 +716,7 @@ export type UserUncheckedCreateWithoutDentistAppointmentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   patientAppointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutPatientInput
+  blogPosts?: Prisma.BlogPostUncheckedCreateNestedManyWithoutAuthorInput
   medicalIntake?: Prisma.MedicalIntakeUncheckedCreateNestedOneWithoutUserInput
 }
 
@@ -718,6 +749,7 @@ export type UserUpdateWithoutPatientAppointmentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dentistAppointments?: Prisma.AppointmentUpdateManyWithoutDentistNestedInput
+  blogPosts?: Prisma.BlogPostUpdateManyWithoutAuthorNestedInput
   medicalIntake?: Prisma.MedicalIntakeUpdateOneWithoutUserNestedInput
 }
 
@@ -734,6 +766,7 @@ export type UserUncheckedUpdateWithoutPatientAppointmentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dentistAppointments?: Prisma.AppointmentUncheckedUpdateManyWithoutDentistNestedInput
+  blogPosts?: Prisma.BlogPostUncheckedUpdateManyWithoutAuthorNestedInput
   medicalIntake?: Prisma.MedicalIntakeUncheckedUpdateOneWithoutUserNestedInput
 }
 
@@ -761,6 +794,7 @@ export type UserUpdateWithoutDentistAppointmentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   patientAppointments?: Prisma.AppointmentUpdateManyWithoutPatientNestedInput
+  blogPosts?: Prisma.BlogPostUpdateManyWithoutAuthorNestedInput
   medicalIntake?: Prisma.MedicalIntakeUpdateOneWithoutUserNestedInput
 }
 
@@ -777,6 +811,91 @@ export type UserUncheckedUpdateWithoutDentistAppointmentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   patientAppointments?: Prisma.AppointmentUncheckedUpdateManyWithoutPatientNestedInput
+  blogPosts?: Prisma.BlogPostUncheckedUpdateManyWithoutAuthorNestedInput
+  medicalIntake?: Prisma.MedicalIntakeUncheckedUpdateOneWithoutUserNestedInput
+}
+
+export type UserCreateWithoutBlogPostsInput = {
+  id: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  avatar?: string | null
+  role?: $Enums.UserRole
+  isActive?: boolean
+  dateOfBirth?: Date | string | null
+  gender?: $Enums.Gender | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  patientAppointments?: Prisma.AppointmentCreateNestedManyWithoutPatientInput
+  dentistAppointments?: Prisma.AppointmentCreateNestedManyWithoutDentistInput
+  medicalIntake?: Prisma.MedicalIntakeCreateNestedOneWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutBlogPostsInput = {
+  id: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  avatar?: string | null
+  role?: $Enums.UserRole
+  isActive?: boolean
+  dateOfBirth?: Date | string | null
+  gender?: $Enums.Gender | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  patientAppointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutPatientInput
+  dentistAppointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutDentistInput
+  medicalIntake?: Prisma.MedicalIntakeUncheckedCreateNestedOneWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutBlogPostsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutBlogPostsInput, Prisma.UserUncheckedCreateWithoutBlogPostsInput>
+}
+
+export type UserUpsertWithoutBlogPostsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutBlogPostsInput, Prisma.UserUncheckedUpdateWithoutBlogPostsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutBlogPostsInput, Prisma.UserUncheckedCreateWithoutBlogPostsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutBlogPostsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutBlogPostsInput, Prisma.UserUncheckedUpdateWithoutBlogPostsInput>
+}
+
+export type UserUpdateWithoutBlogPostsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  gender?: Prisma.NullableEnumGenderFieldUpdateOperationsInput | $Enums.Gender | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  patientAppointments?: Prisma.AppointmentUpdateManyWithoutPatientNestedInput
+  dentistAppointments?: Prisma.AppointmentUpdateManyWithoutDentistNestedInput
+  medicalIntake?: Prisma.MedicalIntakeUpdateOneWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutBlogPostsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  gender?: Prisma.NullableEnumGenderFieldUpdateOperationsInput | $Enums.Gender | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  patientAppointments?: Prisma.AppointmentUncheckedUpdateManyWithoutPatientNestedInput
+  dentistAppointments?: Prisma.AppointmentUncheckedUpdateManyWithoutDentistNestedInput
   medicalIntake?: Prisma.MedicalIntakeUncheckedUpdateOneWithoutUserNestedInput
 }
 
@@ -788,11 +907,13 @@ export type UserUncheckedUpdateWithoutDentistAppointmentsInput = {
 export type UserCountOutputType = {
   patientAppointments: number
   dentistAppointments: number
+  blogPosts: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   patientAppointments?: boolean | UserCountOutputTypeCountPatientAppointmentsArgs
   dentistAppointments?: boolean | UserCountOutputTypeCountDentistAppointmentsArgs
+  blogPosts?: boolean | UserCountOutputTypeCountBlogPostsArgs
 }
 
 /**
@@ -819,6 +940,13 @@ export type UserCountOutputTypeCountDentistAppointmentsArgs<ExtArgs extends runt
   where?: Prisma.AppointmentWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountBlogPostsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BlogPostWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -834,6 +962,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   updatedAt?: boolean
   patientAppointments?: boolean | Prisma.User$patientAppointmentsArgs<ExtArgs>
   dentistAppointments?: boolean | Prisma.User$dentistAppointmentsArgs<ExtArgs>
+  blogPosts?: boolean | Prisma.User$blogPostsArgs<ExtArgs>
   medicalIntake?: boolean | Prisma.User$medicalIntakeArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
@@ -884,6 +1013,7 @@ export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = run
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   patientAppointments?: boolean | Prisma.User$patientAppointmentsArgs<ExtArgs>
   dentistAppointments?: boolean | Prisma.User$dentistAppointmentsArgs<ExtArgs>
+  blogPosts?: boolean | Prisma.User$blogPostsArgs<ExtArgs>
   medicalIntake?: boolean | Prisma.User$medicalIntakeArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -895,6 +1025,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   objects: {
     patientAppointments: Prisma.$AppointmentPayload<ExtArgs>[]
     dentistAppointments: Prisma.$AppointmentPayload<ExtArgs>[]
+    blogPosts: Prisma.$BlogPostPayload<ExtArgs>[]
     medicalIntake: Prisma.$MedicalIntakePayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -1305,6 +1436,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   readonly [Symbol.toStringTag]: "PrismaPromise"
   patientAppointments<T extends Prisma.User$patientAppointmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$patientAppointmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AppointmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   dentistAppointments<T extends Prisma.User$dentistAppointmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$dentistAppointmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AppointmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  blogPosts<T extends Prisma.User$blogPostsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$blogPostsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BlogPostPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   medicalIntake<T extends Prisma.User$medicalIntakeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$medicalIntakeArgs<ExtArgs>>): Prisma.Prisma__MedicalIntakeClient<runtime.Types.Result.GetResult<Prisma.$MedicalIntakePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1784,6 +1916,30 @@ export type User$dentistAppointmentsArgs<ExtArgs extends runtime.Types.Extension
   take?: number
   skip?: number
   distinct?: Prisma.AppointmentScalarFieldEnum | Prisma.AppointmentScalarFieldEnum[]
+}
+
+/**
+ * User.blogPosts
+ */
+export type User$blogPostsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BlogPost
+   */
+  select?: Prisma.BlogPostSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BlogPost
+   */
+  omit?: Prisma.BlogPostOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BlogPostInclude<ExtArgs> | null
+  where?: Prisma.BlogPostWhereInput
+  orderBy?: Prisma.BlogPostOrderByWithRelationInput | Prisma.BlogPostOrderByWithRelationInput[]
+  cursor?: Prisma.BlogPostWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BlogPostScalarFieldEnum | Prisma.BlogPostScalarFieldEnum[]
 }
 
 /**

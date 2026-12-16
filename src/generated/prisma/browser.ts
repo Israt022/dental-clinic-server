@@ -47,3 +47,18 @@ export type PhoneOtpSession = Prisma.PhoneOtpSessionModel
  * 
  */
 export type AuditLog = Prisma.AuditLogModel
+/**
+ * Model BlogPost
+ * 
+ */
+export type BlogPost = Prisma.BlogPostModel
+/**
+ * Model HeroBanner
+ * 
+ */
+export type HeroBanner = Prisma.HeroBannerModel
+/**
+ * Model FaqItem
+ * 
+ */
+export type FaqItem = Prisma.FaqItemModel

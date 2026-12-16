@@ -571,7 +571,12 @@ router.post("/staff/login", async (req: Request, res: Response) => {
     try {
         const { email, password } = req.body;
 
-        if (!email || !password) {
+        if (
+            typeof email !== "string" ||
+            !email.trim() ||
+            typeof password !== "string" ||
+            !password
+        ) {
             return res.status(400).json({
                 success: false,
                 message: "Email and password are required.",
@@ -582,11 +587,13 @@ router.post("/staff/login", async (req: Request, res: Response) => {
 
         const { data, error } =
             await authClient.auth.signInWithPassword({
-                email,
+                email: email.trim().toLowerCase(),
                 password,
             });
 
         if (error || !data.user || !data.session) {
+            console.error("STAFF LOGIN ERROR:", error?.message);
+
             return res.status(401).json({
                 success: false,
                 message: "Invalid login credentials.",
@@ -600,6 +607,7 @@ router.post("/staff/login", async (req: Request, res: Response) => {
                 name: true,
                 email: true,
                 role: true,
+                isActive: true,
             },
         });
 
@@ -610,10 +618,19 @@ router.post("/staff/login", async (req: Request, res: Response) => {
             });
         }
 
+        if (!user.isActive) {
+            return res.status(403).json({
+                success: false,
+                message: "Your staff account is inactive. Contact the administrator.",
+            });
+        }
+
         const { data: factors, error: factorError } =
             await authClient.auth.mfa.listFactors();
 
         if (factorError) {
+            console.error("STAFF MFA FACTOR ERROR:", factorError);
+
             return res.status(400).json({
                 success: false,
                 message: factorError.message,
@@ -642,18 +659,6 @@ router.post("/staff/login", async (req: Request, res: Response) => {
             });
         }
 
-        // const { data: challenge, error: challengeError } =
-        //     await authClient.auth.mfa.challenge({
-        //         factorId: verifiedFactor.id,
-        //     });
-
-        // if (challengeError) {
-        //     return res.status(400).json({
-        //         success: false,
-        //         message: challengeError.message,
-        //     });
-        // }
-
         return res.status(200).json({
             success: true,
             message: "MFA verification required.",
@@ -661,7 +666,6 @@ router.post("/staff/login", async (req: Request, res: Response) => {
             data: {
                 user,
                 factorId: verifiedFactor.id,
-                // challengeId: challenge.id,
                 session: data.session,
             },
         });
@@ -674,7 +678,6 @@ router.post("/staff/login", async (req: Request, res: Response) => {
         });
     }
 });
-
 
 /* STAFF MFA - ENROLL AUTHENTICATOR */
 router.post(
@@ -782,6 +785,31 @@ router.post(
     }
 );
 
+// Get Current Authenticated User
+router.get("/me", authenticate, async (req: Request, res: Response) => {
+    try {
+        const profile = res.locals.profile;
+
+        return res.status(200).json({
+            success: true,
+            data: {
+                user: {
+                    id: profile.id,
+                    name: profile.name,
+                    email: profile.email,
+                    role: profile.role,
+                },
+            },
+        });
+    } catch (error) {
+        console.error("GET CURRENT USER ERROR:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Unable to fetch user profile.",
+        });
+    }
+});
 
 // Logout
 router.post("/logout", authenticate, async (req: Request, res: Response) => {

@@ -37,6 +37,27 @@ router.get("/hero", async (_req: Request, res: Response) => {
     }
 });
 
+// Public: Active dental services for treatments directory
+router.get("/services", async (_req: Request, res: Response) => {
+    try {
+        const services = await prisma.dentalService.findMany({
+            where: { isActive: true },
+            orderBy: [{ createdAt: "desc" }],
+        });
+
+        return res.status(200).json({
+            success: true,
+            data: services,
+        });
+    } catch (error) {
+        console.error("PUBLIC SERVICES FETCH ERROR:", error);
+        return res.status(500).json({
+            success: false,
+            message: "Failed to fetch active dental services.",
+        });
+    }
+});
+
 // Public: Active clinical FAQs ordered by displayOrder
 router.get("/faqs", async (_req: Request, res: Response) => {
     try {

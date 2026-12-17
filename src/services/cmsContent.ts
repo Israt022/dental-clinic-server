@@ -499,9 +499,7 @@ router.delete("/blog/:id", async (req: Request, res: Response) => {
     }
 });
 
-// ============================================================================
 // 3. HOMEPAGE HERO BANNERS MANAGEMENT
-// ============================================================================
 router.get("/hero", async (req: Request, res: Response) => {
     try {
         const banners = await prisma.heroBanner.findMany({
@@ -733,9 +731,8 @@ router.delete("/hero/:id", async (req: Request, res: Response) => {
     }
 });
 
-// ============================================================================
+
 // 4. CLINICAL FAQS MANAGEMENT
-// ============================================================================
 router.get("/faqs", async (req: Request, res: Response) => {
     try {
         const faqs = await prisma.faqItem.findMany({
@@ -931,4 +928,365 @@ router.delete("/faqs/:id", async (req: Request, res: Response) => {
     }
 });
 
+// 5. DENTAL SERVICES & PRICING MANAGEMENT
+
+router.get("/services", async (req: Request, res: Response) => {
+    try {
+        const search =
+            typeof req.query.search === "string"
+                ? req.query.search.trim()
+                : "";
+
+        const category =
+            typeof req.query.category === "string"
+                ? req.query.category.trim()
+                : "";
+
+        const status =
+            typeof req.query.status === "string" ? req.query.status : "All";
+
+        const services = await prisma.dentalService.findMany({
+            where: {
+                ...(status === "Active" ? { isActive: true } : {}),
+                ...(status === "Inactive" ? { isActive: false } : {}),
+                ...(category && category !== "All" ? { category } : {}),
+                ...(search
+                    ? {
+                          OR: [
+                              { name: { contains: search, mode: "insensitive" } },
+                              { category: { contains: search, mode: "insensitive" } },
+                              { slug: { contains: search, mode: "insensitive" } },
+                          ],
+                      }
+                    : {}),
+            },
+            orderBy: [{ createdAt: "desc" }],
+        });
+
+        return res.status(200).json({ success: true, data: services });
+    } catch (error) {
+        console.error("CMS SERVICES LIST ERROR:", error);
+        return res.status(500).json({
+            success: false,
+            message: "Failed to fetch dental services.",
+        });
+    }
+});
+
+router.post("/services", async (req: Request, res: Response) => {
+    try {
+        const {
+            name,
+            slug,
+            category,
+            shortDescription,
+            overview,
+            anesthesiaNote,
+            durationMins,
+            bufferMins,
+            basePrice,
+            depositAmount,
+            iconName,
+            isActive,
+            isCalculatorEnabled,
+            symptoms,
+            steps,
+            faqs,
+            contraindications,
+            calculatorMeta,
+            postOpSummary,
+        } = req.body;
+
+        if (
+            typeof name !== "string" || !name.trim() ||
+            typeof slug !== "string" || !slug.trim() ||
+            typeof category !== "string" || !category.trim() ||
+            typeof shortDescription !== "string" || !shortDescription.trim() ||
+            typeof overview !== "string" || !overview.trim() ||
+            !Number.isInteger(durationMins) || durationMins <= 0 ||
+            !Number.isFinite(Number(basePrice)) || Number(basePrice) < 0 ||
+            (bufferMins !== undefined &&
+                (!Number.isInteger(bufferMins) || bufferMins < 0)) ||
+            (depositAmount !== undefined &&
+                (!Number.isFinite(Number(depositAmount)) || Number(depositAmount) < 0))
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "Please provide valid service details, duration, and pricing.",
+            });
+        }
+
+        const normalizedSlug = slug.trim().toLowerCase();
+
+        const existing = await prisma.dentalService.findUnique({
+            where: { slug: normalizedSlug },
+        });
+
+        if (existing) {
+            return res.status(409).json({
+                success: false,
+                message: "A service with this slug already exists.",
+            });
+        }
+
+        const created = await prisma.dentalService.create({
+            data: {
+                name: name.trim(),
+                slug: normalizedSlug,
+                category: category.trim(),
+                shortDescription: shortDescription.trim(),
+                overview: overview.trim(),
+                anesthesiaNote:
+                    typeof anesthesiaNote === "string" ? anesthesiaNote.trim() || null : null,
+                durationMins,
+                bufferMins: bufferMins ?? 0,
+                basePrice: Number(basePrice),
+                depositAmount: Number(depositAmount ?? 0),
+                iconName: typeof iconName === "string" ? iconName.trim() || null : null,
+                isActive: typeof isActive === "boolean" ? isActive : true,
+                isCalculatorEnabled:
+                    typeof isCalculatorEnabled === "boolean"
+                        ? isCalculatorEnabled
+                        : true,
+                symptoms: Array.isArray(symptoms) ? symptoms as any : [],
+                steps: Array.isArray(steps) ? steps as any : [],
+                faqs: Array.isArray(faqs) ? faqs as any : [],
+                contraindications: Array.isArray(contraindications)
+                    ? contraindications as any
+                    : [],
+                ...(calculatorMeta && typeof calculatorMeta === "object"
+                    ? { calculatorMeta: calculatorMeta as any }
+                    : {}),
+                postOpSummary:
+                    typeof postOpSummary === "string"
+                        ? postOpSummary.trim() || null
+                        : null,
+            },
+        });
+
+        await createAuditLog({
+            req,
+            action: `CMS_SERVICE_CREATE:${created.id}`,
+            userId: res.locals.profile?.id,
+        });
+
+        return res.status(201).json({
+            success: true,
+            message: "Dental service created successfully.",
+            data: created,
+        });
+    } catch (error) {
+        console.error("CMS SERVICE CREATE ERROR:", error);
+        return res.status(500).json({
+            success: false,
+            message: "Failed to create dental service.",
+        });
+    }
+});
+
+router.patch("/services/:id", async (req: Request, res: Response) => {
+    try {
+        const id = getParamId(req);
+
+        if (!id || !UUID_REGEX.test(id)) {
+            return res.status(400).json({
+                success: false,
+                message: "Valid service ID is required.",
+            });
+        }
+
+        const existing = await prisma.dentalService.findUnique({
+            where: { id },
+        });
+
+        if (!existing) {
+            return res.status(404).json({
+                success: false,
+                message: "Dental service not found.",
+            });
+        }
+
+        const body = req.body;
+
+        const nextSlug =
+            typeof body.slug === "string" && body.slug.trim()
+                ? body.slug.trim().toLowerCase()
+                : existing.slug;
+
+        if (nextSlug !== existing.slug) {
+            const conflict = await prisma.dentalService.findUnique({
+                where: { slug: nextSlug },
+            });
+
+            if (conflict) {
+                return res.status(409).json({
+                    success: false,
+                    message: "Another service already uses this slug.",
+                });
+            }
+        }
+
+        if (
+            body.durationMins !== undefined &&
+            (!Number.isInteger(body.durationMins) || body.durationMins <= 0)
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "durationMins must be a positive integer.",
+            });
+        }
+
+        if (
+            body.bufferMins !== undefined &&
+            (!Number.isInteger(body.bufferMins) || body.bufferMins < 0)
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "bufferMins must be a non-negative integer.",
+            });
+        }
+
+        if (
+            body.basePrice !== undefined &&
+            (!Number.isFinite(Number(body.basePrice)) || Number(body.basePrice) < 0)
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid base price.",
+            });
+        }
+
+        if (
+            body.depositAmount !== undefined &&
+            (!Number.isFinite(Number(body.depositAmount)) || Number(body.depositAmount) < 0)
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid deposit amount.",
+            });
+        }
+
+        const updated = await prisma.dentalService.update({
+            where: { id },
+            data: {
+                ...(typeof body.name === "string" && body.name.trim()
+                    ? { name: body.name.trim() }
+                    : {}),
+                slug: nextSlug,
+                ...(typeof body.category === "string" && body.category.trim()
+                    ? { category: body.category.trim() }
+                    : {}),
+                ...(typeof body.shortDescription === "string"
+                    ? { shortDescription: body.shortDescription.trim() }
+                    : {}),
+                ...(typeof body.overview === "string"
+                    ? { overview: body.overview.trim() }
+                    : {}),
+                ...(body.anesthesiaNote !== undefined
+                    ? { anesthesiaNote: body.anesthesiaNote || null }
+                    : {}),
+                ...(body.durationMins !== undefined
+                    ? { durationMins: body.durationMins }
+                    : {}),
+                ...(body.bufferMins !== undefined
+                    ? { bufferMins: body.bufferMins }
+                    : {}),
+                ...(body.basePrice !== undefined
+                    ? { basePrice: Number(body.basePrice) }
+                    : {}),
+                ...(body.depositAmount !== undefined
+                    ? { depositAmount: Number(body.depositAmount) }
+                    : {}),
+                ...(body.iconName !== undefined
+                    ? { iconName: body.iconName || null }
+                    : {}),
+                ...(typeof body.isActive === "boolean"
+                    ? { isActive: body.isActive }
+                    : {}),
+                ...(typeof body.isCalculatorEnabled === "boolean"
+                    ? { isCalculatorEnabled: body.isCalculatorEnabled }
+                    : {}),
+                ...(Array.isArray(body.symptoms)
+                    ? { symptoms: body.symptoms as any }
+                    : {}),
+                ...(Array.isArray(body.steps)
+                    ? { steps: body.steps as any }
+                    : {}),
+                ...(Array.isArray(body.faqs)
+                    ? { faqs: body.faqs as any }
+                    : {}),
+                ...(Array.isArray(body.contraindications)
+                    ? { contraindications: body.contraindications as any }
+                    : {}),
+                ...(body.calculatorMeta !== undefined
+                    ? { calculatorMeta: body.calculatorMeta as any }
+                    : {}),
+                ...(body.postOpSummary !== undefined
+                    ? { postOpSummary: body.postOpSummary || null }
+                    : {}),
+            },
+        });
+
+        await createAuditLog({
+            req,
+            action: `CMS_SERVICE_UPDATE:${updated.id}`,
+            userId: res.locals.profile?.id,
+        });
+
+        return res.status(200).json({
+            success: true,
+            message: "Dental service updated successfully.",
+            data: updated,
+        });
+    } catch (error) {
+        console.error("CMS SERVICE UPDATE ERROR:", error);
+        return res.status(500).json({
+            success: false,
+            message: "Failed to update dental service.",
+        });
+    }
+});
+
+router.delete("/services/:id", async (req: Request, res: Response) => {
+    try {
+        const id = getParamId(req);
+
+        if (!id || !UUID_REGEX.test(id)) {
+            return res.status(400).json({
+                success: false,
+                message: "Valid service ID is required.",
+            });
+        }
+
+        const existing = await prisma.dentalService.findUnique({
+            where: { id },
+        });
+
+        if (!existing) {
+            return res.status(404).json({
+                success: false,
+                message: "Dental service not found.",
+            });
+        }
+
+        await prisma.dentalService.delete({ where: { id } });
+
+        await createAuditLog({
+            req,
+            action: `CMS_SERVICE_DELETE:${id}`,
+            userId: res.locals.profile?.id,
+        });
+
+        return res.status(200).json({
+            success: true,
+            message: "Dental service deleted successfully.",
+        });
+    } catch (error) {
+        console.error("CMS SERVICE DELETE ERROR:", error);
+        return res.status(500).json({
+            success: false,
+            message: "Failed to delete dental service.",
+        });
+    }
+});
 export default router;

@@ -62,3 +62,8 @@ export type HeroBanner = Prisma.HeroBannerModel
  * 
  */
 export type FaqItem = Prisma.FaqItemModel
+/**
+ * Model DentalService
+ * 
+ */
+export type DentalService = Prisma.DentalServiceModel

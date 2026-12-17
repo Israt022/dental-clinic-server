@@ -199,3 +199,38 @@ model FaqItem {
   @@index([isActive, displayOrder])
   @@map("faq_items")
 }
+
+model DentalService {
+  id                String   @id @default(uuid())
+  name              String
+  slug              String   @unique
+  category          String
+  shortDescription  String  @db.Text
+  overview          String  @db.Text
+  anesthesiaNote    String? @db.Text
+
+  durationMins      Int
+  bufferMins        Int      @default(0)
+
+  basePrice         Decimal  @db.Decimal(10, 2)
+  depositAmount     Decimal  @default(0) @db.Decimal(10, 2)
+
+  iconName          String?
+  isActive          Boolean  @default(true)
+  isCalculatorEnabled Boolean @default(true)
+
+  symptoms          Json
+  steps             Json
+  faqs              Json
+  contraindications Json
+  calculatorMeta    Json?
+
+  postOpSummary     String?  @db.Text
+
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@index([category, isActive])
+  @@index([isActive, isCalculatorEnabled])
+  @@map("dental_services")
+}

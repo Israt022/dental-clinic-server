@@ -405,7 +405,8 @@ export const ModelName = {
   AuditLog: 'AuditLog',
   BlogPost: 'BlogPost',
   HeroBanner: 'HeroBanner',
-  FaqItem: 'FaqItem'
+  FaqItem: 'FaqItem',
+  DentalService: 'DentalService'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -421,7 +422,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "medicalIntake" | "appointment" | "otpVerification" | "phoneOtpSession" | "auditLog" | "blogPost" | "heroBanner" | "faqItem"
+    modelProps: "user" | "medicalIntake" | "appointment" | "otpVerification" | "phoneOtpSession" | "auditLog" | "blogPost" | "heroBanner" | "faqItem" | "dentalService"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1091,6 +1092,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    DentalService: {
+      payload: Prisma.$DentalServicePayload<ExtArgs>
+      fields: Prisma.DentalServiceFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.DentalServiceFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentalServicePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.DentalServiceFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentalServicePayload>
+        }
+        findFirst: {
+          args: Prisma.DentalServiceFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentalServicePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.DentalServiceFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentalServicePayload>
+        }
+        findMany: {
+          args: Prisma.DentalServiceFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentalServicePayload>[]
+        }
+        create: {
+          args: Prisma.DentalServiceCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentalServicePayload>
+        }
+        createMany: {
+          args: Prisma.DentalServiceCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.DentalServiceCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentalServicePayload>[]
+        }
+        delete: {
+          args: Prisma.DentalServiceDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentalServicePayload>
+        }
+        update: {
+          args: Prisma.DentalServiceUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentalServicePayload>
+        }
+        deleteMany: {
+          args: Prisma.DentalServiceDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.DentalServiceUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.DentalServiceUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentalServicePayload>[]
+        }
+        upsert: {
+          args: Prisma.DentalServiceUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentalServicePayload>
+        }
+        aggregate: {
+          args: Prisma.DentalServiceAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDentalService>
+        }
+        groupBy: {
+          args: Prisma.DentalServiceGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DentalServiceGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.DentalServiceCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DentalServiceCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1271,12 +1346,55 @@ export const FaqItemScalarFieldEnum = {
 export type FaqItemScalarFieldEnum = (typeof FaqItemScalarFieldEnum)[keyof typeof FaqItemScalarFieldEnum]
 
 
+export const DentalServiceScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  slug: 'slug',
+  category: 'category',
+  shortDescription: 'shortDescription',
+  overview: 'overview',
+  anesthesiaNote: 'anesthesiaNote',
+  durationMins: 'durationMins',
+  bufferMins: 'bufferMins',
+  basePrice: 'basePrice',
+  depositAmount: 'depositAmount',
+  iconName: 'iconName',
+  isActive: 'isActive',
+  isCalculatorEnabled: 'isCalculatorEnabled',
+  symptoms: 'symptoms',
+  steps: 'steps',
+  faqs: 'faqs',
+  contraindications: 'contraindications',
+  calculatorMeta: 'calculatorMeta',
+  postOpSummary: 'postOpSummary',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DentalServiceScalarFieldEnum = (typeof DentalServiceScalarFieldEnum)[keyof typeof DentalServiceScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
+
+
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
 export const QueryMode = {
@@ -1293,6 +1411,15 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
 
 
@@ -1389,6 +1516,34 @@ export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'In
  * Reference to a field of type 'Int[]'
  */
 export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Decimal'
+ */
+export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal'>
+    
+
+
+/**
+ * Reference to a field of type 'Decimal[]'
+ */
+export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Json'
+ */
+export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+/**
+ * Reference to a field of type 'QueryMode'
+ */
+export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
 
 
@@ -1565,6 +1720,7 @@ export type GlobalOmitConfig = {
   blogPost?: Prisma.BlogPostOmit
   heroBanner?: Prisma.HeroBannerOmit
   faqItem?: Prisma.FaqItemOmit
+  dentalService?: Prisma.DentalServiceOmit
 }
 
 /* Types for Logging */

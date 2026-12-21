@@ -34,6 +34,15 @@ export type UserMinAggregateOutputType = {
   isActive: boolean | null
   dateOfBirth: Date | null
   gender: $Enums.Gender | null
+  bloodGroup: string | null
+  address: string | null
+  emergencyContactName: string | null
+  emergencyContactPhone: string | null
+  insuranceProvider: string | null
+  insurancePolicyId: string | null
+  reminderSms: boolean | null
+  reminderWhatsapp: boolean | null
+  reminderEmail: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -48,6 +57,15 @@ export type UserMaxAggregateOutputType = {
   isActive: boolean | null
   dateOfBirth: Date | null
   gender: $Enums.Gender | null
+  bloodGroup: string | null
+  address: string | null
+  emergencyContactName: string | null
+  emergencyContactPhone: string | null
+  insuranceProvider: string | null
+  insurancePolicyId: string | null
+  reminderSms: boolean | null
+  reminderWhatsapp: boolean | null
+  reminderEmail: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -62,6 +80,15 @@ export type UserCountAggregateOutputType = {
   isActive: number
   dateOfBirth: number
   gender: number
+  bloodGroup: number
+  address: number
+  emergencyContactName: number
+  emergencyContactPhone: number
+  insuranceProvider: number
+  insurancePolicyId: number
+  reminderSms: number
+  reminderWhatsapp: number
+  reminderEmail: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -78,6 +105,15 @@ export type UserMinAggregateInputType = {
   isActive?: true
   dateOfBirth?: true
   gender?: true
+  bloodGroup?: true
+  address?: true
+  emergencyContactName?: true
+  emergencyContactPhone?: true
+  insuranceProvider?: true
+  insurancePolicyId?: true
+  reminderSms?: true
+  reminderWhatsapp?: true
+  reminderEmail?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -92,6 +128,15 @@ export type UserMaxAggregateInputType = {
   isActive?: true
   dateOfBirth?: true
   gender?: true
+  bloodGroup?: true
+  address?: true
+  emergencyContactName?: true
+  emergencyContactPhone?: true
+  insuranceProvider?: true
+  insurancePolicyId?: true
+  reminderSms?: true
+  reminderWhatsapp?: true
+  reminderEmail?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -106,6 +151,15 @@ export type UserCountAggregateInputType = {
   isActive?: true
   dateOfBirth?: true
   gender?: true
+  bloodGroup?: true
+  address?: true
+  emergencyContactName?: true
+  emergencyContactPhone?: true
+  insuranceProvider?: true
+  insurancePolicyId?: true
+  reminderSms?: true
+  reminderWhatsapp?: true
+  reminderEmail?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -193,6 +247,15 @@ export type UserGroupByOutputType = {
   isActive: boolean
   dateOfBirth: Date | null
   gender: $Enums.Gender | null
+  bloodGroup: string | null
+  address: string | null
+  emergencyContactName: string | null
+  emergencyContactPhone: string | null
+  insuranceProvider: string | null
+  insurancePolicyId: string | null
+  reminderSms: boolean
+  reminderWhatsapp: boolean
+  reminderEmail: boolean
   createdAt: Date
   updatedAt: Date
   _count: UserCountAggregateOutputType | null
@@ -228,6 +291,15 @@ export type UserWhereInput = {
   isActive?: Prisma.BoolFilter<"User"> | boolean
   dateOfBirth?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   gender?: Prisma.EnumGenderNullableFilter<"User"> | $Enums.Gender | null
+  bloodGroup?: Prisma.StringNullableFilter<"User"> | string | null
+  address?: Prisma.StringNullableFilter<"User"> | string | null
+  emergencyContactName?: Prisma.StringNullableFilter<"User"> | string | null
+  emergencyContactPhone?: Prisma.StringNullableFilter<"User"> | string | null
+  insuranceProvider?: Prisma.StringNullableFilter<"User"> | string | null
+  insurancePolicyId?: Prisma.StringNullableFilter<"User"> | string | null
+  reminderSms?: Prisma.BoolFilter<"User"> | boolean
+  reminderWhatsapp?: Prisma.BoolFilter<"User"> | boolean
+  reminderEmail?: Prisma.BoolFilter<"User"> | boolean
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   patientAppointments?: Prisma.AppointmentListRelationFilter
@@ -246,6 +318,15 @@ export type UserOrderByWithRelationInput = {
   isActive?: Prisma.SortOrder
   dateOfBirth?: Prisma.SortOrderInput | Prisma.SortOrder
   gender?: Prisma.SortOrderInput | Prisma.SortOrder
+  bloodGroup?: Prisma.SortOrderInput | Prisma.SortOrder
+  address?: Prisma.SortOrderInput | Prisma.SortOrder
+  emergencyContactName?: Prisma.SortOrderInput | Prisma.SortOrder
+  emergencyContactPhone?: Prisma.SortOrderInput | Prisma.SortOrder
+  insuranceProvider?: Prisma.SortOrderInput | Prisma.SortOrder
+  insurancePolicyId?: Prisma.SortOrderInput | Prisma.SortOrder
+  reminderSms?: Prisma.SortOrder
+  reminderWhatsapp?: Prisma.SortOrder
+  reminderEmail?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   patientAppointments?: Prisma.AppointmentOrderByRelationAggregateInput
@@ -267,6 +348,15 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   isActive?: Prisma.BoolFilter<"User"> | boolean
   dateOfBirth?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   gender?: Prisma.EnumGenderNullableFilter<"User"> | $Enums.Gender | null
+  bloodGroup?: Prisma.StringNullableFilter<"User"> | string | null
+  address?: Prisma.StringNullableFilter<"User"> | string | null
+  emergencyContactName?: Prisma.StringNullableFilter<"User"> | string | null
+  emergencyContactPhone?: Prisma.StringNullableFilter<"User"> | string | null
+  insuranceProvider?: Prisma.StringNullableFilter<"User"> | string | null
+  insurancePolicyId?: Prisma.StringNullableFilter<"User"> | string | null
+  reminderSms?: Prisma.BoolFilter<"User"> | boolean
+  reminderWhatsapp?: Prisma.BoolFilter<"User"> | boolean
+  reminderEmail?: Prisma.BoolFilter<"User"> | boolean
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   patientAppointments?: Prisma.AppointmentListRelationFilter
@@ -285,6 +375,15 @@ export type UserOrderByWithAggregationInput = {
   isActive?: Prisma.SortOrder
   dateOfBirth?: Prisma.SortOrderInput | Prisma.SortOrder
   gender?: Prisma.SortOrderInput | Prisma.SortOrder
+  bloodGroup?: Prisma.SortOrderInput | Prisma.SortOrder
+  address?: Prisma.SortOrderInput | Prisma.SortOrder
+  emergencyContactName?: Prisma.SortOrderInput | Prisma.SortOrder
+  emergencyContactPhone?: Prisma.SortOrderInput | Prisma.SortOrder
+  insuranceProvider?: Prisma.SortOrderInput | Prisma.SortOrder
+  insurancePolicyId?: Prisma.SortOrderInput | Prisma.SortOrder
+  reminderSms?: Prisma.SortOrder
+  reminderWhatsapp?: Prisma.SortOrder
+  reminderEmail?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
@@ -305,6 +404,15 @@ export type UserScalarWhereWithAggregatesInput = {
   isActive?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   dateOfBirth?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   gender?: Prisma.EnumGenderNullableWithAggregatesFilter<"User"> | $Enums.Gender | null
+  bloodGroup?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  address?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  emergencyContactName?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  emergencyContactPhone?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  insuranceProvider?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  insurancePolicyId?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  reminderSms?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
+  reminderWhatsapp?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
+  reminderEmail?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
 }
@@ -319,6 +427,15 @@ export type UserCreateInput = {
   isActive?: boolean
   dateOfBirth?: Date | string | null
   gender?: $Enums.Gender | null
+  bloodGroup?: string | null
+  address?: string | null
+  emergencyContactName?: string | null
+  emergencyContactPhone?: string | null
+  insuranceProvider?: string | null
+  insurancePolicyId?: string | null
+  reminderSms?: boolean
+  reminderWhatsapp?: boolean
+  reminderEmail?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   patientAppointments?: Prisma.AppointmentCreateNestedManyWithoutPatientInput
@@ -337,6 +454,15 @@ export type UserUncheckedCreateInput = {
   isActive?: boolean
   dateOfBirth?: Date | string | null
   gender?: $Enums.Gender | null
+  bloodGroup?: string | null
+  address?: string | null
+  emergencyContactName?: string | null
+  emergencyContactPhone?: string | null
+  insuranceProvider?: string | null
+  insurancePolicyId?: string | null
+  reminderSms?: boolean
+  reminderWhatsapp?: boolean
+  reminderEmail?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   patientAppointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutPatientInput
@@ -355,6 +481,15 @@ export type UserUpdateInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableEnumGenderFieldUpdateOperationsInput | $Enums.Gender | null
+  bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emergencyContactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emergencyContactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  insuranceProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  insurancePolicyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reminderSms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderWhatsapp?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   patientAppointments?: Prisma.AppointmentUpdateManyWithoutPatientNestedInput
@@ -373,6 +508,15 @@ export type UserUncheckedUpdateInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableEnumGenderFieldUpdateOperationsInput | $Enums.Gender | null
+  bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emergencyContactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emergencyContactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  insuranceProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  insurancePolicyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reminderSms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderWhatsapp?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   patientAppointments?: Prisma.AppointmentUncheckedUpdateManyWithoutPatientNestedInput
@@ -391,6 +535,15 @@ export type UserCreateManyInput = {
   isActive?: boolean
   dateOfBirth?: Date | string | null
   gender?: $Enums.Gender | null
+  bloodGroup?: string | null
+  address?: string | null
+  emergencyContactName?: string | null
+  emergencyContactPhone?: string | null
+  insuranceProvider?: string | null
+  insurancePolicyId?: string | null
+  reminderSms?: boolean
+  reminderWhatsapp?: boolean
+  reminderEmail?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -405,6 +558,15 @@ export type UserUpdateManyMutationInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableEnumGenderFieldUpdateOperationsInput | $Enums.Gender | null
+  bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emergencyContactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emergencyContactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  insuranceProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  insurancePolicyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reminderSms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderWhatsapp?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -419,6 +581,15 @@ export type UserUncheckedUpdateManyInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableEnumGenderFieldUpdateOperationsInput | $Enums.Gender | null
+  bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emergencyContactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emergencyContactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  insuranceProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  insurancePolicyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reminderSms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderWhatsapp?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -433,6 +604,15 @@ export type UserCountOrderByAggregateInput = {
   isActive?: Prisma.SortOrder
   dateOfBirth?: Prisma.SortOrder
   gender?: Prisma.SortOrder
+  bloodGroup?: Prisma.SortOrder
+  address?: Prisma.SortOrder
+  emergencyContactName?: Prisma.SortOrder
+  emergencyContactPhone?: Prisma.SortOrder
+  insuranceProvider?: Prisma.SortOrder
+  insurancePolicyId?: Prisma.SortOrder
+  reminderSms?: Prisma.SortOrder
+  reminderWhatsapp?: Prisma.SortOrder
+  reminderEmail?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -447,6 +627,15 @@ export type UserMaxOrderByAggregateInput = {
   isActive?: Prisma.SortOrder
   dateOfBirth?: Prisma.SortOrder
   gender?: Prisma.SortOrder
+  bloodGroup?: Prisma.SortOrder
+  address?: Prisma.SortOrder
+  emergencyContactName?: Prisma.SortOrder
+  emergencyContactPhone?: Prisma.SortOrder
+  insuranceProvider?: Prisma.SortOrder
+  insurancePolicyId?: Prisma.SortOrder
+  reminderSms?: Prisma.SortOrder
+  reminderWhatsapp?: Prisma.SortOrder
+  reminderEmail?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -461,6 +650,15 @@ export type UserMinOrderByAggregateInput = {
   isActive?: Prisma.SortOrder
   dateOfBirth?: Prisma.SortOrder
   gender?: Prisma.SortOrder
+  bloodGroup?: Prisma.SortOrder
+  address?: Prisma.SortOrder
+  emergencyContactName?: Prisma.SortOrder
+  emergencyContactPhone?: Prisma.SortOrder
+  insuranceProvider?: Prisma.SortOrder
+  insurancePolicyId?: Prisma.SortOrder
+  reminderSms?: Prisma.SortOrder
+  reminderWhatsapp?: Prisma.SortOrder
+  reminderEmail?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -573,6 +771,15 @@ export type UserCreateWithoutMedicalIntakeInput = {
   isActive?: boolean
   dateOfBirth?: Date | string | null
   gender?: $Enums.Gender | null
+  bloodGroup?: string | null
+  address?: string | null
+  emergencyContactName?: string | null
+  emergencyContactPhone?: string | null
+  insuranceProvider?: string | null
+  insurancePolicyId?: string | null
+  reminderSms?: boolean
+  reminderWhatsapp?: boolean
+  reminderEmail?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   patientAppointments?: Prisma.AppointmentCreateNestedManyWithoutPatientInput
@@ -590,6 +797,15 @@ export type UserUncheckedCreateWithoutMedicalIntakeInput = {
   isActive?: boolean
   dateOfBirth?: Date | string | null
   gender?: $Enums.Gender | null
+  bloodGroup?: string | null
+  address?: string | null
+  emergencyContactName?: string | null
+  emergencyContactPhone?: string | null
+  insuranceProvider?: string | null
+  insurancePolicyId?: string | null
+  reminderSms?: boolean
+  reminderWhatsapp?: boolean
+  reminderEmail?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   patientAppointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutPatientInput
@@ -623,6 +839,15 @@ export type UserUpdateWithoutMedicalIntakeInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableEnumGenderFieldUpdateOperationsInput | $Enums.Gender | null
+  bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emergencyContactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emergencyContactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  insuranceProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  insurancePolicyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reminderSms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderWhatsapp?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   patientAppointments?: Prisma.AppointmentUpdateManyWithoutPatientNestedInput
@@ -640,6 +865,15 @@ export type UserUncheckedUpdateWithoutMedicalIntakeInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableEnumGenderFieldUpdateOperationsInput | $Enums.Gender | null
+  bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emergencyContactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emergencyContactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  insuranceProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  insurancePolicyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reminderSms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderWhatsapp?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   patientAppointments?: Prisma.AppointmentUncheckedUpdateManyWithoutPatientNestedInput
@@ -657,6 +891,15 @@ export type UserCreateWithoutPatientAppointmentsInput = {
   isActive?: boolean
   dateOfBirth?: Date | string | null
   gender?: $Enums.Gender | null
+  bloodGroup?: string | null
+  address?: string | null
+  emergencyContactName?: string | null
+  emergencyContactPhone?: string | null
+  insuranceProvider?: string | null
+  insurancePolicyId?: string | null
+  reminderSms?: boolean
+  reminderWhatsapp?: boolean
+  reminderEmail?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   dentistAppointments?: Prisma.AppointmentCreateNestedManyWithoutDentistInput
@@ -674,6 +917,15 @@ export type UserUncheckedCreateWithoutPatientAppointmentsInput = {
   isActive?: boolean
   dateOfBirth?: Date | string | null
   gender?: $Enums.Gender | null
+  bloodGroup?: string | null
+  address?: string | null
+  emergencyContactName?: string | null
+  emergencyContactPhone?: string | null
+  insuranceProvider?: string | null
+  insurancePolicyId?: string | null
+  reminderSms?: boolean
+  reminderWhatsapp?: boolean
+  reminderEmail?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   dentistAppointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutDentistInput
@@ -696,6 +948,15 @@ export type UserCreateWithoutDentistAppointmentsInput = {
   isActive?: boolean
   dateOfBirth?: Date | string | null
   gender?: $Enums.Gender | null
+  bloodGroup?: string | null
+  address?: string | null
+  emergencyContactName?: string | null
+  emergencyContactPhone?: string | null
+  insuranceProvider?: string | null
+  insurancePolicyId?: string | null
+  reminderSms?: boolean
+  reminderWhatsapp?: boolean
+  reminderEmail?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   patientAppointments?: Prisma.AppointmentCreateNestedManyWithoutPatientInput
@@ -713,6 +974,15 @@ export type UserUncheckedCreateWithoutDentistAppointmentsInput = {
   isActive?: boolean
   dateOfBirth?: Date | string | null
   gender?: $Enums.Gender | null
+  bloodGroup?: string | null
+  address?: string | null
+  emergencyContactName?: string | null
+  emergencyContactPhone?: string | null
+  insuranceProvider?: string | null
+  insurancePolicyId?: string | null
+  reminderSms?: boolean
+  reminderWhatsapp?: boolean
+  reminderEmail?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   patientAppointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutPatientInput
@@ -746,6 +1016,15 @@ export type UserUpdateWithoutPatientAppointmentsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableEnumGenderFieldUpdateOperationsInput | $Enums.Gender | null
+  bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emergencyContactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emergencyContactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  insuranceProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  insurancePolicyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reminderSms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderWhatsapp?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dentistAppointments?: Prisma.AppointmentUpdateManyWithoutDentistNestedInput
@@ -763,6 +1042,15 @@ export type UserUncheckedUpdateWithoutPatientAppointmentsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableEnumGenderFieldUpdateOperationsInput | $Enums.Gender | null
+  bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emergencyContactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emergencyContactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  insuranceProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  insurancePolicyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reminderSms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderWhatsapp?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dentistAppointments?: Prisma.AppointmentUncheckedUpdateManyWithoutDentistNestedInput
@@ -791,6 +1079,15 @@ export type UserUpdateWithoutDentistAppointmentsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableEnumGenderFieldUpdateOperationsInput | $Enums.Gender | null
+  bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emergencyContactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emergencyContactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  insuranceProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  insurancePolicyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reminderSms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderWhatsapp?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   patientAppointments?: Prisma.AppointmentUpdateManyWithoutPatientNestedInput
@@ -808,6 +1105,15 @@ export type UserUncheckedUpdateWithoutDentistAppointmentsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableEnumGenderFieldUpdateOperationsInput | $Enums.Gender | null
+  bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emergencyContactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emergencyContactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  insuranceProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  insurancePolicyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reminderSms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderWhatsapp?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   patientAppointments?: Prisma.AppointmentUncheckedUpdateManyWithoutPatientNestedInput
@@ -825,6 +1131,15 @@ export type UserCreateWithoutBlogPostsInput = {
   isActive?: boolean
   dateOfBirth?: Date | string | null
   gender?: $Enums.Gender | null
+  bloodGroup?: string | null
+  address?: string | null
+  emergencyContactName?: string | null
+  emergencyContactPhone?: string | null
+  insuranceProvider?: string | null
+  insurancePolicyId?: string | null
+  reminderSms?: boolean
+  reminderWhatsapp?: boolean
+  reminderEmail?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   patientAppointments?: Prisma.AppointmentCreateNestedManyWithoutPatientInput
@@ -842,6 +1157,15 @@ export type UserUncheckedCreateWithoutBlogPostsInput = {
   isActive?: boolean
   dateOfBirth?: Date | string | null
   gender?: $Enums.Gender | null
+  bloodGroup?: string | null
+  address?: string | null
+  emergencyContactName?: string | null
+  emergencyContactPhone?: string | null
+  insuranceProvider?: string | null
+  insurancePolicyId?: string | null
+  reminderSms?: boolean
+  reminderWhatsapp?: boolean
+  reminderEmail?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   patientAppointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutPatientInput
@@ -875,6 +1199,15 @@ export type UserUpdateWithoutBlogPostsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableEnumGenderFieldUpdateOperationsInput | $Enums.Gender | null
+  bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emergencyContactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emergencyContactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  insuranceProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  insurancePolicyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reminderSms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderWhatsapp?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   patientAppointments?: Prisma.AppointmentUpdateManyWithoutPatientNestedInput
@@ -892,6 +1225,15 @@ export type UserUncheckedUpdateWithoutBlogPostsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableEnumGenderFieldUpdateOperationsInput | $Enums.Gender | null
+  bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emergencyContactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emergencyContactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  insuranceProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  insurancePolicyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reminderSms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderWhatsapp?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   patientAppointments?: Prisma.AppointmentUncheckedUpdateManyWithoutPatientNestedInput
@@ -958,6 +1300,15 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   isActive?: boolean
   dateOfBirth?: boolean
   gender?: boolean
+  bloodGroup?: boolean
+  address?: boolean
+  emergencyContactName?: boolean
+  emergencyContactPhone?: boolean
+  insuranceProvider?: boolean
+  insurancePolicyId?: boolean
+  reminderSms?: boolean
+  reminderWhatsapp?: boolean
+  reminderEmail?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   patientAppointments?: boolean | Prisma.User$patientAppointmentsArgs<ExtArgs>
@@ -977,6 +1328,15 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   isActive?: boolean
   dateOfBirth?: boolean
   gender?: boolean
+  bloodGroup?: boolean
+  address?: boolean
+  emergencyContactName?: boolean
+  emergencyContactPhone?: boolean
+  insuranceProvider?: boolean
+  insurancePolicyId?: boolean
+  reminderSms?: boolean
+  reminderWhatsapp?: boolean
+  reminderEmail?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["user"]>
@@ -991,6 +1351,15 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   isActive?: boolean
   dateOfBirth?: boolean
   gender?: boolean
+  bloodGroup?: boolean
+  address?: boolean
+  emergencyContactName?: boolean
+  emergencyContactPhone?: boolean
+  insuranceProvider?: boolean
+  insurancePolicyId?: boolean
+  reminderSms?: boolean
+  reminderWhatsapp?: boolean
+  reminderEmail?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["user"]>
@@ -1005,11 +1374,20 @@ export type UserSelectScalar = {
   isActive?: boolean
   dateOfBirth?: boolean
   gender?: boolean
+  bloodGroup?: boolean
+  address?: boolean
+  emergencyContactName?: boolean
+  emergencyContactPhone?: boolean
+  insuranceProvider?: boolean
+  insurancePolicyId?: boolean
+  reminderSms?: boolean
+  reminderWhatsapp?: boolean
+  reminderEmail?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "phone" | "avatar" | "role" | "isActive" | "dateOfBirth" | "gender" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "phone" | "avatar" | "role" | "isActive" | "dateOfBirth" | "gender" | "bloodGroup" | "address" | "emergencyContactName" | "emergencyContactPhone" | "insuranceProvider" | "insurancePolicyId" | "reminderSms" | "reminderWhatsapp" | "reminderEmail" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   patientAppointments?: boolean | Prisma.User$patientAppointmentsArgs<ExtArgs>
   dentistAppointments?: boolean | Prisma.User$dentistAppointmentsArgs<ExtArgs>
@@ -1038,6 +1416,15 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     isActive: boolean
     dateOfBirth: Date | null
     gender: $Enums.Gender | null
+    bloodGroup: string | null
+    address: string | null
+    emergencyContactName: string | null
+    emergencyContactPhone: string | null
+    insuranceProvider: string | null
+    insurancePolicyId: string | null
+    reminderSms: boolean
+    reminderWhatsapp: boolean
+    reminderEmail: boolean
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["user"]>
@@ -1476,6 +1863,15 @@ export interface UserFieldRefs {
   readonly isActive: Prisma.FieldRef<"User", 'Boolean'>
   readonly dateOfBirth: Prisma.FieldRef<"User", 'DateTime'>
   readonly gender: Prisma.FieldRef<"User", 'Gender'>
+  readonly bloodGroup: Prisma.FieldRef<"User", 'String'>
+  readonly address: Prisma.FieldRef<"User", 'String'>
+  readonly emergencyContactName: Prisma.FieldRef<"User", 'String'>
+  readonly emergencyContactPhone: Prisma.FieldRef<"User", 'String'>
+  readonly insuranceProvider: Prisma.FieldRef<"User", 'String'>
+  readonly insurancePolicyId: Prisma.FieldRef<"User", 'String'>
+  readonly reminderSms: Prisma.FieldRef<"User", 'Boolean'>
+  readonly reminderWhatsapp: Prisma.FieldRef<"User", 'Boolean'>
+  readonly reminderEmail: Prisma.FieldRef<"User", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"User", 'DateTime'>
 }

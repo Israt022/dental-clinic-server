@@ -89,6 +89,15 @@ export const UserScalarFieldEnum = {
   isActive: 'isActive',
   dateOfBirth: 'dateOfBirth',
   gender: 'gender',
+  bloodGroup: 'bloodGroup',
+  address: 'address',
+  emergencyContactName: 'emergencyContactName',
+  emergencyContactPhone: 'emergencyContactPhone',
+  insuranceProvider: 'insuranceProvider',
+  insurancePolicyId: 'insurancePolicyId',
+  reminderSms: 'reminderSms',
+  reminderWhatsapp: 'reminderWhatsapp',
+  reminderEmail: 'reminderEmail',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -106,6 +115,9 @@ export const MedicalIntakeScalarFieldEnum = {
   currentMedications: 'currentMedications',
   privacyConsent: 'privacyConsent',
   consentedAt: 'consentedAt',
+  bloodThinners: 'bloodThinners',
+  chronicConditions: 'chronicConditions',
+  dentalAnxietyLevel: 'dentalAnxietyLevel',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

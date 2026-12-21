@@ -19,9 +19,21 @@ model User {
   phone       String?   @unique
   avatar      String?
   role        UserRole  @default(Patient)
-  isActive Boolean @default(true)
+  isActive    Boolean   @default(true)
   dateOfBirth DateTime?
   gender      Gender?
+
+  bloodGroup String?
+
+  address               String?
+  emergencyContactName  String?
+  emergencyContactPhone String?
+  insuranceProvider     String?
+  insurancePolicyId     String?
+
+  reminderSms      Boolean @default(true)
+  reminderWhatsapp Boolean @default(true)
+  reminderEmail    Boolean @default(true)
 
   patientAppointments Appointment[] @relation("PatientAppointments")
   dentistAppointments Appointment[] @relation("DentistAppointments")
@@ -47,6 +59,10 @@ model MedicalIntake {
   privacyConsent     Boolean   @default(false)
   consentedAt        DateTime?
 
+  bloodThinners      Boolean @default(false)
+  chronicConditions  String?
+  dentalAnxietyLevel String?
+
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   createdAt DateTime @default(now())
@@ -54,7 +70,6 @@ model MedicalIntake {
 
   @@map("medical_intakes")
 }
-
 
 model Appointment {
   id String @id @default(uuid())
@@ -83,16 +98,15 @@ model Appointment {
   @@map("appointments")
 }
 
-
 model OtpVerification {
-  id          String    @id @default(uuid())
-  phone       String
-  codeHash    String
-  purpose     String    @default("LOGIN")
-  expiresAt   DateTime
-  attempts    Int       @default(0)
-  consumedAt  DateTime?
-  createdAt   DateTime  @default(now())
+  id         String    @id @default(uuid())
+  phone      String
+  codeHash   String
+  purpose    String    @default("LOGIN")
+  expiresAt  DateTime
+  attempts   Int       @default(0)
+  consumedAt DateTime?
+  createdAt  DateTime  @default(now())
 
   @@index([phone, purpose, createdAt])
   @@map("otp_verifications")
@@ -201,22 +215,22 @@ model FaqItem {
 }
 
 model DentalService {
-  id                String   @id @default(uuid())
-  name              String
-  slug              String   @unique
-  category          String
-  shortDescription  String  @db.Text
-  overview          String  @db.Text
-  anesthesiaNote    String? @db.Text
+  id               String  @id @default(uuid())
+  name             String
+  slug             String  @unique
+  category         String
+  shortDescription String  @db.Text
+  overview         String  @db.Text
+  anesthesiaNote   String? @db.Text
 
-  durationMins      Int
-  bufferMins        Int      @default(0)
+  durationMins Int
+  bufferMins   Int @default(0)
 
-  basePrice         Decimal  @db.Decimal(10, 2)
-  depositAmount     Decimal  @default(0) @db.Decimal(10, 2)
+  basePrice     Decimal @db.Decimal(10, 2)
+  depositAmount Decimal @default(0) @db.Decimal(10, 2)
 
-  iconName          String?
-  isActive          Boolean  @default(true)
+  iconName            String?
+  isActive            Boolean @default(true)
   isCalculatorEnabled Boolean @default(true)
 
   symptoms          Json
@@ -225,10 +239,10 @@ model DentalService {
   contraindications Json
   calculatorMeta    Json?
 
-  postOpSummary     String?  @db.Text
+  postOpSummary String? @db.Text
 
-  createdAt         DateTime @default(now())
-  updatedAt         DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@index([category, isActive])
   @@index([isActive, isCalculatorEnabled])

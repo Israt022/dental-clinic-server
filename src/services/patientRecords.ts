@@ -2,6 +2,23 @@ import { Request, Response, Router } from "express";
 import prisma from "../lib/prisma";
 import authenticate from "../middleware/auth";
 
+type ToothConditionRow = {
+    toothNumber: number;
+    condition: string;
+    treatmentDate: Date | null;
+    notes: string | null;
+    materialUsed: string | null;
+};
+
+type TreatmentPlanItemRow = {
+    visitNumber: number;
+    status: string;
+};
+
+type TreatmentPlanRow = {
+    items: TreatmentPlanItemRow[];
+};
+
 const router = Router();
 
 router.use(authenticate);
@@ -43,8 +60,11 @@ router.get("/summary", async (_req: Request, res: Response) => {
                 }),
             ]);
 
-        const conditionMap = new Map(
-            toothConditions.map((tooth) => [tooth.toothNumber, tooth])
+        const conditionMap = new Map<number, ToothConditionRow>(
+            toothConditions.map((tooth: ToothConditionRow) => [
+                tooth.toothNumber,
+                tooth,
+            ])
         );
 
         const teeth = Array.from({ length: 32 }, (_, index) => {
@@ -247,19 +267,22 @@ router.get("/treatment-plans", async (_req: Request, res: Response) => {
             },
         });
 
-        const data = treatmentPlans.map((plan) => {
+        const data = treatmentPlans.map((plan: TreatmentPlanRow) => {
             const totalVisits = new Set(
-                plan.items.map((item) => item.visitNumber)
+                plan.items.map((item: TreatmentPlanItemRow) => item.visitNumber)
             ).size;
 
             const completedVisits = new Set(
                 plan.items
-                    .filter((item) => item.status === "Completed")
-                    .map((item) => item.visitNumber)
+                    .filter(
+                        (item: TreatmentPlanItemRow) =>
+                            item.status === "Completed"
+                    )
+                    .map((item: TreatmentPlanItemRow) => item.visitNumber)
             ).size;
 
             const completedItems = plan.items.filter(
-                (item) => item.status === "Completed"
+                (item: TreatmentPlanItemRow) => item.status === "Completed"
             ).length;
 
             return {

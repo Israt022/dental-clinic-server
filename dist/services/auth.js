@@ -1,0 +1,730 @@
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const supabase_1 = __importDefault(require("../lib/supabase"));
+const prisma_1 = __importDefault(require("../lib/prisma"));
+const auth_1 = __importDefault(require("../middleware/auth"));
+const audit_1 = __importDefault(require("./audit"));
+const supabase_js_1 = require("@supabase/supabase-js");
+const authorize_1 = __importDefault(require("../middleware/authorize"));
+const crypto_1 = require("crypto");
+const phoneOtpToken_1 = require("../utils/phoneOtpToken");
+const router = (0, express_1.Router)();
+const createUserSupabaseClient = (accessToken) => {
+    const url = process.env.SUPABASE_URL;
+    const key = process.env.SUPABASE_PUBLISHABLE_KEY;
+    if (!url || !key) {
+        throw new Error("Supabase configuration is missing.");
+    }
+    return (0, supabase_js_1.createClient)(url, key, {
+        auth: {
+            autoRefreshToken: false,
+            persistSession: false,
+            detectSessionInUrl: false,
+        },
+        ...(accessToken
+            ? {
+                global: {
+                    headers: {
+                        Authorization: `Bearer ${accessToken}`,
+                    },
+                },
+            }
+            : {}),
+    });
+};
+const isStaffRole = (role) => ["Dentist", "Receptionist", "ClinicAdmin"].includes(role);
+// Patient Login - Email & Password
+router.post("/login", async (req, res) => {
+    try {
+        const { email, password } = req.body;
+        if (!email || !password) {
+            return res.status(400).json({
+                success: false,
+                message: "Email and password are required.",
+            });
+        }
+        const { data, error } = await supabase_1.default.auth.signInWithPassword({
+            email,
+            password,
+        });
+        if (error || !data.user || !data.session) {
+            return res.status(401).json({
+                success: false,
+                message: error?.message || "Invalid login credentials.",
+            });
+        }
+        const user = await prisma_1.default.user.findUnique({
+            where: { id: data.user.id },
+            select: {
+                id: true,
+                name: true,
+                email: true,
+                phone: true,
+                role: true,
+            },
+        });
+        if (!user) {
+            return res.status(403).json({
+                success: false,
+                message: "User profile not found.",
+            });
+        }
+        if (user.role !== "Patient") {
+            return res.status(403).json({
+                success: false,
+                message: "Please use the staff login portal.",
+            });
+        }
+        await (0, audit_1.default)({
+            req,
+            action: "PATIENT_LOGIN",
+            userId: user.id,
+        });
+        return res.status(200).json({
+            success: true,
+            message: "Login successful.",
+            data: {
+                user,
+                session: data.session,
+            },
+        });
+    }
+    catch (error) {
+        console.error("PATIENT LOGIN ERROR:", error);
+        return res.status(500).json({
+            success: false,
+            message: "Login failed.",
+        });
+    }
+});
+const normalizePhone = (phone) => {
+    if (typeof phone !== "string")
+        return null;
+    const normalized = phone.trim();
+    return /^\+[1-9]\d{7,14}$/.test(normalized)
+        ? normalized
+        : null;
+};
+const hashOtp = (phone, otp) => (0, crypto_1.createHash)("sha256")
+    .update(`${phone}:${otp}`)
+    .digest("hex");
+// Patient - Send Backend Generated OTP
+router.post("/otp/send", async (req, res) => {
+    try {
+        const phone = normalizePhone(req.body.phone);
+        if (!phone) {
+            return res.status(400).json({
+                success: false,
+                message: "Enter a valid international phone number.",
+            });
+        }
+        const patient = await prisma_1.default.user.findFirst({
+            where: { phone, role: "Patient" },
+            select: { id: true },
+        });
+        if (!patient) {
+            return res.status(200).json({
+                success: true,
+                message: "If this number is registered, an OTP will be available.",
+            });
+        }
+        const now = new Date();
+        // Remove previous unused OTPs for this phone
+        await prisma_1.default.otpVerification.deleteMany({
+            where: {
+                phone,
+                purpose: "LOGIN",
+                consumedAt: null,
+            },
+        });
+        const otp = (0, crypto_1.randomInt)(100000, 1000000).toString();
+        await prisma_1.default.otpVerification.create({
+            data: {
+                phone,
+                codeHash: hashOtp(phone, otp),
+                purpose: "LOGIN",
+                expiresAt: new Date(now.getTime() + 5 * 60 * 1000),
+            },
+        });
+        // Development only: show OTP in backend terminal
+        if (process.env.NODE_ENV !== "production") {
+            console.log(`[DEV OTP] ${phone}: ${otp}`);
+        }
+        return res.status(200).json({
+            success: true,
+            message: "If this number is registered, an OTP will be available.",
+        });
+    }
+    catch (error) {
+        console.error("OTP SEND ERROR:", error);
+        return res.status(500).json({
+            success: false,
+            message: "Failed to generate OTP.",
+        });
+    }
+});
+// Patient - Verify Backend Generated OTP
+router.post("/otp/verify", async (req, res) => {
+    try {
+        const phone = normalizePhone(req.body.phone);
+        const { token } = req.body;
+        if (!phone) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid phone number.",
+            });
+        }
+        if (typeof token !== "string" || !/^\d{6}$/.test(token.trim())) {
+            return res.status(400).json({
+                success: false,
+                message: "Enter a valid 6-digit OTP.",
+            });
+        }
+        const otpRecord = await prisma_1.default.otpVerification.findFirst({
+            where: {
+                phone,
+                purpose: "LOGIN",
+                consumedAt: null,
+                expiresAt: { gt: new Date() },
+                attempts: { lt: 5 },
+            },
+            orderBy: { createdAt: "desc" },
+        });
+        if (!otpRecord) {
+            return res.status(401).json({
+                success: false,
+                message: "Invalid or expired OTP.",
+            });
+        }
+        const submittedHash = Buffer.from(hashOtp(phone, token.trim()), "hex");
+        const savedHash = Buffer.from(otpRecord.codeHash, "hex");
+        const isValid = submittedHash.length === savedHash.length &&
+            (0, crypto_1.timingSafeEqual)(submittedHash, savedHash);
+        if (!isValid) {
+            await prisma_1.default.otpVerification.update({
+                where: { id: otpRecord.id },
+                data: { attempts: { increment: 1 } },
+            });
+            return res.status(401).json({
+                success: false,
+                message: "Invalid or expired OTP.",
+            });
+        }
+        // Consume OTP only once
+        const consumed = await prisma_1.default.otpVerification.updateMany({
+            where: {
+                id: otpRecord.id,
+                consumedAt: null,
+                attempts: { lt: 5 },
+                expiresAt: { gt: new Date() },
+            },
+            data: { consumedAt: new Date() },
+        });
+        if (consumed.count !== 1) {
+            return res.status(401).json({
+                success: false,
+                message: "OTP has already been used or expired.",
+            });
+        }
+        const user = await prisma_1.default.user.findFirst({
+            where: {
+                phone,
+                role: "Patient",
+            },
+            select: {
+                id: true,
+                name: true,
+                email: true,
+                phone: true,
+                role: true,
+            },
+        });
+        if (!user) {
+            return res.status(403).json({
+                success: false,
+                message: "Patient profile not found.",
+            });
+        }
+        // Link previous guest appointments to the verified patient
+        const linkedAppointments = await prisma_1.default.appointment.updateMany({
+            where: {
+                patientId: null,
+                guestPhone: user.phone,
+            },
+            data: {
+                patientId: user.id,
+            },
+        });
+        const { accessToken, jti } = (0, phoneOtpToken_1.createPhoneOtpToken)(user.id);
+        await prisma_1.default.phoneOtpSession.create({
+            data: {
+                userId: user.id,
+                jti,
+                expiresAt: new Date(Date.now() + 24 * 60 * 60 * 1000),
+            },
+        });
+        await (0, audit_1.default)({
+            req,
+            action: "PATIENT_OTP_LOGIN",
+            userId: user.id,
+        });
+        return res.status(200).json({
+            success: true,
+            message: "Phone OTP login successful.",
+            data: {
+                user,
+                accessToken,
+                tokenType: "Bearer",
+                expiresIn: 86400,
+            },
+        });
+    }
+    catch (error) {
+        console.error("OTP VERIFY ERROR:", error);
+        return res.status(500).json({
+            success: false,
+            message: "OTP verification failed.",
+        });
+    }
+});
+// Patient - Send Phone Verification OTP
+router.post("/phone/send", auth_1.default, async (req, res) => {
+    try {
+        const { phone } = req.body;
+        const profile = res.locals.profile;
+        if (profile.role !== "Patient") {
+            return res.status(403).json({
+                success: false,
+                message: "Only patients can verify phone numbers.",
+            });
+        }
+        if (typeof phone !== "string" || !/^\+[1-9]\d{7,14}$/.test(phone.trim())) {
+            return res.status(400).json({
+                success: false,
+                message: "Phone number must be in international format, e.g. +8801XXXXXXXXX.",
+            });
+        }
+        const normalizedPhone = phone.trim();
+        if (profile.phone !== normalizedPhone) {
+            return res.status(400).json({
+                success: false,
+                message: "Phone number must match your registered phone number.",
+            });
+        }
+        const existingUser = await prisma_1.default.user.findFirst({
+            where: {
+                phone: normalizedPhone,
+                id: { not: profile.id },
+            },
+        });
+        if (existingUser) {
+            return res.status(409).json({
+                success: false,
+                message: "This phone number is already associated with another account.",
+            });
+        }
+        const authClient = createUserSupabaseClient(res.locals.accessToken);
+        const { error } = await authClient.auth.updateUser({
+            phone: normalizedPhone,
+        });
+        if (error) {
+            return res.status(400).json({
+                success: false,
+                message: error.message,
+            });
+        }
+        return res.status(200).json({
+            success: true,
+            message: "Phone verification OTP sent successfully.",
+        });
+    }
+    catch (error) {
+        console.error("PHONE OTP SEND ERROR:", error);
+        return res.status(500).json({
+            success: false,
+            message: "Unable to send phone verification OTP.",
+        });
+    }
+});
+// Patient - Verify Phone Number
+router.post("/phone/verify", auth_1.default, async (req, res) => {
+    try {
+        const { phone, token } = req.body;
+        const profile = res.locals.profile;
+        if (profile.role !== "Patient") {
+            return res.status(403).json({
+                success: false,
+                message: "Only patients can verify phone numbers.",
+            });
+        }
+        if (typeof phone !== "string" ||
+            !/^\+[1-9]\d{7,14}$/.test(phone.trim())) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid phone number.",
+            });
+        }
+        if (typeof token !== "string" ||
+            !/^\d{6}$/.test(token.trim())) {
+            return res.status(400).json({
+                success: false,
+                message: "Please provide a valid 6-digit OTP.",
+            });
+        }
+        const normalizedPhone = phone.trim();
+        if (profile.phone !== normalizedPhone) {
+            return res.status(400).json({
+                success: false,
+                message: "Phone number does not match your registered number.",
+            });
+        }
+        const authClient = createUserSupabaseClient(res.locals.accessToken);
+        const { data, error } = await authClient.auth.verifyOtp({
+            phone: normalizedPhone,
+            token: token.trim(),
+            type: "phone_change",
+        });
+        if (error || !data.user) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid or expired OTP.",
+            });
+        }
+        if (data.user.id !== profile.id || data.user.phone !== normalizedPhone) {
+            return res.status(403).json({
+                success: false,
+                message: "Phone verification could not be confirmed.",
+            });
+        }
+        await (0, audit_1.default)({
+            req,
+            action: "PATIENT_PHONE_VERIFIED",
+            userId: profile.id,
+        });
+        return res.status(200).json({
+            success: true,
+            message: "Phone number verified successfully.",
+        });
+    }
+    catch (error) {
+        console.error("PHONE OTP VERIFY ERROR:", error);
+        return res.status(500).json({
+            success: false,
+            message: "Phone verification failed.",
+        });
+    }
+});
+// Patient - Google OAuth URL
+router.get("/google", async (req, res) => {
+    try {
+        const { data, error } = await supabase_1.default.auth.signInWithOAuth({
+            provider: "google",
+            options: {
+                redirectTo: process.env.GOOGLE_AUTH_REDIRECT_URL,
+            },
+        });
+        if (error) {
+            return res.status(400).json({
+                success: false,
+                message: error.message,
+            });
+        }
+        return res.status(200).json({
+            success: true,
+            data: {
+                url: data.url,
+            },
+        });
+    }
+    catch (error) {
+        console.error("GOOGLE AUTH ERROR:", error);
+        return res.status(500).json({
+            success: false,
+            message: "Google authentication failed.",
+        });
+    }
+});
+// Forgot Password - Send Email Reset Link
+router.post("/forgot-password", async (req, res) => {
+    try {
+        const { email } = req.body;
+        if (!email) {
+            return res.status(400).json({
+                success: false,
+                message: "Email is required.",
+            });
+        }
+        const { error } = await supabase_1.default.auth.resetPasswordForEmail(email, {
+            redirectTo: process.env.PASSWORD_RESET_REDIRECT_URL,
+        });
+        if (error) {
+            return res.status(400).json({
+                success: false,
+                message: error.message,
+            });
+        }
+        return res.status(200).json({
+            success: true,
+            message: "If the account exists, a password reset link has been sent.",
+        });
+    }
+    catch (error) {
+        console.error("FORGOT PASSWORD ERROR:", error);
+        return res.status(500).json({
+            success: false,
+            message: "Password reset request failed.",
+        });
+    }
+});
+/* STAFF LOGIN - EMAIL & PASSWORD + MFA CHALLENGE */
+router.post("/staff/login", async (req, res) => {
+    try {
+        const { email, password } = req.body;
+        if (typeof email !== "string" ||
+            !email.trim() ||
+            typeof password !== "string" ||
+            !password) {
+            return res.status(400).json({
+                success: false,
+                message: "Email and password are required.",
+            });
+        }
+        const authClient = createUserSupabaseClient();
+        const { data, error } = await authClient.auth.signInWithPassword({
+            email: email.trim().toLowerCase(),
+            password,
+        });
+        if (error || !data.user || !data.session) {
+            console.error("STAFF LOGIN ERROR:", error?.message);
+            return res.status(401).json({
+                success: false,
+                message: "Invalid login credentials.",
+            });
+        }
+        const user = await prisma_1.default.user.findUnique({
+            where: { id: data.user.id },
+            select: {
+                id: true,
+                name: true,
+                email: true,
+                role: true,
+                isActive: true,
+            },
+        });
+        if (!user || !isStaffRole(user.role)) {
+            return res.status(403).json({
+                success: false,
+                message: "Staff account not found.",
+            });
+        }
+        if (!user.isActive) {
+            return res.status(403).json({
+                success: false,
+                message: "Your staff account is inactive. Contact the administrator.",
+            });
+        }
+        const { data: factors, error: factorError } = await authClient.auth.mfa.listFactors();
+        if (factorError) {
+            console.error("STAFF MFA FACTOR ERROR:", factorError);
+            return res.status(400).json({
+                success: false,
+                message: factorError.message,
+            });
+        }
+        const verifiedFactor = factors.totp.find((factor) => factor.status === "verified");
+        await (0, audit_1.default)({
+            req,
+            action: "STAFF_PASSWORD_LOGIN",
+            userId: user.id,
+        });
+        if (!verifiedFactor) {
+            return res.status(200).json({
+                success: true,
+                message: "MFA setup is required.",
+                mfaSetupRequired: true,
+                data: {
+                    user,
+                    session: data.session,
+                },
+            });
+        }
+        return res.status(200).json({
+            success: true,
+            message: "MFA verification required.",
+            mfaRequired: true,
+            data: {
+                user,
+                factorId: verifiedFactor.id,
+                session: data.session,
+            },
+        });
+    }
+    catch (error) {
+        console.error("STAFF LOGIN ERROR:", error);
+        return res.status(500).json({
+            success: false,
+            message: "Staff login failed.",
+        });
+    }
+});
+/* STAFF MFA - ENROLL AUTHENTICATOR */
+router.post("/staff/mfa/enroll", auth_1.default, (0, authorize_1.default)("Dentist", "Receptionist", "ClinicAdmin"), async (req, res) => {
+    try {
+        const authClient = createUserSupabaseClient(res.locals.accessToken);
+        const { data, error } = await authClient.auth.mfa.enroll({
+            factorType: "totp",
+            friendlyName: "Dental Clinic Staff Authenticator",
+        });
+        if (error) {
+            return res.status(400).json({
+                success: false,
+                message: error.message,
+            });
+        }
+        return res.status(200).json({
+            success: true,
+            message: "Scan the QR code with your authenticator app.",
+            data: {
+                factorId: data.id,
+                qrCode: data.totp.qr_code,
+                secret: data.totp.secret,
+                uri: data.totp.uri,
+            },
+        });
+    }
+    catch (error) {
+        console.error("MFA ENROLL ERROR:", error);
+        return res.status(500).json({
+            success: false,
+            message: "MFA enrollment failed.",
+        });
+    }
+});
+/* STAFF MFA - VERIFY AUTHENTICATOR CODE */
+router.post("/staff/mfa/verify", auth_1.default, (0, authorize_1.default)("Dentist", "Receptionist", "ClinicAdmin"), async (req, res) => {
+    try {
+        // const { factorId, challengeId, code } = req.body;
+        const { factorId, code } = req.body;
+        if (!factorId || !code) {
+            return res.status(400).json({
+                success: false,
+                message: "Factor ID and authenticator code are required.",
+            });
+        }
+        const authClient = createUserSupabaseClient(res.locals.accessToken);
+        const { data, error } = await authClient.auth.mfa.challengeAndVerify({
+            factorId,
+            code,
+        });
+        if (error || !data.user || !data.access_token) {
+            return res.status(401).json({
+                success: false,
+                message: error?.message || "Invalid MFA code.",
+            });
+        }
+        await (0, audit_1.default)({
+            req,
+            action: "STAFF_MFA_VERIFIED",
+            userId: res.locals.profile.id,
+        });
+        return res.status(200).json({
+            success: true,
+            message: "Staff MFA verification successful.",
+            data: {
+                accessToken: data.access_token,
+                refreshToken: data.refresh_token,
+                tokenType: data.token_type,
+                expiresIn: data.expires_in,
+                user: data.user,
+            },
+        });
+    }
+    catch (error) {
+        console.error("STAFF MFA VERIFY ERROR:", error);
+        return res.status(500).json({
+            success: false,
+            message: "MFA verification failed.",
+        });
+    }
+});
+// Get Current Authenticated User
+router.get("/me", auth_1.default, async (req, res) => {
+    try {
+        const profile = res.locals.profile;
+        return res.status(200).json({
+            success: true,
+            data: {
+                user: {
+                    id: profile.id,
+                    name: profile.name,
+                    email: profile.email,
+                    role: profile.role,
+                },
+            },
+        });
+    }
+    catch (error) {
+        console.error("GET CURRENT USER ERROR:", error);
+        return res.status(500).json({
+            success: false,
+            message: "Unable to fetch user profile.",
+        });
+    }
+});
+// Logout
+router.post("/logout", auth_1.default, async (req, res) => {
+    try {
+        if (res.locals.authMethod === "PHONE_OTP") {
+            const sessionId = res.locals.phoneOtpSessionId;
+            if (!sessionId) {
+                return res.status(401).json({
+                    success: false,
+                    message: "Phone OTP session not found.",
+                });
+            }
+            await prisma_1.default.phoneOtpSession.updateMany({
+                where: {
+                    id: sessionId,
+                    userId: res.locals.profile.id,
+                    revokedAt: null,
+                },
+                data: {
+                    revokedAt: new Date(),
+                },
+            });
+        }
+        else {
+            const authClient = createUserSupabaseClient(res.locals.accessToken);
+            const { error } = await authClient.auth.signOut({
+                scope: "local",
+            });
+            if (error) {
+                return res.status(400).json({
+                    success: false,
+                    message: error.message,
+                });
+            }
+        }
+        await (0, audit_1.default)({
+            req,
+            action: "USER_LOGOUT",
+            userId: res.locals.profile.id,
+        });
+        return res.status(200).json({
+            success: true,
+            message: "Logged out successfully.",
+        });
+    }
+    catch (error) {
+        console.error("LOGOUT ERROR:", error);
+        return res.status(500).json({
+            success: false,
+            message: "Logout failed.",
+        });
+    }
+});
+exports.default = router;

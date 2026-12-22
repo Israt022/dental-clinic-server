@@ -1,0 +1,26 @@
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const appointment_1 = __importDefault(require("../services/appointment"));
+const user_1 = __importDefault(require("../services/user"));
+const auth_1 = __importDefault(require("../services/auth"));
+const staff_1 = __importDefault(require("../services/staff"));
+const cmsContent_1 = __importDefault(require("../services/cmsContent"));
+const publicContent_1 = __importDefault(require("../services/publicContent"));
+const patientProfile_1 = __importDefault(require("../services/patientProfile"));
+const patientRecords_1 = __importDefault(require("../services/patientRecords"));
+const doctorProfile_1 = __importDefault(require("../services/doctorProfile"));
+const router = (0, express_1.Router)();
+router.use("/auth", auth_1.default);
+router.use("/users", user_1.default);
+router.use("/staff", staff_1.default);
+router.use("/appointments", appointment_1.default);
+router.use("/cms/content", cmsContent_1.default);
+router.use("/public/content", publicContent_1.default);
+router.use("/patient", patientProfile_1.default);
+router.use("/patient-records", patientRecords_1.default);
+router.use("/doctor", doctorProfile_1.default);
+exports.default = router;

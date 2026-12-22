@@ -2,6 +2,33 @@ import { Request, Response, Router } from "express";
 import prisma from "../lib/prisma";
 import authenticate from "../middleware/auth";
 
+type DoctorScheduleAppointment = {
+    id: string;
+    appointmentDate: Date;
+    status: string;
+    reason: string | null;
+    guestName: string | null;
+    guestEmail: string | null;
+    guestPhone: string | null;
+
+    patient: {
+        id: string;
+        name: string;
+        email: string | null;
+        phone: string | null;
+        avatar: string | null;
+        dateOfBirth: Date | null;
+        bloodGroup: string | null;
+    } | null;
+
+    service: {
+        id: string;
+        name: string;
+        category: string;
+        durationMins: number;
+    } | null;
+};
+
 
 const router = Router();
 
@@ -187,39 +214,40 @@ router.get(
 
             const now = new Date();
 
-            const appointments = await prisma.appointment.findMany({
-                where: {
-                    dentistId: profile.id,
-                    appointmentDate: {
-                        gte: startDate,
-                        lt: endDate,
-                    },
-                },
-                orderBy: {
-                    appointmentDate: "asc",
-                },
-                include: {
-                    patient: {
-                        select: {
-                            id: true,
-                            name: true,
-                            email: true,
-                            phone: true,
-                            avatar: true,
-                            dateOfBirth: true,
-                            bloodGroup: true,
+            const appointments: DoctorScheduleAppointment[] =
+                await prisma.appointment.findMany({
+                    where: {
+                        dentistId: profile.id,
+                        appointmentDate: {
+                            gte: startDate,
+                            lt: endDate,
                         },
                     },
-                    service: {
-                        select: {
-                            id: true,
-                            name: true,
-                            category: true,
-                            durationMins: true,
+                    orderBy: {
+                        appointmentDate: "asc",
+                    },
+                    include: {
+                        patient: {
+                            select: {
+                                id: true,
+                                name: true,
+                                email: true,
+                                phone: true,
+                                avatar: true,
+                                dateOfBirth: true,
+                                bloodGroup: true,
+                            },
+                        },
+                        service: {
+                            select: {
+                                id: true,
+                                name: true,
+                                category: true,
+                                durationMins: true,
+                            },
                         },
                     },
-                },
-            });
+                });
 
             const waitingAppointments = appointments.filter(
                 (appointment) => appointment.status === "CheckedIn"

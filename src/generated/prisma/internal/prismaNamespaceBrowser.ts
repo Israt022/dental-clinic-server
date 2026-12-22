@@ -134,6 +134,7 @@ export const AppointmentScalarFieldEnum = {
   id: 'id',
   patientId: 'patientId',
   dentistId: 'dentistId',
+  serviceId: 'serviceId',
   guestName: 'guestName',
   guestEmail: 'guestEmail',
   guestPhone: 'guestPhone',

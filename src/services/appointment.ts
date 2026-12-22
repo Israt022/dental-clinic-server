@@ -133,6 +133,175 @@ router.get("/", async (req: Request, res: Response) => {
     }
 });
 
+
+/**
+ * GET - Logged-in Dentist's Daily Schedule
+ * GET /appointments/doctor/schedule?date=YYYY-MM-DD
+ */
+router.get(
+    "/doctor/schedule",
+    authenticate,
+    async (req: Request, res: Response) => {
+        try {
+            const userRole = res.locals.userRole;
+            const profile = res.locals.profile;
+
+            if (userRole !== "Dentist" || !profile?.id) {
+                return res.status(403).json({
+                    success: false,
+                    message: "Only dentists can access their schedule.",
+                });
+            }
+
+            const date = req.query.date;
+
+            if (
+                typeof date !== "string" ||
+                !/^\d{4}-\d{2}-\d{2}$/.test(date)
+            ) {
+                return res.status(400).json({
+                    success: false,
+                    message: "A valid date in YYYY-MM-DD format is required.",
+                });
+            }
+
+            // Clinic timezone: Bangladesh (UTC+6)
+            const [year, month, day] = date.split("-").map(Number);
+            const calendarDate = new Date(Date.UTC(year, month - 1, day));
+
+            if (
+                calendarDate.getUTCFullYear() !== year ||
+                calendarDate.getUTCMonth() !== month - 1 ||
+                calendarDate.getUTCDate() !== day
+            ) {
+                return res.status(400).json({
+                    success: false,
+                    message: "Invalid calendar date.",
+                });
+            }
+
+            // Clinic timezone: Bangladesh (UTC+6)
+            const startDate = new Date(`${date}T00:00:00+06:00`);
+            const endDate = new Date(startDate);
+            endDate.setUTCDate(endDate.getUTCDate() + 1);
+
+            const now = new Date();
+
+            const appointments = await prisma.appointment.findMany({
+                where: {
+                    dentistId: profile.id,
+                    appointmentDate: {
+                        gte: startDate,
+                        lt: endDate,
+                    },
+                },
+                orderBy: {
+                    appointmentDate: "asc",
+                },
+                include: {
+                    patient: {
+                        select: {
+                            id: true,
+                            name: true,
+                            email: true,
+                            phone: true,
+                            avatar: true,
+                            dateOfBirth: true,
+                            bloodGroup: true,
+                        },
+                    },
+                    service: {
+                        select: {
+                            id: true,
+                            name: true,
+                            category: true,
+                            durationMins: true,
+                        },
+                    },
+                },
+            });
+
+            const waitingAppointments = appointments.filter(
+                (appointment) => appointment.status === "CheckedIn"
+            );
+
+            const nextAppointment = appointments.find(
+                (appointment) =>
+                    appointment.appointmentDate >= now &&
+                    !["Completed", "Cancelled"].includes(appointment.status)
+            );
+
+            const stats = {
+                total: appointments.length,
+                waiting: waitingAppointments.length,
+                completed: appointments.filter(
+                    (appointment) => appointment.status === "Completed"
+                ).length,
+            };
+
+            const schedule = appointments.map((appointment) => ({
+                id: appointment.id,
+                appointmentDate: appointment.appointmentDate,
+                status: appointment.status,
+                reason: appointment.reason,
+
+                patient: appointment.patient
+                    ? {
+                        ...appointment.patient,
+                        isGuest: false,
+                    }
+                    : {
+                        id: null,
+                        name: appointment.guestName,
+                        email: appointment.guestEmail,
+                        phone: appointment.guestPhone,
+                        avatar: null,
+                        dateOfBirth: null,
+                        bloodGroup: null,
+                        isGuest: true,
+                    },
+
+                service: appointment.service,
+                procedure:
+                    appointment.service?.name ||
+                    appointment.reason ||
+                    "General Consultation",
+            }));
+
+            return res.status(200).json({
+                success: true,
+                message: "Doctor schedule retrieved successfully.",
+                data: {
+                    date,
+                    stats,
+                    nextPatient: nextAppointment
+                        ? {
+                            appointmentId: nextAppointment.id,
+                            appointmentDate:
+                                nextAppointment.appointmentDate,
+                            patientName:
+                                nextAppointment.patient?.name ||
+                                nextAppointment.guestName,
+                        }
+                        : null,
+                    waitingQueue: schedule.filter(
+                        (appointment) => appointment.status === "CheckedIn"
+                    ),
+                    appointments: schedule,
+                },
+            });
+        } catch (error) {
+            console.error("GET DOCTOR SCHEDULE ERROR:", error);
+
+            return res.status(500).json({
+                success: false,
+                message: "Failed to retrieve doctor schedule.",
+            });
+        }
+    }
+);
+
+
 // GET - Logged-in Patient's Appointments
 router.get(
     "/mine",
@@ -173,7 +342,7 @@ router.get(
                 .filter(
                     (appointment) =>
                         appointment.appointmentDate >= now &&
-                        ["Pending", "Confirmed"].includes(appointment.status)
+                        ["Pending", "Confirmed", "CheckedIn", "InProgress"].includes(appointment.status)
                 )
                 .sort(
                     (a, b) =>

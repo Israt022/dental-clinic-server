@@ -32,6 +32,8 @@ export type Gender = (typeof Gender)[keyof typeof Gender]
 export const AppointmentStatus = {
   Pending: 'Pending',
   Confirmed: 'Confirmed',
+  CheckedIn: 'CheckedIn',
+  InProgress: 'InProgress',
   Completed: 'Completed',
   Cancelled: 'Cancelled'
 } as const

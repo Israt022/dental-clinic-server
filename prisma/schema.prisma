@@ -88,6 +88,7 @@ model Appointment {
 
   patientId String?
   dentistId String
+  serviceId String?
 
   guestName  String?
   guestEmail String?
@@ -100,6 +101,8 @@ model Appointment {
   patient User? @relation("PatientAppointments", fields: [patientId], references: [id])
   dentist User  @relation("DentistAppointments", fields: [dentistId], references: [id])
 
+  service DentalService? @relation(fields: [serviceId], references: [id], onDelete: SetNull)
+
   clinicalRecords DentalRecord[]
 
   createdAt DateTime @default(now())
@@ -109,6 +112,8 @@ model Appointment {
   @@index([guestPhone])
   @@index([guestEmail])
   @@index([dentistId, appointmentDate])
+  @@index([serviceId])
+  @@index([status, appointmentDate])
   @@map("appointments")
 }
 
@@ -167,6 +172,8 @@ enum Gender {
 enum AppointmentStatus {
   Pending
   Confirmed
+  CheckedIn
+  InProgress
   Completed
   Cancelled
 }
@@ -304,7 +311,8 @@ model DentalService {
   postOpSummary String? @db.Text
 
   treatmentPlanItems TreatmentPlanItem[]
-
+  appointments Appointment[]
+  
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 

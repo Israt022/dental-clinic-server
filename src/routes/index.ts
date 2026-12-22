@@ -6,6 +6,7 @@ import staffRouter from "../services/staff";
 import cmsContentRouter from "../services/cmsContent";
 import publicContentRouter from "../services/publicContent";
 import patientProfileRouter from "../services/patientProfile";
+import patientRecordsRouter from "../services/patientRecords";
 
 const router = Router();
 
@@ -16,5 +17,6 @@ router.use("/appointments", appointmentRouter);
 router.use("/cms/content", cmsContentRouter);
 router.use("/public/content", publicContentRouter);
 router.use("/patient", patientProfileRouter);
+router.use("/patient-records", patientRecordsRouter);
 
 export default router;

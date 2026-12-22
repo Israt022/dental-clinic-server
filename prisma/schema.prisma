@@ -41,6 +41,18 @@ model User {
 
   medicalIntake MedicalIntake?
 
+  // Clinical records
+  patientDentalRecords  DentalRecord[] @relation("PatientDentalRecords")
+  uploadedDentalRecords DentalRecord[] @relation("DentalRecordUploader")
+
+  patientToothConditions ToothCondition[] @relation("PatientToothConditions")
+  dentistToothConditions ToothCondition[] @relation("DentistToothConditions")
+
+  toothConditionHistory ToothConditionHistory[] @relation("ToothConditionHistoryDentist")
+
+  patientTreatmentPlans TreatmentPlan[] @relation("PatientTreatmentPlans")
+  dentistTreatmentPlans TreatmentPlan[] @relation("DentistTreatmentPlans")
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -87,6 +99,8 @@ model Appointment {
 
   patient User? @relation("PatientAppointments", fields: [patientId], references: [id])
   dentist User  @relation("DentistAppointments", fields: [dentistId], references: [id])
+
+  clinicalRecords DentalRecord[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -155,6 +169,54 @@ enum AppointmentStatus {
   Confirmed
   Completed
   Cancelled
+}
+
+enum DentalRecordType {
+  XRay
+  CBCT
+  ClinicalReport
+  IntraoralPhoto
+  Other
+}
+
+enum ToothConditionStatus {
+  Healthy
+  Caries
+  Filling
+  Crown
+  RootCanal
+  Missing
+  Implant
+  AttentionNeeded
+}
+
+enum ToothSurface {
+  Mesial
+  Distal
+  Occlusal
+  Buccal
+  Lingual
+}
+
+enum TreatmentPlanStatus {
+  Draft
+  PendingConsent
+  Active
+  Completed
+  Cancelled
+}
+
+enum TreatmentConsentStatus {
+  Pending
+  Accepted
+  Declined
+}
+
+enum TreatmentPlanItemStatus {
+  Planned
+  InProgress
+  Completed
+  Skipped
 }
 
 model BlogPost {
@@ -241,10 +303,146 @@ model DentalService {
 
   postOpSummary String? @db.Text
 
+  treatmentPlanItems TreatmentPlanItem[]
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   @@index([category, isActive])
   @@index([isActive, isCalculatorEnabled])
   @@map("dental_services")
+}
+
+model DentalRecord {
+  id            String  @id @default(uuid())
+  patientId     String
+  uploadedById  String
+  appointmentId String?
+
+  title            String
+  description      String?          @db.Text
+  recordType       DentalRecordType
+  originalFileName String
+  storageKey       String           @unique
+  mimeType         String
+  fileSizeBytes    Int?
+
+  recordedAt DateTime @default(now())
+
+  patient     User         @relation("PatientDentalRecords", fields: [patientId], references: [id], onDelete: Cascade)
+  uploadedBy  User         @relation("DentalRecordUploader", fields: [uploadedById], references: [id], onDelete: Restrict)
+  appointment Appointment? @relation(fields: [appointmentId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([patientId, recordedAt])
+  @@index([uploadedById])
+  @@index([appointmentId])
+  @@map("dental_records")
+}
+
+model ToothCondition {
+  id        String  @id @default(uuid())
+  patientId String
+  dentistId String?
+
+  toothNumber Int
+  condition   ToothConditionStatus
+
+  treatmentDate DateTime?
+  notes         String?   @db.Text
+  materialUsed  String?
+
+  patient User  @relation("PatientToothConditions", fields: [patientId], references: [id], onDelete: Cascade)
+  dentist User? @relation("DentistToothConditions", fields: [dentistId], references: [id], onDelete: SetNull)
+
+  history ToothConditionHistory[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([patientId, toothNumber])
+  @@index([dentistId])
+  @@map("tooth_conditions")
+}
+
+model ToothConditionHistory {
+  id               String @id @default(uuid())
+  toothConditionId String
+  dentistId        String
+
+  previousCondition ToothConditionStatus?
+  condition         ToothConditionStatus
+  surface           ToothSurface?
+
+  notes         String?   @db.Text
+  materialUsed  String?
+  treatmentDate DateTime?
+  recordedAt    DateTime  @default(now())
+
+  toothCondition ToothCondition @relation(fields: [toothConditionId], references: [id], onDelete: Cascade)
+  dentist        User           @relation("ToothConditionHistoryDentist", fields: [dentistId], references: [id], onDelete: Restrict)
+
+  @@index([toothConditionId, recordedAt])
+  @@index([dentistId])
+  @@map("tooth_condition_history")
+}
+
+model TreatmentPlan {
+  id        String @id @default(uuid())
+  patientId String
+  dentistId String
+
+  title     String
+  diagnosis String? @db.Text
+  notes     String? @db.Text
+
+  status        TreatmentPlanStatus    @default(Draft)
+  consentStatus TreatmentConsentStatus @default(Pending)
+
+  totalCost     Decimal @default(0) @db.Decimal(10, 2)
+  depositAmount Decimal @default(0) @db.Decimal(10, 2)
+
+  consentedAt DateTime?
+
+  patient User @relation("PatientTreatmentPlans", fields: [patientId], references: [id], onDelete: Cascade)
+  dentist User @relation("DentistTreatmentPlans", fields: [dentistId], references: [id], onDelete: Restrict)
+
+  items TreatmentPlanItem[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([patientId, status])
+  @@index([dentistId])
+  @@map("treatment_plans")
+}
+
+model TreatmentPlanItem {
+  id              String  @id @default(uuid())
+  treatmentPlanId String
+  serviceId       String?
+
+  procedureName String
+  toothNumber   Int?
+  surface       ToothSurface?
+
+  visitNumber Int @default(1)
+
+  price Decimal @default(0) @db.Decimal(10, 2)
+
+  status      TreatmentPlanItemStatus @default(Planned)
+  notes       String?                 @db.Text
+  completedAt DateTime?
+
+  treatmentPlan TreatmentPlan  @relation(fields: [treatmentPlanId], references: [id], onDelete: Cascade)
+  service       DentalService? @relation(fields: [serviceId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([treatmentPlanId, visitNumber])
+  @@index([serviceId])
+  @@map("treatment_plan_items")
 }

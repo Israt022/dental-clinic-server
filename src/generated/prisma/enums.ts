@@ -37,3 +37,69 @@ export const AppointmentStatus = {
 } as const
 
 export type AppointmentStatus = (typeof AppointmentStatus)[keyof typeof AppointmentStatus]
+
+
+export const DentalRecordType = {
+  XRay: 'XRay',
+  CBCT: 'CBCT',
+  ClinicalReport: 'ClinicalReport',
+  IntraoralPhoto: 'IntraoralPhoto',
+  Other: 'Other'
+} as const
+
+export type DentalRecordType = (typeof DentalRecordType)[keyof typeof DentalRecordType]
+
+
+export const ToothConditionStatus = {
+  Healthy: 'Healthy',
+  Caries: 'Caries',
+  Filling: 'Filling',
+  Crown: 'Crown',
+  RootCanal: 'RootCanal',
+  Missing: 'Missing',
+  Implant: 'Implant',
+  AttentionNeeded: 'AttentionNeeded'
+} as const
+
+export type ToothConditionStatus = (typeof ToothConditionStatus)[keyof typeof ToothConditionStatus]
+
+
+export const ToothSurface = {
+  Mesial: 'Mesial',
+  Distal: 'Distal',
+  Occlusal: 'Occlusal',
+  Buccal: 'Buccal',
+  Lingual: 'Lingual'
+} as const
+
+export type ToothSurface = (typeof ToothSurface)[keyof typeof ToothSurface]
+
+
+export const TreatmentPlanStatus = {
+  Draft: 'Draft',
+  PendingConsent: 'PendingConsent',
+  Active: 'Active',
+  Completed: 'Completed',
+  Cancelled: 'Cancelled'
+} as const
+
+export type TreatmentPlanStatus = (typeof TreatmentPlanStatus)[keyof typeof TreatmentPlanStatus]
+
+
+export const TreatmentConsentStatus = {
+  Pending: 'Pending',
+  Accepted: 'Accepted',
+  Declined: 'Declined'
+} as const
+
+export type TreatmentConsentStatus = (typeof TreatmentConsentStatus)[keyof typeof TreatmentConsentStatus]
+
+
+export const TreatmentPlanItemStatus = {
+  Planned: 'Planned',
+  InProgress: 'InProgress',
+  Completed: 'Completed',
+  Skipped: 'Skipped'
+} as const
+
+export type TreatmentPlanItemStatus = (typeof TreatmentPlanItemStatus)[keyof typeof TreatmentPlanItemStatus]

@@ -60,7 +60,12 @@ export const ModelName = {
   BlogPost: 'BlogPost',
   HeroBanner: 'HeroBanner',
   FaqItem: 'FaqItem',
-  DentalService: 'DentalService'
+  DentalService: 'DentalService',
+  DentalRecord: 'DentalRecord',
+  ToothCondition: 'ToothCondition',
+  ToothConditionHistory: 'ToothConditionHistory',
+  TreatmentPlan: 'TreatmentPlan',
+  TreatmentPlanItem: 'TreatmentPlanItem'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -258,6 +263,96 @@ export const DentalServiceScalarFieldEnum = {
 } as const
 
 export type DentalServiceScalarFieldEnum = (typeof DentalServiceScalarFieldEnum)[keyof typeof DentalServiceScalarFieldEnum]
+
+
+export const DentalRecordScalarFieldEnum = {
+  id: 'id',
+  patientId: 'patientId',
+  uploadedById: 'uploadedById',
+  appointmentId: 'appointmentId',
+  title: 'title',
+  description: 'description',
+  recordType: 'recordType',
+  originalFileName: 'originalFileName',
+  storageKey: 'storageKey',
+  mimeType: 'mimeType',
+  fileSizeBytes: 'fileSizeBytes',
+  recordedAt: 'recordedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DentalRecordScalarFieldEnum = (typeof DentalRecordScalarFieldEnum)[keyof typeof DentalRecordScalarFieldEnum]
+
+
+export const ToothConditionScalarFieldEnum = {
+  id: 'id',
+  patientId: 'patientId',
+  dentistId: 'dentistId',
+  toothNumber: 'toothNumber',
+  condition: 'condition',
+  treatmentDate: 'treatmentDate',
+  notes: 'notes',
+  materialUsed: 'materialUsed',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ToothConditionScalarFieldEnum = (typeof ToothConditionScalarFieldEnum)[keyof typeof ToothConditionScalarFieldEnum]
+
+
+export const ToothConditionHistoryScalarFieldEnum = {
+  id: 'id',
+  toothConditionId: 'toothConditionId',
+  dentistId: 'dentistId',
+  previousCondition: 'previousCondition',
+  condition: 'condition',
+  surface: 'surface',
+  notes: 'notes',
+  materialUsed: 'materialUsed',
+  treatmentDate: 'treatmentDate',
+  recordedAt: 'recordedAt'
+} as const
+
+export type ToothConditionHistoryScalarFieldEnum = (typeof ToothConditionHistoryScalarFieldEnum)[keyof typeof ToothConditionHistoryScalarFieldEnum]
+
+
+export const TreatmentPlanScalarFieldEnum = {
+  id: 'id',
+  patientId: 'patientId',
+  dentistId: 'dentistId',
+  title: 'title',
+  diagnosis: 'diagnosis',
+  notes: 'notes',
+  status: 'status',
+  consentStatus: 'consentStatus',
+  totalCost: 'totalCost',
+  depositAmount: 'depositAmount',
+  consentedAt: 'consentedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TreatmentPlanScalarFieldEnum = (typeof TreatmentPlanScalarFieldEnum)[keyof typeof TreatmentPlanScalarFieldEnum]
+
+
+export const TreatmentPlanItemScalarFieldEnum = {
+  id: 'id',
+  treatmentPlanId: 'treatmentPlanId',
+  serviceId: 'serviceId',
+  procedureName: 'procedureName',
+  toothNumber: 'toothNumber',
+  surface: 'surface',
+  visitNumber: 'visitNumber',
+  price: 'price',
+  status: 'status',
+  notes: 'notes',
+  completedAt: 'completedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TreatmentPlanItemScalarFieldEnum = (typeof TreatmentPlanItemScalarFieldEnum)[keyof typeof TreatmentPlanItemScalarFieldEnum]
 
 
 export const SortOrder = {

@@ -406,7 +406,12 @@ export const ModelName = {
   BlogPost: 'BlogPost',
   HeroBanner: 'HeroBanner',
   FaqItem: 'FaqItem',
-  DentalService: 'DentalService'
+  DentalService: 'DentalService',
+  DentalRecord: 'DentalRecord',
+  ToothCondition: 'ToothCondition',
+  ToothConditionHistory: 'ToothConditionHistory',
+  TreatmentPlan: 'TreatmentPlan',
+  TreatmentPlanItem: 'TreatmentPlanItem'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -422,7 +427,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "medicalIntake" | "appointment" | "otpVerification" | "phoneOtpSession" | "auditLog" | "blogPost" | "heroBanner" | "faqItem" | "dentalService"
+    modelProps: "user" | "medicalIntake" | "appointment" | "otpVerification" | "phoneOtpSession" | "auditLog" | "blogPost" | "heroBanner" | "faqItem" | "dentalService" | "dentalRecord" | "toothCondition" | "toothConditionHistory" | "treatmentPlan" | "treatmentPlanItem"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1166,6 +1171,376 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    DentalRecord: {
+      payload: Prisma.$DentalRecordPayload<ExtArgs>
+      fields: Prisma.DentalRecordFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.DentalRecordFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentalRecordPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.DentalRecordFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentalRecordPayload>
+        }
+        findFirst: {
+          args: Prisma.DentalRecordFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentalRecordPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.DentalRecordFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentalRecordPayload>
+        }
+        findMany: {
+          args: Prisma.DentalRecordFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentalRecordPayload>[]
+        }
+        create: {
+          args: Prisma.DentalRecordCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentalRecordPayload>
+        }
+        createMany: {
+          args: Prisma.DentalRecordCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.DentalRecordCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentalRecordPayload>[]
+        }
+        delete: {
+          args: Prisma.DentalRecordDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentalRecordPayload>
+        }
+        update: {
+          args: Prisma.DentalRecordUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentalRecordPayload>
+        }
+        deleteMany: {
+          args: Prisma.DentalRecordDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.DentalRecordUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.DentalRecordUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentalRecordPayload>[]
+        }
+        upsert: {
+          args: Prisma.DentalRecordUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentalRecordPayload>
+        }
+        aggregate: {
+          args: Prisma.DentalRecordAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDentalRecord>
+        }
+        groupBy: {
+          args: Prisma.DentalRecordGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DentalRecordGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.DentalRecordCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DentalRecordCountAggregateOutputType> | number
+        }
+      }
+    }
+    ToothCondition: {
+      payload: Prisma.$ToothConditionPayload<ExtArgs>
+      fields: Prisma.ToothConditionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ToothConditionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ToothConditionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ToothConditionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ToothConditionPayload>
+        }
+        findFirst: {
+          args: Prisma.ToothConditionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ToothConditionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ToothConditionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ToothConditionPayload>
+        }
+        findMany: {
+          args: Prisma.ToothConditionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ToothConditionPayload>[]
+        }
+        create: {
+          args: Prisma.ToothConditionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ToothConditionPayload>
+        }
+        createMany: {
+          args: Prisma.ToothConditionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ToothConditionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ToothConditionPayload>[]
+        }
+        delete: {
+          args: Prisma.ToothConditionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ToothConditionPayload>
+        }
+        update: {
+          args: Prisma.ToothConditionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ToothConditionPayload>
+        }
+        deleteMany: {
+          args: Prisma.ToothConditionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ToothConditionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ToothConditionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ToothConditionPayload>[]
+        }
+        upsert: {
+          args: Prisma.ToothConditionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ToothConditionPayload>
+        }
+        aggregate: {
+          args: Prisma.ToothConditionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateToothCondition>
+        }
+        groupBy: {
+          args: Prisma.ToothConditionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ToothConditionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ToothConditionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ToothConditionCountAggregateOutputType> | number
+        }
+      }
+    }
+    ToothConditionHistory: {
+      payload: Prisma.$ToothConditionHistoryPayload<ExtArgs>
+      fields: Prisma.ToothConditionHistoryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ToothConditionHistoryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ToothConditionHistoryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ToothConditionHistoryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ToothConditionHistoryPayload>
+        }
+        findFirst: {
+          args: Prisma.ToothConditionHistoryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ToothConditionHistoryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ToothConditionHistoryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ToothConditionHistoryPayload>
+        }
+        findMany: {
+          args: Prisma.ToothConditionHistoryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ToothConditionHistoryPayload>[]
+        }
+        create: {
+          args: Prisma.ToothConditionHistoryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ToothConditionHistoryPayload>
+        }
+        createMany: {
+          args: Prisma.ToothConditionHistoryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ToothConditionHistoryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ToothConditionHistoryPayload>[]
+        }
+        delete: {
+          args: Prisma.ToothConditionHistoryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ToothConditionHistoryPayload>
+        }
+        update: {
+          args: Prisma.ToothConditionHistoryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ToothConditionHistoryPayload>
+        }
+        deleteMany: {
+          args: Prisma.ToothConditionHistoryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ToothConditionHistoryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ToothConditionHistoryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ToothConditionHistoryPayload>[]
+        }
+        upsert: {
+          args: Prisma.ToothConditionHistoryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ToothConditionHistoryPayload>
+        }
+        aggregate: {
+          args: Prisma.ToothConditionHistoryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateToothConditionHistory>
+        }
+        groupBy: {
+          args: Prisma.ToothConditionHistoryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ToothConditionHistoryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ToothConditionHistoryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ToothConditionHistoryCountAggregateOutputType> | number
+        }
+      }
+    }
+    TreatmentPlan: {
+      payload: Prisma.$TreatmentPlanPayload<ExtArgs>
+      fields: Prisma.TreatmentPlanFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TreatmentPlanFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentPlanPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TreatmentPlanFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentPlanPayload>
+        }
+        findFirst: {
+          args: Prisma.TreatmentPlanFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentPlanPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TreatmentPlanFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentPlanPayload>
+        }
+        findMany: {
+          args: Prisma.TreatmentPlanFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentPlanPayload>[]
+        }
+        create: {
+          args: Prisma.TreatmentPlanCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentPlanPayload>
+        }
+        createMany: {
+          args: Prisma.TreatmentPlanCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TreatmentPlanCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentPlanPayload>[]
+        }
+        delete: {
+          args: Prisma.TreatmentPlanDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentPlanPayload>
+        }
+        update: {
+          args: Prisma.TreatmentPlanUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentPlanPayload>
+        }
+        deleteMany: {
+          args: Prisma.TreatmentPlanDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TreatmentPlanUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TreatmentPlanUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentPlanPayload>[]
+        }
+        upsert: {
+          args: Prisma.TreatmentPlanUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentPlanPayload>
+        }
+        aggregate: {
+          args: Prisma.TreatmentPlanAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTreatmentPlan>
+        }
+        groupBy: {
+          args: Prisma.TreatmentPlanGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TreatmentPlanGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TreatmentPlanCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TreatmentPlanCountAggregateOutputType> | number
+        }
+      }
+    }
+    TreatmentPlanItem: {
+      payload: Prisma.$TreatmentPlanItemPayload<ExtArgs>
+      fields: Prisma.TreatmentPlanItemFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TreatmentPlanItemFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentPlanItemPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TreatmentPlanItemFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentPlanItemPayload>
+        }
+        findFirst: {
+          args: Prisma.TreatmentPlanItemFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentPlanItemPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TreatmentPlanItemFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentPlanItemPayload>
+        }
+        findMany: {
+          args: Prisma.TreatmentPlanItemFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentPlanItemPayload>[]
+        }
+        create: {
+          args: Prisma.TreatmentPlanItemCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentPlanItemPayload>
+        }
+        createMany: {
+          args: Prisma.TreatmentPlanItemCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TreatmentPlanItemCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentPlanItemPayload>[]
+        }
+        delete: {
+          args: Prisma.TreatmentPlanItemDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentPlanItemPayload>
+        }
+        update: {
+          args: Prisma.TreatmentPlanItemUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentPlanItemPayload>
+        }
+        deleteMany: {
+          args: Prisma.TreatmentPlanItemDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TreatmentPlanItemUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TreatmentPlanItemUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentPlanItemPayload>[]
+        }
+        upsert: {
+          args: Prisma.TreatmentPlanItemUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentPlanItemPayload>
+        }
+        aggregate: {
+          args: Prisma.TreatmentPlanItemAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTreatmentPlanItem>
+        }
+        groupBy: {
+          args: Prisma.TreatmentPlanItemGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TreatmentPlanItemGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TreatmentPlanItemCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TreatmentPlanItemCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1386,6 +1761,96 @@ export const DentalServiceScalarFieldEnum = {
 export type DentalServiceScalarFieldEnum = (typeof DentalServiceScalarFieldEnum)[keyof typeof DentalServiceScalarFieldEnum]
 
 
+export const DentalRecordScalarFieldEnum = {
+  id: 'id',
+  patientId: 'patientId',
+  uploadedById: 'uploadedById',
+  appointmentId: 'appointmentId',
+  title: 'title',
+  description: 'description',
+  recordType: 'recordType',
+  originalFileName: 'originalFileName',
+  storageKey: 'storageKey',
+  mimeType: 'mimeType',
+  fileSizeBytes: 'fileSizeBytes',
+  recordedAt: 'recordedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DentalRecordScalarFieldEnum = (typeof DentalRecordScalarFieldEnum)[keyof typeof DentalRecordScalarFieldEnum]
+
+
+export const ToothConditionScalarFieldEnum = {
+  id: 'id',
+  patientId: 'patientId',
+  dentistId: 'dentistId',
+  toothNumber: 'toothNumber',
+  condition: 'condition',
+  treatmentDate: 'treatmentDate',
+  notes: 'notes',
+  materialUsed: 'materialUsed',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ToothConditionScalarFieldEnum = (typeof ToothConditionScalarFieldEnum)[keyof typeof ToothConditionScalarFieldEnum]
+
+
+export const ToothConditionHistoryScalarFieldEnum = {
+  id: 'id',
+  toothConditionId: 'toothConditionId',
+  dentistId: 'dentistId',
+  previousCondition: 'previousCondition',
+  condition: 'condition',
+  surface: 'surface',
+  notes: 'notes',
+  materialUsed: 'materialUsed',
+  treatmentDate: 'treatmentDate',
+  recordedAt: 'recordedAt'
+} as const
+
+export type ToothConditionHistoryScalarFieldEnum = (typeof ToothConditionHistoryScalarFieldEnum)[keyof typeof ToothConditionHistoryScalarFieldEnum]
+
+
+export const TreatmentPlanScalarFieldEnum = {
+  id: 'id',
+  patientId: 'patientId',
+  dentistId: 'dentistId',
+  title: 'title',
+  diagnosis: 'diagnosis',
+  notes: 'notes',
+  status: 'status',
+  consentStatus: 'consentStatus',
+  totalCost: 'totalCost',
+  depositAmount: 'depositAmount',
+  consentedAt: 'consentedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TreatmentPlanScalarFieldEnum = (typeof TreatmentPlanScalarFieldEnum)[keyof typeof TreatmentPlanScalarFieldEnum]
+
+
+export const TreatmentPlanItemScalarFieldEnum = {
+  id: 'id',
+  treatmentPlanId: 'treatmentPlanId',
+  serviceId: 'serviceId',
+  procedureName: 'procedureName',
+  toothNumber: 'toothNumber',
+  surface: 'surface',
+  visitNumber: 'visitNumber',
+  price: 'price',
+  status: 'status',
+  notes: 'notes',
+  completedAt: 'completedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TreatmentPlanItemScalarFieldEnum = (typeof TreatmentPlanItemScalarFieldEnum)[keyof typeof TreatmentPlanItemScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -1556,6 +2021,90 @@ export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'J
  * Reference to a field of type 'QueryMode'
  */
 export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+    
+
+
+/**
+ * Reference to a field of type 'DentalRecordType'
+ */
+export type EnumDentalRecordTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DentalRecordType'>
+    
+
+
+/**
+ * Reference to a field of type 'DentalRecordType[]'
+ */
+export type ListEnumDentalRecordTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DentalRecordType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'ToothConditionStatus'
+ */
+export type EnumToothConditionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ToothConditionStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'ToothConditionStatus[]'
+ */
+export type ListEnumToothConditionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ToothConditionStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'ToothSurface'
+ */
+export type EnumToothSurfaceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ToothSurface'>
+    
+
+
+/**
+ * Reference to a field of type 'ToothSurface[]'
+ */
+export type ListEnumToothSurfaceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ToothSurface[]'>
+    
+
+
+/**
+ * Reference to a field of type 'TreatmentPlanStatus'
+ */
+export type EnumTreatmentPlanStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TreatmentPlanStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'TreatmentPlanStatus[]'
+ */
+export type ListEnumTreatmentPlanStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TreatmentPlanStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'TreatmentConsentStatus'
+ */
+export type EnumTreatmentConsentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TreatmentConsentStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'TreatmentConsentStatus[]'
+ */
+export type ListEnumTreatmentConsentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TreatmentConsentStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'TreatmentPlanItemStatus'
+ */
+export type EnumTreatmentPlanItemStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TreatmentPlanItemStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'TreatmentPlanItemStatus[]'
+ */
+export type ListEnumTreatmentPlanItemStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TreatmentPlanItemStatus[]'>
     
 
 
@@ -1733,6 +2282,11 @@ export type GlobalOmitConfig = {
   heroBanner?: Prisma.HeroBannerOmit
   faqItem?: Prisma.FaqItemOmit
   dentalService?: Prisma.DentalServiceOmit
+  dentalRecord?: Prisma.DentalRecordOmit
+  toothCondition?: Prisma.ToothConditionOmit
+  toothConditionHistory?: Prisma.ToothConditionHistoryOmit
+  treatmentPlan?: Prisma.TreatmentPlanOmit
+  treatmentPlanItem?: Prisma.TreatmentPlanItemOmit
 }
 
 /* Types for Logging */

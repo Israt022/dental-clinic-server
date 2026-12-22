@@ -89,3 +89,28 @@ export type FaqItem = Prisma.FaqItemModel
  * 
  */
 export type DentalService = Prisma.DentalServiceModel
+/**
+ * Model DentalRecord
+ * 
+ */
+export type DentalRecord = Prisma.DentalRecordModel
+/**
+ * Model ToothCondition
+ * 
+ */
+export type ToothCondition = Prisma.ToothConditionModel
+/**
+ * Model ToothConditionHistory
+ * 
+ */
+export type ToothConditionHistory = Prisma.ToothConditionHistoryModel
+/**
+ * Model TreatmentPlan
+ * 
+ */
+export type TreatmentPlan = Prisma.TreatmentPlanModel
+/**
+ * Model TreatmentPlanItem
+ * 
+ */
+export type TreatmentPlanItem = Prisma.TreatmentPlanItemModel

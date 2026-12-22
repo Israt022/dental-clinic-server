@@ -133,6 +133,87 @@ router.get("/", async (req: Request, res: Response) => {
     }
 });
 
+// GET - Logged-in Patient's Appointments
+router.get(
+    "/mine",
+    authenticate,
+    async (_req: Request, res: Response) => {
+        try {
+            const userRole = res.locals.userRole;
+            const profile = res.locals.profile;
+
+            if (userRole !== "Patient" || !profile?.id) {
+                return res.status(403).json({
+                    success: false,
+                    message: "Only patients can access their appointments.",
+                });
+            }
+
+            const now = new Date();
+
+            const appointments = await prisma.appointment.findMany({
+                where: {
+                    patientId: profile.id,
+                },
+                orderBy: {
+                    appointmentDate: "desc",
+                },
+                include: {
+                    dentist: {
+                        select: {
+                            id: true,
+                            name: true,
+                            avatar: true,
+                        },
+                    },
+                },
+            });
+
+            const upcomingAppointments = appointments
+                .filter(
+                    (appointment) =>
+                        appointment.appointmentDate >= now &&
+                        ["Pending", "Confirmed"].includes(appointment.status)
+                )
+                .sort(
+                    (a, b) =>
+                        a.appointmentDate.getTime() -
+                        b.appointmentDate.getTime()
+                );
+
+            const pastAppointments = appointments.filter(
+                (appointment) =>
+                    appointment.appointmentDate < now ||
+                    ["Completed", "Cancelled"].includes(appointment.status)
+            );
+
+            const stats = {
+                total: appointments.length,
+                upcoming: upcomingAppointments.length,
+                completed: appointments.filter(
+                    (appointment) => appointment.status === "Completed"
+                ).length,
+            };
+
+            return res.status(200).json({
+                success: true,
+                message: "Patient appointments retrieved successfully.",
+                data: {
+                    stats,
+                    upcomingAppointments,
+                    pastAppointments,
+                },
+            });
+        } catch (error) {
+            console.error("GET PATIENT APPOINTMENTS ERROR:", error);
+
+            return res.status(500).json({
+                success: false,
+                message: "Failed to retrieve patient appointments.",
+            });
+        }
+    }
+);
 
 // POST - Create Guest Appointment
 router.post("/guest", async (req: Request, res: Response) => {

@@ -797,6 +797,7 @@ router.get("/me", authenticate, async (req: Request, res: Response) => {
                     id: profile.id,
                     name: profile.name,
                     email: profile.email,
+                    phone: profile.phone,
                     role: profile.role,
                 },
             },

@@ -30,15 +30,36 @@ export type Gender = (typeof Gender)[keyof typeof Gender]
 
 
 export const AppointmentStatus = {
+  PendingLock: 'PendingLock',
   Pending: 'Pending',
   Confirmed: 'Confirmed',
   CheckedIn: 'CheckedIn',
   InProgress: 'InProgress',
   Completed: 'Completed',
+  FollowUp: 'FollowUp',
   Cancelled: 'Cancelled'
 } as const
 
 export type AppointmentStatus = (typeof AppointmentStatus)[keyof typeof AppointmentStatus]
+
+
+export const PaymentOption = {
+  Deposit: 'Deposit',
+  PayAtClinic: 'PayAtClinic'
+} as const
+
+export type PaymentOption = (typeof PaymentOption)[keyof typeof PaymentOption]
+
+
+export const PaymentStatus = {
+  NotRequired: 'NotRequired',
+  Pending: 'Pending',
+  Paid: 'Paid',
+  Failed: 'Failed',
+  Refunded: 'Refunded'
+} as const
+
+export type PaymentStatus = (typeof PaymentStatus)[keyof typeof PaymentStatus]
 
 
 export const DentalRecordType = {

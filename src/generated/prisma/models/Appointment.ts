@@ -20,8 +20,22 @@ export type AppointmentModel = runtime.Types.Result.DefaultSelection<Prisma.$App
 
 export type AggregateAppointment = {
   _count: AppointmentCountAggregateOutputType | null
+  _avg: AppointmentAvgAggregateOutputType | null
+  _sum: AppointmentSumAggregateOutputType | null
   _min: AppointmentMinAggregateOutputType | null
   _max: AppointmentMaxAggregateOutputType | null
+}
+
+export type AppointmentAvgAggregateOutputType = {
+  painScale: number | null
+  totalAmount: runtime.Decimal | null
+  depositAmount: runtime.Decimal | null
+}
+
+export type AppointmentSumAggregateOutputType = {
+  painScale: number | null
+  totalAmount: runtime.Decimal | null
+  depositAmount: runtime.Decimal | null
 }
 
 export type AppointmentMinAggregateOutputType = {
@@ -29,11 +43,23 @@ export type AppointmentMinAggregateOutputType = {
   patientId: string | null
   dentistId: string | null
   serviceId: string | null
+  branchId: string | null
+  chairId: string | null
   guestName: string | null
   guestEmail: string | null
   guestPhone: string | null
   appointmentDate: Date | null
+  appointmentEnd: Date | null
+  lockExpiresAt: Date | null
   reason: string | null
+  painScale: number | null
+  hasMedicalAlert: boolean | null
+  medicalAlertDetails: string | null
+  paymentOption: $Enums.PaymentOption | null
+  paymentStatus: $Enums.PaymentStatus | null
+  totalAmount: runtime.Decimal | null
+  depositAmount: runtime.Decimal | null
+  paymentReference: string | null
   status: $Enums.AppointmentStatus | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -44,11 +70,23 @@ export type AppointmentMaxAggregateOutputType = {
   patientId: string | null
   dentistId: string | null
   serviceId: string | null
+  branchId: string | null
+  chairId: string | null
   guestName: string | null
   guestEmail: string | null
   guestPhone: string | null
   appointmentDate: Date | null
+  appointmentEnd: Date | null
+  lockExpiresAt: Date | null
   reason: string | null
+  painScale: number | null
+  hasMedicalAlert: boolean | null
+  medicalAlertDetails: string | null
+  paymentOption: $Enums.PaymentOption | null
+  paymentStatus: $Enums.PaymentStatus | null
+  totalAmount: runtime.Decimal | null
+  depositAmount: runtime.Decimal | null
+  paymentReference: string | null
   status: $Enums.AppointmentStatus | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -59,11 +97,23 @@ export type AppointmentCountAggregateOutputType = {
   patientId: number
   dentistId: number
   serviceId: number
+  branchId: number
+  chairId: number
   guestName: number
   guestEmail: number
   guestPhone: number
   appointmentDate: number
+  appointmentEnd: number
+  lockExpiresAt: number
   reason: number
+  painScale: number
+  hasMedicalAlert: number
+  medicalAlertDetails: number
+  paymentOption: number
+  paymentStatus: number
+  totalAmount: number
+  depositAmount: number
+  paymentReference: number
   status: number
   createdAt: number
   updatedAt: number
@@ -71,16 +121,40 @@ export type AppointmentCountAggregateOutputType = {
 }
 
 
+export type AppointmentAvgAggregateInputType = {
+  painScale?: true
+  totalAmount?: true
+  depositAmount?: true
+}
+
+export type AppointmentSumAggregateInputType = {
+  painScale?: true
+  totalAmount?: true
+  depositAmount?: true
+}
+
 export type AppointmentMinAggregateInputType = {
   id?: true
   patientId?: true
   dentistId?: true
   serviceId?: true
+  branchId?: true
+  chairId?: true
   guestName?: true
   guestEmail?: true
   guestPhone?: true
   appointmentDate?: true
+  appointmentEnd?: true
+  lockExpiresAt?: true
   reason?: true
+  painScale?: true
+  hasMedicalAlert?: true
+  medicalAlertDetails?: true
+  paymentOption?: true
+  paymentStatus?: true
+  totalAmount?: true
+  depositAmount?: true
+  paymentReference?: true
   status?: true
   createdAt?: true
   updatedAt?: true
@@ -91,11 +165,23 @@ export type AppointmentMaxAggregateInputType = {
   patientId?: true
   dentistId?: true
   serviceId?: true
+  branchId?: true
+  chairId?: true
   guestName?: true
   guestEmail?: true
   guestPhone?: true
   appointmentDate?: true
+  appointmentEnd?: true
+  lockExpiresAt?: true
   reason?: true
+  painScale?: true
+  hasMedicalAlert?: true
+  medicalAlertDetails?: true
+  paymentOption?: true
+  paymentStatus?: true
+  totalAmount?: true
+  depositAmount?: true
+  paymentReference?: true
   status?: true
   createdAt?: true
   updatedAt?: true
@@ -106,11 +192,23 @@ export type AppointmentCountAggregateInputType = {
   patientId?: true
   dentistId?: true
   serviceId?: true
+  branchId?: true
+  chairId?: true
   guestName?: true
   guestEmail?: true
   guestPhone?: true
   appointmentDate?: true
+  appointmentEnd?: true
+  lockExpiresAt?: true
   reason?: true
+  painScale?: true
+  hasMedicalAlert?: true
+  medicalAlertDetails?: true
+  paymentOption?: true
+  paymentStatus?: true
+  totalAmount?: true
+  depositAmount?: true
+  paymentReference?: true
   status?: true
   createdAt?: true
   updatedAt?: true
@@ -155,6 +253,18 @@ export type AppointmentAggregateArgs<ExtArgs extends runtime.Types.Extensions.In
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: AppointmentAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: AppointmentSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: AppointmentMinAggregateInputType
@@ -185,6 +295,8 @@ export type AppointmentGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   _count?: AppointmentCountAggregateInputType | true
+  _avg?: AppointmentAvgAggregateInputType
+  _sum?: AppointmentSumAggregateInputType
   _min?: AppointmentMinAggregateInputType
   _max?: AppointmentMaxAggregateInputType
 }
@@ -194,15 +306,29 @@ export type AppointmentGroupByOutputType = {
   patientId: string | null
   dentistId: string
   serviceId: string | null
+  branchId: string | null
+  chairId: string | null
   guestName: string | null
   guestEmail: string | null
   guestPhone: string | null
   appointmentDate: Date
+  appointmentEnd: Date | null
+  lockExpiresAt: Date | null
   reason: string | null
+  painScale: number | null
+  hasMedicalAlert: boolean
+  medicalAlertDetails: string | null
+  paymentOption: $Enums.PaymentOption
+  paymentStatus: $Enums.PaymentStatus
+  totalAmount: runtime.Decimal
+  depositAmount: runtime.Decimal
+  paymentReference: string | null
   status: $Enums.AppointmentStatus
   createdAt: Date
   updatedAt: Date
   _count: AppointmentCountAggregateOutputType | null
+  _avg: AppointmentAvgAggregateOutputType | null
+  _sum: AppointmentSumAggregateOutputType | null
   _min: AppointmentMinAggregateOutputType | null
   _max: AppointmentMaxAggregateOutputType | null
 }
@@ -230,17 +356,32 @@ export type AppointmentWhereInput = {
   patientId?: Prisma.StringNullableFilter<"Appointment"> | string | null
   dentistId?: Prisma.StringFilter<"Appointment"> | string
   serviceId?: Prisma.StringNullableFilter<"Appointment"> | string | null
+  branchId?: Prisma.StringNullableFilter<"Appointment"> | string | null
+  chairId?: Prisma.StringNullableFilter<"Appointment"> | string | null
   guestName?: Prisma.StringNullableFilter<"Appointment"> | string | null
   guestEmail?: Prisma.StringNullableFilter<"Appointment"> | string | null
   guestPhone?: Prisma.StringNullableFilter<"Appointment"> | string | null
   appointmentDate?: Prisma.DateTimeFilter<"Appointment"> | Date | string
+  appointmentEnd?: Prisma.DateTimeNullableFilter<"Appointment"> | Date | string | null
+  lockExpiresAt?: Prisma.DateTimeNullableFilter<"Appointment"> | Date | string | null
   reason?: Prisma.StringNullableFilter<"Appointment"> | string | null
+  painScale?: Prisma.IntNullableFilter<"Appointment"> | number | null
+  hasMedicalAlert?: Prisma.BoolFilter<"Appointment"> | boolean
+  medicalAlertDetails?: Prisma.StringNullableFilter<"Appointment"> | string | null
+  paymentOption?: Prisma.EnumPaymentOptionFilter<"Appointment"> | $Enums.PaymentOption
+  paymentStatus?: Prisma.EnumPaymentStatusFilter<"Appointment"> | $Enums.PaymentStatus
+  totalAmount?: Prisma.DecimalFilter<"Appointment"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount?: Prisma.DecimalFilter<"Appointment"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentReference?: Prisma.StringNullableFilter<"Appointment"> | string | null
   status?: Prisma.EnumAppointmentStatusFilter<"Appointment"> | $Enums.AppointmentStatus
   createdAt?: Prisma.DateTimeFilter<"Appointment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Appointment"> | Date | string
+  branch?: Prisma.XOR<Prisma.BranchNullableScalarRelationFilter, Prisma.BranchWhereInput> | null
+  chair?: Prisma.XOR<Prisma.ClinicChairNullableScalarRelationFilter, Prisma.ClinicChairWhereInput> | null
   patient?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   dentist?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   service?: Prisma.XOR<Prisma.DentalServiceNullableScalarRelationFilter, Prisma.DentalServiceWhereInput> | null
+  appointmentServices?: Prisma.AppointmentServiceListRelationFilter
   clinicalRecords?: Prisma.DentalRecordListRelationFilter
 }
 
@@ -249,17 +390,32 @@ export type AppointmentOrderByWithRelationInput = {
   patientId?: Prisma.SortOrderInput | Prisma.SortOrder
   dentistId?: Prisma.SortOrder
   serviceId?: Prisma.SortOrderInput | Prisma.SortOrder
+  branchId?: Prisma.SortOrderInput | Prisma.SortOrder
+  chairId?: Prisma.SortOrderInput | Prisma.SortOrder
   guestName?: Prisma.SortOrderInput | Prisma.SortOrder
   guestEmail?: Prisma.SortOrderInput | Prisma.SortOrder
   guestPhone?: Prisma.SortOrderInput | Prisma.SortOrder
   appointmentDate?: Prisma.SortOrder
+  appointmentEnd?: Prisma.SortOrderInput | Prisma.SortOrder
+  lockExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
   reason?: Prisma.SortOrderInput | Prisma.SortOrder
+  painScale?: Prisma.SortOrderInput | Prisma.SortOrder
+  hasMedicalAlert?: Prisma.SortOrder
+  medicalAlertDetails?: Prisma.SortOrderInput | Prisma.SortOrder
+  paymentOption?: Prisma.SortOrder
+  paymentStatus?: Prisma.SortOrder
+  totalAmount?: Prisma.SortOrder
+  depositAmount?: Prisma.SortOrder
+  paymentReference?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  branch?: Prisma.BranchOrderByWithRelationInput
+  chair?: Prisma.ClinicChairOrderByWithRelationInput
   patient?: Prisma.UserOrderByWithRelationInput
   dentist?: Prisma.UserOrderByWithRelationInput
   service?: Prisma.DentalServiceOrderByWithRelationInput
+  appointmentServices?: Prisma.AppointmentServiceOrderByRelationAggregateInput
   clinicalRecords?: Prisma.DentalRecordOrderByRelationAggregateInput
 }
 
@@ -271,17 +427,32 @@ export type AppointmentWhereUniqueInput = Prisma.AtLeast<{
   patientId?: Prisma.StringNullableFilter<"Appointment"> | string | null
   dentistId?: Prisma.StringFilter<"Appointment"> | string
   serviceId?: Prisma.StringNullableFilter<"Appointment"> | string | null
+  branchId?: Prisma.StringNullableFilter<"Appointment"> | string | null
+  chairId?: Prisma.StringNullableFilter<"Appointment"> | string | null
   guestName?: Prisma.StringNullableFilter<"Appointment"> | string | null
   guestEmail?: Prisma.StringNullableFilter<"Appointment"> | string | null
   guestPhone?: Prisma.StringNullableFilter<"Appointment"> | string | null
   appointmentDate?: Prisma.DateTimeFilter<"Appointment"> | Date | string
+  appointmentEnd?: Prisma.DateTimeNullableFilter<"Appointment"> | Date | string | null
+  lockExpiresAt?: Prisma.DateTimeNullableFilter<"Appointment"> | Date | string | null
   reason?: Prisma.StringNullableFilter<"Appointment"> | string | null
+  painScale?: Prisma.IntNullableFilter<"Appointment"> | number | null
+  hasMedicalAlert?: Prisma.BoolFilter<"Appointment"> | boolean
+  medicalAlertDetails?: Prisma.StringNullableFilter<"Appointment"> | string | null
+  paymentOption?: Prisma.EnumPaymentOptionFilter<"Appointment"> | $Enums.PaymentOption
+  paymentStatus?: Prisma.EnumPaymentStatusFilter<"Appointment"> | $Enums.PaymentStatus
+  totalAmount?: Prisma.DecimalFilter<"Appointment"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount?: Prisma.DecimalFilter<"Appointment"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentReference?: Prisma.StringNullableFilter<"Appointment"> | string | null
   status?: Prisma.EnumAppointmentStatusFilter<"Appointment"> | $Enums.AppointmentStatus
   createdAt?: Prisma.DateTimeFilter<"Appointment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Appointment"> | Date | string
+  branch?: Prisma.XOR<Prisma.BranchNullableScalarRelationFilter, Prisma.BranchWhereInput> | null
+  chair?: Prisma.XOR<Prisma.ClinicChairNullableScalarRelationFilter, Prisma.ClinicChairWhereInput> | null
   patient?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   dentist?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   service?: Prisma.XOR<Prisma.DentalServiceNullableScalarRelationFilter, Prisma.DentalServiceWhereInput> | null
+  appointmentServices?: Prisma.AppointmentServiceListRelationFilter
   clinicalRecords?: Prisma.DentalRecordListRelationFilter
 }, "id">
 
@@ -290,17 +461,31 @@ export type AppointmentOrderByWithAggregationInput = {
   patientId?: Prisma.SortOrderInput | Prisma.SortOrder
   dentistId?: Prisma.SortOrder
   serviceId?: Prisma.SortOrderInput | Prisma.SortOrder
+  branchId?: Prisma.SortOrderInput | Prisma.SortOrder
+  chairId?: Prisma.SortOrderInput | Prisma.SortOrder
   guestName?: Prisma.SortOrderInput | Prisma.SortOrder
   guestEmail?: Prisma.SortOrderInput | Prisma.SortOrder
   guestPhone?: Prisma.SortOrderInput | Prisma.SortOrder
   appointmentDate?: Prisma.SortOrder
+  appointmentEnd?: Prisma.SortOrderInput | Prisma.SortOrder
+  lockExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
   reason?: Prisma.SortOrderInput | Prisma.SortOrder
+  painScale?: Prisma.SortOrderInput | Prisma.SortOrder
+  hasMedicalAlert?: Prisma.SortOrder
+  medicalAlertDetails?: Prisma.SortOrderInput | Prisma.SortOrder
+  paymentOption?: Prisma.SortOrder
+  paymentStatus?: Prisma.SortOrder
+  totalAmount?: Prisma.SortOrder
+  depositAmount?: Prisma.SortOrder
+  paymentReference?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.AppointmentCountOrderByAggregateInput
+  _avg?: Prisma.AppointmentAvgOrderByAggregateInput
   _max?: Prisma.AppointmentMaxOrderByAggregateInput
   _min?: Prisma.AppointmentMinOrderByAggregateInput
+  _sum?: Prisma.AppointmentSumOrderByAggregateInput
 }
 
 export type AppointmentScalarWhereWithAggregatesInput = {
@@ -311,11 +496,23 @@ export type AppointmentScalarWhereWithAggregatesInput = {
   patientId?: Prisma.StringNullableWithAggregatesFilter<"Appointment"> | string | null
   dentistId?: Prisma.StringWithAggregatesFilter<"Appointment"> | string
   serviceId?: Prisma.StringNullableWithAggregatesFilter<"Appointment"> | string | null
+  branchId?: Prisma.StringNullableWithAggregatesFilter<"Appointment"> | string | null
+  chairId?: Prisma.StringNullableWithAggregatesFilter<"Appointment"> | string | null
   guestName?: Prisma.StringNullableWithAggregatesFilter<"Appointment"> | string | null
   guestEmail?: Prisma.StringNullableWithAggregatesFilter<"Appointment"> | string | null
   guestPhone?: Prisma.StringNullableWithAggregatesFilter<"Appointment"> | string | null
   appointmentDate?: Prisma.DateTimeWithAggregatesFilter<"Appointment"> | Date | string
+  appointmentEnd?: Prisma.DateTimeNullableWithAggregatesFilter<"Appointment"> | Date | string | null
+  lockExpiresAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Appointment"> | Date | string | null
   reason?: Prisma.StringNullableWithAggregatesFilter<"Appointment"> | string | null
+  painScale?: Prisma.IntNullableWithAggregatesFilter<"Appointment"> | number | null
+  hasMedicalAlert?: Prisma.BoolWithAggregatesFilter<"Appointment"> | boolean
+  medicalAlertDetails?: Prisma.StringNullableWithAggregatesFilter<"Appointment"> | string | null
+  paymentOption?: Prisma.EnumPaymentOptionWithAggregatesFilter<"Appointment"> | $Enums.PaymentOption
+  paymentStatus?: Prisma.EnumPaymentStatusWithAggregatesFilter<"Appointment"> | $Enums.PaymentStatus
+  totalAmount?: Prisma.DecimalWithAggregatesFilter<"Appointment"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount?: Prisma.DecimalWithAggregatesFilter<"Appointment"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentReference?: Prisma.StringNullableWithAggregatesFilter<"Appointment"> | string | null
   status?: Prisma.EnumAppointmentStatusWithAggregatesFilter<"Appointment"> | $Enums.AppointmentStatus
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Appointment"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Appointment"> | Date | string
@@ -327,13 +524,26 @@ export type AppointmentCreateInput = {
   guestEmail?: string | null
   guestPhone?: string | null
   appointmentDate: Date | string
+  appointmentEnd?: Date | string | null
+  lockExpiresAt?: Date | string | null
   reason?: string | null
+  painScale?: number | null
+  hasMedicalAlert?: boolean
+  medicalAlertDetails?: string | null
+  paymentOption?: $Enums.PaymentOption
+  paymentStatus?: $Enums.PaymentStatus
+  totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentReference?: string | null
   status?: $Enums.AppointmentStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  branch?: Prisma.BranchCreateNestedOneWithoutAppointmentsInput
+  chair?: Prisma.ClinicChairCreateNestedOneWithoutAppointmentsInput
   patient?: Prisma.UserCreateNestedOneWithoutPatientAppointmentsInput
   dentist: Prisma.UserCreateNestedOneWithoutDentistAppointmentsInput
   service?: Prisma.DentalServiceCreateNestedOneWithoutAppointmentsInput
+  appointmentServices?: Prisma.AppointmentServiceCreateNestedManyWithoutAppointmentInput
   clinicalRecords?: Prisma.DentalRecordCreateNestedManyWithoutAppointmentInput
 }
 
@@ -342,14 +552,27 @@ export type AppointmentUncheckedCreateInput = {
   patientId?: string | null
   dentistId: string
   serviceId?: string | null
+  branchId?: string | null
+  chairId?: string | null
   guestName?: string | null
   guestEmail?: string | null
   guestPhone?: string | null
   appointmentDate: Date | string
+  appointmentEnd?: Date | string | null
+  lockExpiresAt?: Date | string | null
   reason?: string | null
+  painScale?: number | null
+  hasMedicalAlert?: boolean
+  medicalAlertDetails?: string | null
+  paymentOption?: $Enums.PaymentOption
+  paymentStatus?: $Enums.PaymentStatus
+  totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentReference?: string | null
   status?: $Enums.AppointmentStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  appointmentServices?: Prisma.AppointmentServiceUncheckedCreateNestedManyWithoutAppointmentInput
   clinicalRecords?: Prisma.DentalRecordUncheckedCreateNestedManyWithoutAppointmentInput
 }
 
@@ -359,13 +582,26 @@ export type AppointmentUpdateInput = {
   guestEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   appointmentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  appointmentEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  painScale?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  hasMedicalAlert?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  medicalAlertDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentOption?: Prisma.EnumPaymentOptionFieldUpdateOperationsInput | $Enums.PaymentOption
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branch?: Prisma.BranchUpdateOneWithoutAppointmentsNestedInput
+  chair?: Prisma.ClinicChairUpdateOneWithoutAppointmentsNestedInput
   patient?: Prisma.UserUpdateOneWithoutPatientAppointmentsNestedInput
   dentist?: Prisma.UserUpdateOneRequiredWithoutDentistAppointmentsNestedInput
   service?: Prisma.DentalServiceUpdateOneWithoutAppointmentsNestedInput
+  appointmentServices?: Prisma.AppointmentServiceUpdateManyWithoutAppointmentNestedInput
   clinicalRecords?: Prisma.DentalRecordUpdateManyWithoutAppointmentNestedInput
 }
 
@@ -374,14 +610,27 @@ export type AppointmentUncheckedUpdateInput = {
   patientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dentistId?: Prisma.StringFieldUpdateOperationsInput | string
   serviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  chairId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   appointmentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  appointmentEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  painScale?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  hasMedicalAlert?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  medicalAlertDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentOption?: Prisma.EnumPaymentOptionFieldUpdateOperationsInput | $Enums.PaymentOption
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  appointmentServices?: Prisma.AppointmentServiceUncheckedUpdateManyWithoutAppointmentNestedInput
   clinicalRecords?: Prisma.DentalRecordUncheckedUpdateManyWithoutAppointmentNestedInput
 }
 
@@ -390,11 +639,23 @@ export type AppointmentCreateManyInput = {
   patientId?: string | null
   dentistId: string
   serviceId?: string | null
+  branchId?: string | null
+  chairId?: string | null
   guestName?: string | null
   guestEmail?: string | null
   guestPhone?: string | null
   appointmentDate: Date | string
+  appointmentEnd?: Date | string | null
+  lockExpiresAt?: Date | string | null
   reason?: string | null
+  painScale?: number | null
+  hasMedicalAlert?: boolean
+  medicalAlertDetails?: string | null
+  paymentOption?: $Enums.PaymentOption
+  paymentStatus?: $Enums.PaymentStatus
+  totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentReference?: string | null
   status?: $Enums.AppointmentStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -406,7 +667,17 @@ export type AppointmentUpdateManyMutationInput = {
   guestEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   appointmentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  appointmentEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  painScale?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  hasMedicalAlert?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  medicalAlertDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentOption?: Prisma.EnumPaymentOptionFieldUpdateOperationsInput | $Enums.PaymentOption
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -417,11 +688,23 @@ export type AppointmentUncheckedUpdateManyInput = {
   patientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dentistId?: Prisma.StringFieldUpdateOperationsInput | string
   serviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  chairId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   appointmentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  appointmentEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  painScale?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  hasMedicalAlert?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  medicalAlertDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentOption?: Prisma.EnumPaymentOptionFieldUpdateOperationsInput | $Enums.PaymentOption
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -442,14 +725,32 @@ export type AppointmentCountOrderByAggregateInput = {
   patientId?: Prisma.SortOrder
   dentistId?: Prisma.SortOrder
   serviceId?: Prisma.SortOrder
+  branchId?: Prisma.SortOrder
+  chairId?: Prisma.SortOrder
   guestName?: Prisma.SortOrder
   guestEmail?: Prisma.SortOrder
   guestPhone?: Prisma.SortOrder
   appointmentDate?: Prisma.SortOrder
+  appointmentEnd?: Prisma.SortOrder
+  lockExpiresAt?: Prisma.SortOrder
   reason?: Prisma.SortOrder
+  painScale?: Prisma.SortOrder
+  hasMedicalAlert?: Prisma.SortOrder
+  medicalAlertDetails?: Prisma.SortOrder
+  paymentOption?: Prisma.SortOrder
+  paymentStatus?: Prisma.SortOrder
+  totalAmount?: Prisma.SortOrder
+  depositAmount?: Prisma.SortOrder
+  paymentReference?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type AppointmentAvgOrderByAggregateInput = {
+  painScale?: Prisma.SortOrder
+  totalAmount?: Prisma.SortOrder
+  depositAmount?: Prisma.SortOrder
 }
 
 export type AppointmentMaxOrderByAggregateInput = {
@@ -457,11 +758,23 @@ export type AppointmentMaxOrderByAggregateInput = {
   patientId?: Prisma.SortOrder
   dentistId?: Prisma.SortOrder
   serviceId?: Prisma.SortOrder
+  branchId?: Prisma.SortOrder
+  chairId?: Prisma.SortOrder
   guestName?: Prisma.SortOrder
   guestEmail?: Prisma.SortOrder
   guestPhone?: Prisma.SortOrder
   appointmentDate?: Prisma.SortOrder
+  appointmentEnd?: Prisma.SortOrder
+  lockExpiresAt?: Prisma.SortOrder
   reason?: Prisma.SortOrder
+  painScale?: Prisma.SortOrder
+  hasMedicalAlert?: Prisma.SortOrder
+  medicalAlertDetails?: Prisma.SortOrder
+  paymentOption?: Prisma.SortOrder
+  paymentStatus?: Prisma.SortOrder
+  totalAmount?: Prisma.SortOrder
+  depositAmount?: Prisma.SortOrder
+  paymentReference?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -472,14 +785,37 @@ export type AppointmentMinOrderByAggregateInput = {
   patientId?: Prisma.SortOrder
   dentistId?: Prisma.SortOrder
   serviceId?: Prisma.SortOrder
+  branchId?: Prisma.SortOrder
+  chairId?: Prisma.SortOrder
   guestName?: Prisma.SortOrder
   guestEmail?: Prisma.SortOrder
   guestPhone?: Prisma.SortOrder
   appointmentDate?: Prisma.SortOrder
+  appointmentEnd?: Prisma.SortOrder
+  lockExpiresAt?: Prisma.SortOrder
   reason?: Prisma.SortOrder
+  painScale?: Prisma.SortOrder
+  hasMedicalAlert?: Prisma.SortOrder
+  medicalAlertDetails?: Prisma.SortOrder
+  paymentOption?: Prisma.SortOrder
+  paymentStatus?: Prisma.SortOrder
+  totalAmount?: Prisma.SortOrder
+  depositAmount?: Prisma.SortOrder
+  paymentReference?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type AppointmentSumOrderByAggregateInput = {
+  painScale?: Prisma.SortOrder
+  totalAmount?: Prisma.SortOrder
+  depositAmount?: Prisma.SortOrder
+}
+
+export type AppointmentScalarRelationFilter = {
+  is?: Prisma.AppointmentWhereInput
+  isNot?: Prisma.AppointmentWhereInput
 }
 
 export type AppointmentNullableScalarRelationFilter = {
@@ -571,8 +907,130 @@ export type AppointmentUncheckedUpdateManyWithoutDentistNestedInput = {
   deleteMany?: Prisma.AppointmentScalarWhereInput | Prisma.AppointmentScalarWhereInput[]
 }
 
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
+export type EnumPaymentOptionFieldUpdateOperationsInput = {
+  set?: $Enums.PaymentOption
+}
+
+export type EnumPaymentStatusFieldUpdateOperationsInput = {
+  set?: $Enums.PaymentStatus
+}
+
+export type DecimalFieldUpdateOperationsInput = {
+  set?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  increment?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  decrement?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  multiply?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
+}
+
 export type EnumAppointmentStatusFieldUpdateOperationsInput = {
   set?: $Enums.AppointmentStatus
+}
+
+export type AppointmentCreateNestedOneWithoutAppointmentServicesInput = {
+  create?: Prisma.XOR<Prisma.AppointmentCreateWithoutAppointmentServicesInput, Prisma.AppointmentUncheckedCreateWithoutAppointmentServicesInput>
+  connectOrCreate?: Prisma.AppointmentCreateOrConnectWithoutAppointmentServicesInput
+  connect?: Prisma.AppointmentWhereUniqueInput
+}
+
+export type AppointmentUpdateOneRequiredWithoutAppointmentServicesNestedInput = {
+  create?: Prisma.XOR<Prisma.AppointmentCreateWithoutAppointmentServicesInput, Prisma.AppointmentUncheckedCreateWithoutAppointmentServicesInput>
+  connectOrCreate?: Prisma.AppointmentCreateOrConnectWithoutAppointmentServicesInput
+  upsert?: Prisma.AppointmentUpsertWithoutAppointmentServicesInput
+  connect?: Prisma.AppointmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AppointmentUpdateToOneWithWhereWithoutAppointmentServicesInput, Prisma.AppointmentUpdateWithoutAppointmentServicesInput>, Prisma.AppointmentUncheckedUpdateWithoutAppointmentServicesInput>
+}
+
+export type AppointmentCreateNestedManyWithoutBranchInput = {
+  create?: Prisma.XOR<Prisma.AppointmentCreateWithoutBranchInput, Prisma.AppointmentUncheckedCreateWithoutBranchInput> | Prisma.AppointmentCreateWithoutBranchInput[] | Prisma.AppointmentUncheckedCreateWithoutBranchInput[]
+  connectOrCreate?: Prisma.AppointmentCreateOrConnectWithoutBranchInput | Prisma.AppointmentCreateOrConnectWithoutBranchInput[]
+  createMany?: Prisma.AppointmentCreateManyBranchInputEnvelope
+  connect?: Prisma.AppointmentWhereUniqueInput | Prisma.AppointmentWhereUniqueInput[]
+}
+
+export type AppointmentUncheckedCreateNestedManyWithoutBranchInput = {
+  create?: Prisma.XOR<Prisma.AppointmentCreateWithoutBranchInput, Prisma.AppointmentUncheckedCreateWithoutBranchInput> | Prisma.AppointmentCreateWithoutBranchInput[] | Prisma.AppointmentUncheckedCreateWithoutBranchInput[]
+  connectOrCreate?: Prisma.AppointmentCreateOrConnectWithoutBranchInput | Prisma.AppointmentCreateOrConnectWithoutBranchInput[]
+  createMany?: Prisma.AppointmentCreateManyBranchInputEnvelope
+  connect?: Prisma.AppointmentWhereUniqueInput | Prisma.AppointmentWhereUniqueInput[]
+}
+
+export type AppointmentUpdateManyWithoutBranchNestedInput = {
+  create?: Prisma.XOR<Prisma.AppointmentCreateWithoutBranchInput, Prisma.AppointmentUncheckedCreateWithoutBranchInput> | Prisma.AppointmentCreateWithoutBranchInput[] | Prisma.AppointmentUncheckedCreateWithoutBranchInput[]
+  connectOrCreate?: Prisma.AppointmentCreateOrConnectWithoutBranchInput | Prisma.AppointmentCreateOrConnectWithoutBranchInput[]
+  upsert?: Prisma.AppointmentUpsertWithWhereUniqueWithoutBranchInput | Prisma.AppointmentUpsertWithWhereUniqueWithoutBranchInput[]
+  createMany?: Prisma.AppointmentCreateManyBranchInputEnvelope
+  set?: Prisma.AppointmentWhereUniqueInput | Prisma.AppointmentWhereUniqueInput[]
+  disconnect?: Prisma.AppointmentWhereUniqueInput | Prisma.AppointmentWhereUniqueInput[]
+  delete?: Prisma.AppointmentWhereUniqueInput | Prisma.AppointmentWhereUniqueInput[]
+  connect?: Prisma.AppointmentWhereUniqueInput | Prisma.AppointmentWhereUniqueInput[]
+  update?: Prisma.AppointmentUpdateWithWhereUniqueWithoutBranchInput | Prisma.AppointmentUpdateWithWhereUniqueWithoutBranchInput[]
+  updateMany?: Prisma.AppointmentUpdateManyWithWhereWithoutBranchInput | Prisma.AppointmentUpdateManyWithWhereWithoutBranchInput[]
+  deleteMany?: Prisma.AppointmentScalarWhereInput | Prisma.AppointmentScalarWhereInput[]
+}
+
+export type AppointmentUncheckedUpdateManyWithoutBranchNestedInput = {
+  create?: Prisma.XOR<Prisma.AppointmentCreateWithoutBranchInput, Prisma.AppointmentUncheckedCreateWithoutBranchInput> | Prisma.AppointmentCreateWithoutBranchInput[] | Prisma.AppointmentUncheckedCreateWithoutBranchInput[]
+  connectOrCreate?: Prisma.AppointmentCreateOrConnectWithoutBranchInput | Prisma.AppointmentCreateOrConnectWithoutBranchInput[]
+  upsert?: Prisma.AppointmentUpsertWithWhereUniqueWithoutBranchInput | Prisma.AppointmentUpsertWithWhereUniqueWithoutBranchInput[]
+  createMany?: Prisma.AppointmentCreateManyBranchInputEnvelope
+  set?: Prisma.AppointmentWhereUniqueInput | Prisma.AppointmentWhereUniqueInput[]
+  disconnect?: Prisma.AppointmentWhereUniqueInput | Prisma.AppointmentWhereUniqueInput[]
+  delete?: Prisma.AppointmentWhereUniqueInput | Prisma.AppointmentWhereUniqueInput[]
+  connect?: Prisma.AppointmentWhereUniqueInput | Prisma.AppointmentWhereUniqueInput[]
+  update?: Prisma.AppointmentUpdateWithWhereUniqueWithoutBranchInput | Prisma.AppointmentUpdateWithWhereUniqueWithoutBranchInput[]
+  updateMany?: Prisma.AppointmentUpdateManyWithWhereWithoutBranchInput | Prisma.AppointmentUpdateManyWithWhereWithoutBranchInput[]
+  deleteMany?: Prisma.AppointmentScalarWhereInput | Prisma.AppointmentScalarWhereInput[]
+}
+
+export type AppointmentCreateNestedManyWithoutChairInput = {
+  create?: Prisma.XOR<Prisma.AppointmentCreateWithoutChairInput, Prisma.AppointmentUncheckedCreateWithoutChairInput> | Prisma.AppointmentCreateWithoutChairInput[] | Prisma.AppointmentUncheckedCreateWithoutChairInput[]
+  connectOrCreate?: Prisma.AppointmentCreateOrConnectWithoutChairInput | Prisma.AppointmentCreateOrConnectWithoutChairInput[]
+  createMany?: Prisma.AppointmentCreateManyChairInputEnvelope
+  connect?: Prisma.AppointmentWhereUniqueInput | Prisma.AppointmentWhereUniqueInput[]
+}
+
+export type AppointmentUncheckedCreateNestedManyWithoutChairInput = {
+  create?: Prisma.XOR<Prisma.AppointmentCreateWithoutChairInput, Prisma.AppointmentUncheckedCreateWithoutChairInput> | Prisma.AppointmentCreateWithoutChairInput[] | Prisma.AppointmentUncheckedCreateWithoutChairInput[]
+  connectOrCreate?: Prisma.AppointmentCreateOrConnectWithoutChairInput | Prisma.AppointmentCreateOrConnectWithoutChairInput[]
+  createMany?: Prisma.AppointmentCreateManyChairInputEnvelope
+  connect?: Prisma.AppointmentWhereUniqueInput | Prisma.AppointmentWhereUniqueInput[]
+}
+
+export type AppointmentUpdateManyWithoutChairNestedInput = {
+  create?: Prisma.XOR<Prisma.AppointmentCreateWithoutChairInput, Prisma.AppointmentUncheckedCreateWithoutChairInput> | Prisma.AppointmentCreateWithoutChairInput[] | Prisma.AppointmentUncheckedCreateWithoutChairInput[]
+  connectOrCreate?: Prisma.AppointmentCreateOrConnectWithoutChairInput | Prisma.AppointmentCreateOrConnectWithoutChairInput[]
+  upsert?: Prisma.AppointmentUpsertWithWhereUniqueWithoutChairInput | Prisma.AppointmentUpsertWithWhereUniqueWithoutChairInput[]
+  createMany?: Prisma.AppointmentCreateManyChairInputEnvelope
+  set?: Prisma.AppointmentWhereUniqueInput | Prisma.AppointmentWhereUniqueInput[]
+  disconnect?: Prisma.AppointmentWhereUniqueInput | Prisma.AppointmentWhereUniqueInput[]
+  delete?: Prisma.AppointmentWhereUniqueInput | Prisma.AppointmentWhereUniqueInput[]
+  connect?: Prisma.AppointmentWhereUniqueInput | Prisma.AppointmentWhereUniqueInput[]
+  update?: Prisma.AppointmentUpdateWithWhereUniqueWithoutChairInput | Prisma.AppointmentUpdateWithWhereUniqueWithoutChairInput[]
+  updateMany?: Prisma.AppointmentUpdateManyWithWhereWithoutChairInput | Prisma.AppointmentUpdateManyWithWhereWithoutChairInput[]
+  deleteMany?: Prisma.AppointmentScalarWhereInput | Prisma.AppointmentScalarWhereInput[]
+}
+
+export type AppointmentUncheckedUpdateManyWithoutChairNestedInput = {
+  create?: Prisma.XOR<Prisma.AppointmentCreateWithoutChairInput, Prisma.AppointmentUncheckedCreateWithoutChairInput> | Prisma.AppointmentCreateWithoutChairInput[] | Prisma.AppointmentUncheckedCreateWithoutChairInput[]
+  connectOrCreate?: Prisma.AppointmentCreateOrConnectWithoutChairInput | Prisma.AppointmentCreateOrConnectWithoutChairInput[]
+  upsert?: Prisma.AppointmentUpsertWithWhereUniqueWithoutChairInput | Prisma.AppointmentUpsertWithWhereUniqueWithoutChairInput[]
+  createMany?: Prisma.AppointmentCreateManyChairInputEnvelope
+  set?: Prisma.AppointmentWhereUniqueInput | Prisma.AppointmentWhereUniqueInput[]
+  disconnect?: Prisma.AppointmentWhereUniqueInput | Prisma.AppointmentWhereUniqueInput[]
+  delete?: Prisma.AppointmentWhereUniqueInput | Prisma.AppointmentWhereUniqueInput[]
+  connect?: Prisma.AppointmentWhereUniqueInput | Prisma.AppointmentWhereUniqueInput[]
+  update?: Prisma.AppointmentUpdateWithWhereUniqueWithoutChairInput | Prisma.AppointmentUpdateWithWhereUniqueWithoutChairInput[]
+  updateMany?: Prisma.AppointmentUpdateManyWithWhereWithoutChairInput | Prisma.AppointmentUpdateManyWithWhereWithoutChairInput[]
+  deleteMany?: Prisma.AppointmentScalarWhereInput | Prisma.AppointmentScalarWhereInput[]
 }
 
 export type AppointmentCreateNestedManyWithoutServiceInput = {
@@ -639,12 +1097,25 @@ export type AppointmentCreateWithoutPatientInput = {
   guestEmail?: string | null
   guestPhone?: string | null
   appointmentDate: Date | string
+  appointmentEnd?: Date | string | null
+  lockExpiresAt?: Date | string | null
   reason?: string | null
+  painScale?: number | null
+  hasMedicalAlert?: boolean
+  medicalAlertDetails?: string | null
+  paymentOption?: $Enums.PaymentOption
+  paymentStatus?: $Enums.PaymentStatus
+  totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentReference?: string | null
   status?: $Enums.AppointmentStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  branch?: Prisma.BranchCreateNestedOneWithoutAppointmentsInput
+  chair?: Prisma.ClinicChairCreateNestedOneWithoutAppointmentsInput
   dentist: Prisma.UserCreateNestedOneWithoutDentistAppointmentsInput
   service?: Prisma.DentalServiceCreateNestedOneWithoutAppointmentsInput
+  appointmentServices?: Prisma.AppointmentServiceCreateNestedManyWithoutAppointmentInput
   clinicalRecords?: Prisma.DentalRecordCreateNestedManyWithoutAppointmentInput
 }
 
@@ -652,14 +1123,27 @@ export type AppointmentUncheckedCreateWithoutPatientInput = {
   id?: string
   dentistId: string
   serviceId?: string | null
+  branchId?: string | null
+  chairId?: string | null
   guestName?: string | null
   guestEmail?: string | null
   guestPhone?: string | null
   appointmentDate: Date | string
+  appointmentEnd?: Date | string | null
+  lockExpiresAt?: Date | string | null
   reason?: string | null
+  painScale?: number | null
+  hasMedicalAlert?: boolean
+  medicalAlertDetails?: string | null
+  paymentOption?: $Enums.PaymentOption
+  paymentStatus?: $Enums.PaymentStatus
+  totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentReference?: string | null
   status?: $Enums.AppointmentStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  appointmentServices?: Prisma.AppointmentServiceUncheckedCreateNestedManyWithoutAppointmentInput
   clinicalRecords?: Prisma.DentalRecordUncheckedCreateNestedManyWithoutAppointmentInput
 }
 
@@ -679,12 +1163,25 @@ export type AppointmentCreateWithoutDentistInput = {
   guestEmail?: string | null
   guestPhone?: string | null
   appointmentDate: Date | string
+  appointmentEnd?: Date | string | null
+  lockExpiresAt?: Date | string | null
   reason?: string | null
+  painScale?: number | null
+  hasMedicalAlert?: boolean
+  medicalAlertDetails?: string | null
+  paymentOption?: $Enums.PaymentOption
+  paymentStatus?: $Enums.PaymentStatus
+  totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentReference?: string | null
   status?: $Enums.AppointmentStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  branch?: Prisma.BranchCreateNestedOneWithoutAppointmentsInput
+  chair?: Prisma.ClinicChairCreateNestedOneWithoutAppointmentsInput
   patient?: Prisma.UserCreateNestedOneWithoutPatientAppointmentsInput
   service?: Prisma.DentalServiceCreateNestedOneWithoutAppointmentsInput
+  appointmentServices?: Prisma.AppointmentServiceCreateNestedManyWithoutAppointmentInput
   clinicalRecords?: Prisma.DentalRecordCreateNestedManyWithoutAppointmentInput
 }
 
@@ -692,14 +1189,27 @@ export type AppointmentUncheckedCreateWithoutDentistInput = {
   id?: string
   patientId?: string | null
   serviceId?: string | null
+  branchId?: string | null
+  chairId?: string | null
   guestName?: string | null
   guestEmail?: string | null
   guestPhone?: string | null
   appointmentDate: Date | string
+  appointmentEnd?: Date | string | null
+  lockExpiresAt?: Date | string | null
   reason?: string | null
+  painScale?: number | null
+  hasMedicalAlert?: boolean
+  medicalAlertDetails?: string | null
+  paymentOption?: $Enums.PaymentOption
+  paymentStatus?: $Enums.PaymentStatus
+  totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentReference?: string | null
   status?: $Enums.AppointmentStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  appointmentServices?: Prisma.AppointmentServiceUncheckedCreateNestedManyWithoutAppointmentInput
   clinicalRecords?: Prisma.DentalRecordUncheckedCreateNestedManyWithoutAppointmentInput
 }
 
@@ -737,11 +1247,23 @@ export type AppointmentScalarWhereInput = {
   patientId?: Prisma.StringNullableFilter<"Appointment"> | string | null
   dentistId?: Prisma.StringFilter<"Appointment"> | string
   serviceId?: Prisma.StringNullableFilter<"Appointment"> | string | null
+  branchId?: Prisma.StringNullableFilter<"Appointment"> | string | null
+  chairId?: Prisma.StringNullableFilter<"Appointment"> | string | null
   guestName?: Prisma.StringNullableFilter<"Appointment"> | string | null
   guestEmail?: Prisma.StringNullableFilter<"Appointment"> | string | null
   guestPhone?: Prisma.StringNullableFilter<"Appointment"> | string | null
   appointmentDate?: Prisma.DateTimeFilter<"Appointment"> | Date | string
+  appointmentEnd?: Prisma.DateTimeNullableFilter<"Appointment"> | Date | string | null
+  lockExpiresAt?: Prisma.DateTimeNullableFilter<"Appointment"> | Date | string | null
   reason?: Prisma.StringNullableFilter<"Appointment"> | string | null
+  painScale?: Prisma.IntNullableFilter<"Appointment"> | number | null
+  hasMedicalAlert?: Prisma.BoolFilter<"Appointment"> | boolean
+  medicalAlertDetails?: Prisma.StringNullableFilter<"Appointment"> | string | null
+  paymentOption?: Prisma.EnumPaymentOptionFilter<"Appointment"> | $Enums.PaymentOption
+  paymentStatus?: Prisma.EnumPaymentStatusFilter<"Appointment"> | $Enums.PaymentStatus
+  totalAmount?: Prisma.DecimalFilter<"Appointment"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount?: Prisma.DecimalFilter<"Appointment"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentReference?: Prisma.StringNullableFilter<"Appointment"> | string | null
   status?: Prisma.EnumAppointmentStatusFilter<"Appointment"> | $Enums.AppointmentStatus
   createdAt?: Prisma.DateTimeFilter<"Appointment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Appointment"> | Date | string
@@ -763,18 +1285,323 @@ export type AppointmentUpdateManyWithWhereWithoutDentistInput = {
   data: Prisma.XOR<Prisma.AppointmentUpdateManyMutationInput, Prisma.AppointmentUncheckedUpdateManyWithoutDentistInput>
 }
 
+export type AppointmentCreateWithoutAppointmentServicesInput = {
+  id?: string
+  guestName?: string | null
+  guestEmail?: string | null
+  guestPhone?: string | null
+  appointmentDate: Date | string
+  appointmentEnd?: Date | string | null
+  lockExpiresAt?: Date | string | null
+  reason?: string | null
+  painScale?: number | null
+  hasMedicalAlert?: boolean
+  medicalAlertDetails?: string | null
+  paymentOption?: $Enums.PaymentOption
+  paymentStatus?: $Enums.PaymentStatus
+  totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentReference?: string | null
+  status?: $Enums.AppointmentStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branch?: Prisma.BranchCreateNestedOneWithoutAppointmentsInput
+  chair?: Prisma.ClinicChairCreateNestedOneWithoutAppointmentsInput
+  patient?: Prisma.UserCreateNestedOneWithoutPatientAppointmentsInput
+  dentist: Prisma.UserCreateNestedOneWithoutDentistAppointmentsInput
+  service?: Prisma.DentalServiceCreateNestedOneWithoutAppointmentsInput
+  clinicalRecords?: Prisma.DentalRecordCreateNestedManyWithoutAppointmentInput
+}
+
+export type AppointmentUncheckedCreateWithoutAppointmentServicesInput = {
+  id?: string
+  patientId?: string | null
+  dentistId: string
+  serviceId?: string | null
+  branchId?: string | null
+  chairId?: string | null
+  guestName?: string | null
+  guestEmail?: string | null
+  guestPhone?: string | null
+  appointmentDate: Date | string
+  appointmentEnd?: Date | string | null
+  lockExpiresAt?: Date | string | null
+  reason?: string | null
+  painScale?: number | null
+  hasMedicalAlert?: boolean
+  medicalAlertDetails?: string | null
+  paymentOption?: $Enums.PaymentOption
+  paymentStatus?: $Enums.PaymentStatus
+  totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentReference?: string | null
+  status?: $Enums.AppointmentStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  clinicalRecords?: Prisma.DentalRecordUncheckedCreateNestedManyWithoutAppointmentInput
+}
+
+export type AppointmentCreateOrConnectWithoutAppointmentServicesInput = {
+  where: Prisma.AppointmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.AppointmentCreateWithoutAppointmentServicesInput, Prisma.AppointmentUncheckedCreateWithoutAppointmentServicesInput>
+}
+
+export type AppointmentUpsertWithoutAppointmentServicesInput = {
+  update: Prisma.XOR<Prisma.AppointmentUpdateWithoutAppointmentServicesInput, Prisma.AppointmentUncheckedUpdateWithoutAppointmentServicesInput>
+  create: Prisma.XOR<Prisma.AppointmentCreateWithoutAppointmentServicesInput, Prisma.AppointmentUncheckedCreateWithoutAppointmentServicesInput>
+  where?: Prisma.AppointmentWhereInput
+}
+
+export type AppointmentUpdateToOneWithWhereWithoutAppointmentServicesInput = {
+  where?: Prisma.AppointmentWhereInput
+  data: Prisma.XOR<Prisma.AppointmentUpdateWithoutAppointmentServicesInput, Prisma.AppointmentUncheckedUpdateWithoutAppointmentServicesInput>
+}
+
+export type AppointmentUpdateWithoutAppointmentServicesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  guestName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  guestEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  guestPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appointmentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  appointmentEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  painScale?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  hasMedicalAlert?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  medicalAlertDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentOption?: Prisma.EnumPaymentOptionFieldUpdateOperationsInput | $Enums.PaymentOption
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branch?: Prisma.BranchUpdateOneWithoutAppointmentsNestedInput
+  chair?: Prisma.ClinicChairUpdateOneWithoutAppointmentsNestedInput
+  patient?: Prisma.UserUpdateOneWithoutPatientAppointmentsNestedInput
+  dentist?: Prisma.UserUpdateOneRequiredWithoutDentistAppointmentsNestedInput
+  service?: Prisma.DentalServiceUpdateOneWithoutAppointmentsNestedInput
+  clinicalRecords?: Prisma.DentalRecordUpdateManyWithoutAppointmentNestedInput
+}
+
+export type AppointmentUncheckedUpdateWithoutAppointmentServicesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  patientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dentistId?: Prisma.StringFieldUpdateOperationsInput | string
+  serviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  chairId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  guestName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  guestEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  guestPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appointmentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  appointmentEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  painScale?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  hasMedicalAlert?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  medicalAlertDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentOption?: Prisma.EnumPaymentOptionFieldUpdateOperationsInput | $Enums.PaymentOption
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  clinicalRecords?: Prisma.DentalRecordUncheckedUpdateManyWithoutAppointmentNestedInput
+}
+
+export type AppointmentCreateWithoutBranchInput = {
+  id?: string
+  guestName?: string | null
+  guestEmail?: string | null
+  guestPhone?: string | null
+  appointmentDate: Date | string
+  appointmentEnd?: Date | string | null
+  lockExpiresAt?: Date | string | null
+  reason?: string | null
+  painScale?: number | null
+  hasMedicalAlert?: boolean
+  medicalAlertDetails?: string | null
+  paymentOption?: $Enums.PaymentOption
+  paymentStatus?: $Enums.PaymentStatus
+  totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentReference?: string | null
+  status?: $Enums.AppointmentStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  chair?: Prisma.ClinicChairCreateNestedOneWithoutAppointmentsInput
+  patient?: Prisma.UserCreateNestedOneWithoutPatientAppointmentsInput
+  dentist: Prisma.UserCreateNestedOneWithoutDentistAppointmentsInput
+  service?: Prisma.DentalServiceCreateNestedOneWithoutAppointmentsInput
+  appointmentServices?: Prisma.AppointmentServiceCreateNestedManyWithoutAppointmentInput
+  clinicalRecords?: Prisma.DentalRecordCreateNestedManyWithoutAppointmentInput
+}
+
+export type AppointmentUncheckedCreateWithoutBranchInput = {
+  id?: string
+  patientId?: string | null
+  dentistId: string
+  serviceId?: string | null
+  chairId?: string | null
+  guestName?: string | null
+  guestEmail?: string | null
+  guestPhone?: string | null
+  appointmentDate: Date | string
+  appointmentEnd?: Date | string | null
+  lockExpiresAt?: Date | string | null
+  reason?: string | null
+  painScale?: number | null
+  hasMedicalAlert?: boolean
+  medicalAlertDetails?: string | null
+  paymentOption?: $Enums.PaymentOption
+  paymentStatus?: $Enums.PaymentStatus
+  totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentReference?: string | null
+  status?: $Enums.AppointmentStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  appointmentServices?: Prisma.AppointmentServiceUncheckedCreateNestedManyWithoutAppointmentInput
+  clinicalRecords?: Prisma.DentalRecordUncheckedCreateNestedManyWithoutAppointmentInput
+}
+
+export type AppointmentCreateOrConnectWithoutBranchInput = {
+  where: Prisma.AppointmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.AppointmentCreateWithoutBranchInput, Prisma.AppointmentUncheckedCreateWithoutBranchInput>
+}
+
+export type AppointmentCreateManyBranchInputEnvelope = {
+  data: Prisma.AppointmentCreateManyBranchInput | Prisma.AppointmentCreateManyBranchInput[]
+  skipDuplicates?: boolean
+}
+
+export type AppointmentUpsertWithWhereUniqueWithoutBranchInput = {
+  where: Prisma.AppointmentWhereUniqueInput
+  update: Prisma.XOR<Prisma.AppointmentUpdateWithoutBranchInput, Prisma.AppointmentUncheckedUpdateWithoutBranchInput>
+  create: Prisma.XOR<Prisma.AppointmentCreateWithoutBranchInput, Prisma.AppointmentUncheckedCreateWithoutBranchInput>
+}
+
+export type AppointmentUpdateWithWhereUniqueWithoutBranchInput = {
+  where: Prisma.AppointmentWhereUniqueInput
+  data: Prisma.XOR<Prisma.AppointmentUpdateWithoutBranchInput, Prisma.AppointmentUncheckedUpdateWithoutBranchInput>
+}
+
+export type AppointmentUpdateManyWithWhereWithoutBranchInput = {
+  where: Prisma.AppointmentScalarWhereInput
+  data: Prisma.XOR<Prisma.AppointmentUpdateManyMutationInput, Prisma.AppointmentUncheckedUpdateManyWithoutBranchInput>
+}
+
+export type AppointmentCreateWithoutChairInput = {
+  id?: string
+  guestName?: string | null
+  guestEmail?: string | null
+  guestPhone?: string | null
+  appointmentDate: Date | string
+  appointmentEnd?: Date | string | null
+  lockExpiresAt?: Date | string | null
+  reason?: string | null
+  painScale?: number | null
+  hasMedicalAlert?: boolean
+  medicalAlertDetails?: string | null
+  paymentOption?: $Enums.PaymentOption
+  paymentStatus?: $Enums.PaymentStatus
+  totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentReference?: string | null
+  status?: $Enums.AppointmentStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branch?: Prisma.BranchCreateNestedOneWithoutAppointmentsInput
+  patient?: Prisma.UserCreateNestedOneWithoutPatientAppointmentsInput
+  dentist: Prisma.UserCreateNestedOneWithoutDentistAppointmentsInput
+  service?: Prisma.DentalServiceCreateNestedOneWithoutAppointmentsInput
+  appointmentServices?: Prisma.AppointmentServiceCreateNestedManyWithoutAppointmentInput
+  clinicalRecords?: Prisma.DentalRecordCreateNestedManyWithoutAppointmentInput
+}
+
+export type AppointmentUncheckedCreateWithoutChairInput = {
+  id?: string
+  patientId?: string | null
+  dentistId: string
+  serviceId?: string | null
+  branchId?: string | null
+  guestName?: string | null
+  guestEmail?: string | null
+  guestPhone?: string | null
+  appointmentDate: Date | string
+  appointmentEnd?: Date | string | null
+  lockExpiresAt?: Date | string | null
+  reason?: string | null
+  painScale?: number | null
+  hasMedicalAlert?: boolean
+  medicalAlertDetails?: string | null
+  paymentOption?: $Enums.PaymentOption
+  paymentStatus?: $Enums.PaymentStatus
+  totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentReference?: string | null
+  status?: $Enums.AppointmentStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  appointmentServices?: Prisma.AppointmentServiceUncheckedCreateNestedManyWithoutAppointmentInput
+  clinicalRecords?: Prisma.DentalRecordUncheckedCreateNestedManyWithoutAppointmentInput
+}
+
+export type AppointmentCreateOrConnectWithoutChairInput = {
+  where: Prisma.AppointmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.AppointmentCreateWithoutChairInput, Prisma.AppointmentUncheckedCreateWithoutChairInput>
+}
+
+export type AppointmentCreateManyChairInputEnvelope = {
+  data: Prisma.AppointmentCreateManyChairInput | Prisma.AppointmentCreateManyChairInput[]
+  skipDuplicates?: boolean
+}
+
+export type AppointmentUpsertWithWhereUniqueWithoutChairInput = {
+  where: Prisma.AppointmentWhereUniqueInput
+  update: Prisma.XOR<Prisma.AppointmentUpdateWithoutChairInput, Prisma.AppointmentUncheckedUpdateWithoutChairInput>
+  create: Prisma.XOR<Prisma.AppointmentCreateWithoutChairInput, Prisma.AppointmentUncheckedCreateWithoutChairInput>
+}
+
+export type AppointmentUpdateWithWhereUniqueWithoutChairInput = {
+  where: Prisma.AppointmentWhereUniqueInput
+  data: Prisma.XOR<Prisma.AppointmentUpdateWithoutChairInput, Prisma.AppointmentUncheckedUpdateWithoutChairInput>
+}
+
+export type AppointmentUpdateManyWithWhereWithoutChairInput = {
+  where: Prisma.AppointmentScalarWhereInput
+  data: Prisma.XOR<Prisma.AppointmentUpdateManyMutationInput, Prisma.AppointmentUncheckedUpdateManyWithoutChairInput>
+}
+
 export type AppointmentCreateWithoutServiceInput = {
   id?: string
   guestName?: string | null
   guestEmail?: string | null
   guestPhone?: string | null
   appointmentDate: Date | string
+  appointmentEnd?: Date | string | null
+  lockExpiresAt?: Date | string | null
   reason?: string | null
+  painScale?: number | null
+  hasMedicalAlert?: boolean
+  medicalAlertDetails?: string | null
+  paymentOption?: $Enums.PaymentOption
+  paymentStatus?: $Enums.PaymentStatus
+  totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentReference?: string | null
   status?: $Enums.AppointmentStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  branch?: Prisma.BranchCreateNestedOneWithoutAppointmentsInput
+  chair?: Prisma.ClinicChairCreateNestedOneWithoutAppointmentsInput
   patient?: Prisma.UserCreateNestedOneWithoutPatientAppointmentsInput
   dentist: Prisma.UserCreateNestedOneWithoutDentistAppointmentsInput
+  appointmentServices?: Prisma.AppointmentServiceCreateNestedManyWithoutAppointmentInput
   clinicalRecords?: Prisma.DentalRecordCreateNestedManyWithoutAppointmentInput
 }
 
@@ -782,14 +1609,27 @@ export type AppointmentUncheckedCreateWithoutServiceInput = {
   id?: string
   patientId?: string | null
   dentistId: string
+  branchId?: string | null
+  chairId?: string | null
   guestName?: string | null
   guestEmail?: string | null
   guestPhone?: string | null
   appointmentDate: Date | string
+  appointmentEnd?: Date | string | null
+  lockExpiresAt?: Date | string | null
   reason?: string | null
+  painScale?: number | null
+  hasMedicalAlert?: boolean
+  medicalAlertDetails?: string | null
+  paymentOption?: $Enums.PaymentOption
+  paymentStatus?: $Enums.PaymentStatus
+  totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentReference?: string | null
   status?: $Enums.AppointmentStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  appointmentServices?: Prisma.AppointmentServiceUncheckedCreateNestedManyWithoutAppointmentInput
   clinicalRecords?: Prisma.DentalRecordUncheckedCreateNestedManyWithoutAppointmentInput
 }
 
@@ -825,13 +1665,26 @@ export type AppointmentCreateWithoutClinicalRecordsInput = {
   guestEmail?: string | null
   guestPhone?: string | null
   appointmentDate: Date | string
+  appointmentEnd?: Date | string | null
+  lockExpiresAt?: Date | string | null
   reason?: string | null
+  painScale?: number | null
+  hasMedicalAlert?: boolean
+  medicalAlertDetails?: string | null
+  paymentOption?: $Enums.PaymentOption
+  paymentStatus?: $Enums.PaymentStatus
+  totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentReference?: string | null
   status?: $Enums.AppointmentStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  branch?: Prisma.BranchCreateNestedOneWithoutAppointmentsInput
+  chair?: Prisma.ClinicChairCreateNestedOneWithoutAppointmentsInput
   patient?: Prisma.UserCreateNestedOneWithoutPatientAppointmentsInput
   dentist: Prisma.UserCreateNestedOneWithoutDentistAppointmentsInput
   service?: Prisma.DentalServiceCreateNestedOneWithoutAppointmentsInput
+  appointmentServices?: Prisma.AppointmentServiceCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentUncheckedCreateWithoutClinicalRecordsInput = {
@@ -839,14 +1692,27 @@ export type AppointmentUncheckedCreateWithoutClinicalRecordsInput = {
   patientId?: string | null
   dentistId: string
   serviceId?: string | null
+  branchId?: string | null
+  chairId?: string | null
   guestName?: string | null
   guestEmail?: string | null
   guestPhone?: string | null
   appointmentDate: Date | string
+  appointmentEnd?: Date | string | null
+  lockExpiresAt?: Date | string | null
   reason?: string | null
+  painScale?: number | null
+  hasMedicalAlert?: boolean
+  medicalAlertDetails?: string | null
+  paymentOption?: $Enums.PaymentOption
+  paymentStatus?: $Enums.PaymentStatus
+  totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentReference?: string | null
   status?: $Enums.AppointmentStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  appointmentServices?: Prisma.AppointmentServiceUncheckedCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentCreateOrConnectWithoutClinicalRecordsInput = {
@@ -871,13 +1737,26 @@ export type AppointmentUpdateWithoutClinicalRecordsInput = {
   guestEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   appointmentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  appointmentEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  painScale?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  hasMedicalAlert?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  medicalAlertDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentOption?: Prisma.EnumPaymentOptionFieldUpdateOperationsInput | $Enums.PaymentOption
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branch?: Prisma.BranchUpdateOneWithoutAppointmentsNestedInput
+  chair?: Prisma.ClinicChairUpdateOneWithoutAppointmentsNestedInput
   patient?: Prisma.UserUpdateOneWithoutPatientAppointmentsNestedInput
   dentist?: Prisma.UserUpdateOneRequiredWithoutDentistAppointmentsNestedInput
   service?: Prisma.DentalServiceUpdateOneWithoutAppointmentsNestedInput
+  appointmentServices?: Prisma.AppointmentServiceUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentUncheckedUpdateWithoutClinicalRecordsInput = {
@@ -885,25 +1764,50 @@ export type AppointmentUncheckedUpdateWithoutClinicalRecordsInput = {
   patientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dentistId?: Prisma.StringFieldUpdateOperationsInput | string
   serviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  chairId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   appointmentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  appointmentEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  painScale?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  hasMedicalAlert?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  medicalAlertDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentOption?: Prisma.EnumPaymentOptionFieldUpdateOperationsInput | $Enums.PaymentOption
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  appointmentServices?: Prisma.AppointmentServiceUncheckedUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentCreateManyPatientInput = {
   id?: string
   dentistId: string
   serviceId?: string | null
+  branchId?: string | null
+  chairId?: string | null
   guestName?: string | null
   guestEmail?: string | null
   guestPhone?: string | null
   appointmentDate: Date | string
+  appointmentEnd?: Date | string | null
+  lockExpiresAt?: Date | string | null
   reason?: string | null
+  painScale?: number | null
+  hasMedicalAlert?: boolean
+  medicalAlertDetails?: string | null
+  paymentOption?: $Enums.PaymentOption
+  paymentStatus?: $Enums.PaymentStatus
+  totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentReference?: string | null
   status?: $Enums.AppointmentStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -913,11 +1817,23 @@ export type AppointmentCreateManyDentistInput = {
   id?: string
   patientId?: string | null
   serviceId?: string | null
+  branchId?: string | null
+  chairId?: string | null
   guestName?: string | null
   guestEmail?: string | null
   guestPhone?: string | null
   appointmentDate: Date | string
+  appointmentEnd?: Date | string | null
+  lockExpiresAt?: Date | string | null
   reason?: string | null
+  painScale?: number | null
+  hasMedicalAlert?: boolean
+  medicalAlertDetails?: string | null
+  paymentOption?: $Enums.PaymentOption
+  paymentStatus?: $Enums.PaymentStatus
+  totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentReference?: string | null
   status?: $Enums.AppointmentStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -929,12 +1845,25 @@ export type AppointmentUpdateWithoutPatientInput = {
   guestEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   appointmentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  appointmentEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  painScale?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  hasMedicalAlert?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  medicalAlertDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentOption?: Prisma.EnumPaymentOptionFieldUpdateOperationsInput | $Enums.PaymentOption
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branch?: Prisma.BranchUpdateOneWithoutAppointmentsNestedInput
+  chair?: Prisma.ClinicChairUpdateOneWithoutAppointmentsNestedInput
   dentist?: Prisma.UserUpdateOneRequiredWithoutDentistAppointmentsNestedInput
   service?: Prisma.DentalServiceUpdateOneWithoutAppointmentsNestedInput
+  appointmentServices?: Prisma.AppointmentServiceUpdateManyWithoutAppointmentNestedInput
   clinicalRecords?: Prisma.DentalRecordUpdateManyWithoutAppointmentNestedInput
 }
 
@@ -942,14 +1871,27 @@ export type AppointmentUncheckedUpdateWithoutPatientInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   dentistId?: Prisma.StringFieldUpdateOperationsInput | string
   serviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  chairId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   appointmentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  appointmentEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  painScale?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  hasMedicalAlert?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  medicalAlertDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentOption?: Prisma.EnumPaymentOptionFieldUpdateOperationsInput | $Enums.PaymentOption
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  appointmentServices?: Prisma.AppointmentServiceUncheckedUpdateManyWithoutAppointmentNestedInput
   clinicalRecords?: Prisma.DentalRecordUncheckedUpdateManyWithoutAppointmentNestedInput
 }
 
@@ -957,11 +1899,23 @@ export type AppointmentUncheckedUpdateManyWithoutPatientInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   dentistId?: Prisma.StringFieldUpdateOperationsInput | string
   serviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  chairId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   appointmentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  appointmentEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  painScale?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  hasMedicalAlert?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  medicalAlertDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentOption?: Prisma.EnumPaymentOptionFieldUpdateOperationsInput | $Enums.PaymentOption
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -973,12 +1927,25 @@ export type AppointmentUpdateWithoutDentistInput = {
   guestEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   appointmentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  appointmentEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  painScale?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  hasMedicalAlert?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  medicalAlertDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentOption?: Prisma.EnumPaymentOptionFieldUpdateOperationsInput | $Enums.PaymentOption
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branch?: Prisma.BranchUpdateOneWithoutAppointmentsNestedInput
+  chair?: Prisma.ClinicChairUpdateOneWithoutAppointmentsNestedInput
   patient?: Prisma.UserUpdateOneWithoutPatientAppointmentsNestedInput
   service?: Prisma.DentalServiceUpdateOneWithoutAppointmentsNestedInput
+  appointmentServices?: Prisma.AppointmentServiceUpdateManyWithoutAppointmentNestedInput
   clinicalRecords?: Prisma.DentalRecordUpdateManyWithoutAppointmentNestedInput
 }
 
@@ -986,14 +1953,27 @@ export type AppointmentUncheckedUpdateWithoutDentistInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   patientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  chairId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   appointmentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  appointmentEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  painScale?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  hasMedicalAlert?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  medicalAlertDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentOption?: Prisma.EnumPaymentOptionFieldUpdateOperationsInput | $Enums.PaymentOption
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  appointmentServices?: Prisma.AppointmentServiceUncheckedUpdateManyWithoutAppointmentNestedInput
   clinicalRecords?: Prisma.DentalRecordUncheckedUpdateManyWithoutAppointmentNestedInput
 }
 
@@ -1001,11 +1981,239 @@ export type AppointmentUncheckedUpdateManyWithoutDentistInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   patientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  chairId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   appointmentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  appointmentEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  painScale?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  hasMedicalAlert?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  medicalAlertDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentOption?: Prisma.EnumPaymentOptionFieldUpdateOperationsInput | $Enums.PaymentOption
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type AppointmentCreateManyBranchInput = {
+  id?: string
+  patientId?: string | null
+  dentistId: string
+  serviceId?: string | null
+  chairId?: string | null
+  guestName?: string | null
+  guestEmail?: string | null
+  guestPhone?: string | null
+  appointmentDate: Date | string
+  appointmentEnd?: Date | string | null
+  lockExpiresAt?: Date | string | null
+  reason?: string | null
+  painScale?: number | null
+  hasMedicalAlert?: boolean
+  medicalAlertDetails?: string | null
+  paymentOption?: $Enums.PaymentOption
+  paymentStatus?: $Enums.PaymentStatus
+  totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentReference?: string | null
+  status?: $Enums.AppointmentStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type AppointmentUpdateWithoutBranchInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  guestName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  guestEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  guestPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appointmentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  appointmentEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  painScale?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  hasMedicalAlert?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  medicalAlertDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentOption?: Prisma.EnumPaymentOptionFieldUpdateOperationsInput | $Enums.PaymentOption
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  chair?: Prisma.ClinicChairUpdateOneWithoutAppointmentsNestedInput
+  patient?: Prisma.UserUpdateOneWithoutPatientAppointmentsNestedInput
+  dentist?: Prisma.UserUpdateOneRequiredWithoutDentistAppointmentsNestedInput
+  service?: Prisma.DentalServiceUpdateOneWithoutAppointmentsNestedInput
+  appointmentServices?: Prisma.AppointmentServiceUpdateManyWithoutAppointmentNestedInput
+  clinicalRecords?: Prisma.DentalRecordUpdateManyWithoutAppointmentNestedInput
+}
+
+export type AppointmentUncheckedUpdateWithoutBranchInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  patientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dentistId?: Prisma.StringFieldUpdateOperationsInput | string
+  serviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  chairId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  guestName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  guestEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  guestPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appointmentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  appointmentEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  painScale?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  hasMedicalAlert?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  medicalAlertDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentOption?: Prisma.EnumPaymentOptionFieldUpdateOperationsInput | $Enums.PaymentOption
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  appointmentServices?: Prisma.AppointmentServiceUncheckedUpdateManyWithoutAppointmentNestedInput
+  clinicalRecords?: Prisma.DentalRecordUncheckedUpdateManyWithoutAppointmentNestedInput
+}
+
+export type AppointmentUncheckedUpdateManyWithoutBranchInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  patientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dentistId?: Prisma.StringFieldUpdateOperationsInput | string
+  serviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  chairId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  guestName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  guestEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  guestPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appointmentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  appointmentEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  painScale?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  hasMedicalAlert?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  medicalAlertDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentOption?: Prisma.EnumPaymentOptionFieldUpdateOperationsInput | $Enums.PaymentOption
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type AppointmentCreateManyChairInput = {
+  id?: string
+  patientId?: string | null
+  dentistId: string
+  serviceId?: string | null
+  branchId?: string | null
+  guestName?: string | null
+  guestEmail?: string | null
+  guestPhone?: string | null
+  appointmentDate: Date | string
+  appointmentEnd?: Date | string | null
+  lockExpiresAt?: Date | string | null
+  reason?: string | null
+  painScale?: number | null
+  hasMedicalAlert?: boolean
+  medicalAlertDetails?: string | null
+  paymentOption?: $Enums.PaymentOption
+  paymentStatus?: $Enums.PaymentStatus
+  totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentReference?: string | null
+  status?: $Enums.AppointmentStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type AppointmentUpdateWithoutChairInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  guestName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  guestEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  guestPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appointmentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  appointmentEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  painScale?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  hasMedicalAlert?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  medicalAlertDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentOption?: Prisma.EnumPaymentOptionFieldUpdateOperationsInput | $Enums.PaymentOption
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branch?: Prisma.BranchUpdateOneWithoutAppointmentsNestedInput
+  patient?: Prisma.UserUpdateOneWithoutPatientAppointmentsNestedInput
+  dentist?: Prisma.UserUpdateOneRequiredWithoutDentistAppointmentsNestedInput
+  service?: Prisma.DentalServiceUpdateOneWithoutAppointmentsNestedInput
+  appointmentServices?: Prisma.AppointmentServiceUpdateManyWithoutAppointmentNestedInput
+  clinicalRecords?: Prisma.DentalRecordUpdateManyWithoutAppointmentNestedInput
+}
+
+export type AppointmentUncheckedUpdateWithoutChairInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  patientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dentistId?: Prisma.StringFieldUpdateOperationsInput | string
+  serviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  guestName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  guestEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  guestPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appointmentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  appointmentEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  painScale?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  hasMedicalAlert?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  medicalAlertDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentOption?: Prisma.EnumPaymentOptionFieldUpdateOperationsInput | $Enums.PaymentOption
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  appointmentServices?: Prisma.AppointmentServiceUncheckedUpdateManyWithoutAppointmentNestedInput
+  clinicalRecords?: Prisma.DentalRecordUncheckedUpdateManyWithoutAppointmentNestedInput
+}
+
+export type AppointmentUncheckedUpdateManyWithoutChairInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  patientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dentistId?: Prisma.StringFieldUpdateOperationsInput | string
+  serviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  guestName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  guestEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  guestPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appointmentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  appointmentEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  painScale?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  hasMedicalAlert?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  medicalAlertDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentOption?: Prisma.EnumPaymentOptionFieldUpdateOperationsInput | $Enums.PaymentOption
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1015,11 +2223,23 @@ export type AppointmentCreateManyServiceInput = {
   id?: string
   patientId?: string | null
   dentistId: string
+  branchId?: string | null
+  chairId?: string | null
   guestName?: string | null
   guestEmail?: string | null
   guestPhone?: string | null
   appointmentDate: Date | string
+  appointmentEnd?: Date | string | null
+  lockExpiresAt?: Date | string | null
   reason?: string | null
+  painScale?: number | null
+  hasMedicalAlert?: boolean
+  medicalAlertDetails?: string | null
+  paymentOption?: $Enums.PaymentOption
+  paymentStatus?: $Enums.PaymentStatus
+  totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentReference?: string | null
   status?: $Enums.AppointmentStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1031,12 +2251,25 @@ export type AppointmentUpdateWithoutServiceInput = {
   guestEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   appointmentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  appointmentEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  painScale?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  hasMedicalAlert?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  medicalAlertDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentOption?: Prisma.EnumPaymentOptionFieldUpdateOperationsInput | $Enums.PaymentOption
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branch?: Prisma.BranchUpdateOneWithoutAppointmentsNestedInput
+  chair?: Prisma.ClinicChairUpdateOneWithoutAppointmentsNestedInput
   patient?: Prisma.UserUpdateOneWithoutPatientAppointmentsNestedInput
   dentist?: Prisma.UserUpdateOneRequiredWithoutDentistAppointmentsNestedInput
+  appointmentServices?: Prisma.AppointmentServiceUpdateManyWithoutAppointmentNestedInput
   clinicalRecords?: Prisma.DentalRecordUpdateManyWithoutAppointmentNestedInput
 }
 
@@ -1044,14 +2277,27 @@ export type AppointmentUncheckedUpdateWithoutServiceInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   patientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dentistId?: Prisma.StringFieldUpdateOperationsInput | string
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  chairId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   appointmentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  appointmentEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  painScale?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  hasMedicalAlert?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  medicalAlertDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentOption?: Prisma.EnumPaymentOptionFieldUpdateOperationsInput | $Enums.PaymentOption
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  appointmentServices?: Prisma.AppointmentServiceUncheckedUpdateManyWithoutAppointmentNestedInput
   clinicalRecords?: Prisma.DentalRecordUncheckedUpdateManyWithoutAppointmentNestedInput
 }
 
@@ -1059,11 +2305,23 @@ export type AppointmentUncheckedUpdateManyWithoutServiceInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   patientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dentistId?: Prisma.StringFieldUpdateOperationsInput | string
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  chairId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   appointmentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  appointmentEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  painScale?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  hasMedicalAlert?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  medicalAlertDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentOption?: Prisma.EnumPaymentOptionFieldUpdateOperationsInput | $Enums.PaymentOption
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1075,10 +2333,12 @@ export type AppointmentUncheckedUpdateManyWithoutServiceInput = {
  */
 
 export type AppointmentCountOutputType = {
+  appointmentServices: number
   clinicalRecords: number
 }
 
 export type AppointmentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  appointmentServices?: boolean | AppointmentCountOutputTypeCountAppointmentServicesArgs
   clinicalRecords?: boolean | AppointmentCountOutputTypeCountClinicalRecordsArgs
 }
 
@@ -1095,6 +2355,13 @@ export type AppointmentCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.
 /**
  * AppointmentCountOutputType without action
  */
+export type AppointmentCountOutputTypeCountAppointmentServicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AppointmentServiceWhereInput
+}
+
+/**
+ * AppointmentCountOutputType without action
+ */
 export type AppointmentCountOutputTypeCountClinicalRecordsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.DentalRecordWhereInput
 }
@@ -1105,17 +2372,32 @@ export type AppointmentSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   patientId?: boolean
   dentistId?: boolean
   serviceId?: boolean
+  branchId?: boolean
+  chairId?: boolean
   guestName?: boolean
   guestEmail?: boolean
   guestPhone?: boolean
   appointmentDate?: boolean
+  appointmentEnd?: boolean
+  lockExpiresAt?: boolean
   reason?: boolean
+  painScale?: boolean
+  hasMedicalAlert?: boolean
+  medicalAlertDetails?: boolean
+  paymentOption?: boolean
+  paymentStatus?: boolean
+  totalAmount?: boolean
+  depositAmount?: boolean
+  paymentReference?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  branch?: boolean | Prisma.Appointment$branchArgs<ExtArgs>
+  chair?: boolean | Prisma.Appointment$chairArgs<ExtArgs>
   patient?: boolean | Prisma.Appointment$patientArgs<ExtArgs>
   dentist?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   service?: boolean | Prisma.Appointment$serviceArgs<ExtArgs>
+  appointmentServices?: boolean | Prisma.Appointment$appointmentServicesArgs<ExtArgs>
   clinicalRecords?: boolean | Prisma.Appointment$clinicalRecordsArgs<ExtArgs>
   _count?: boolean | Prisma.AppointmentCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["appointment"]>
@@ -1125,14 +2407,28 @@ export type AppointmentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   patientId?: boolean
   dentistId?: boolean
   serviceId?: boolean
+  branchId?: boolean
+  chairId?: boolean
   guestName?: boolean
   guestEmail?: boolean
   guestPhone?: boolean
   appointmentDate?: boolean
+  appointmentEnd?: boolean
+  lockExpiresAt?: boolean
   reason?: boolean
+  painScale?: boolean
+  hasMedicalAlert?: boolean
+  medicalAlertDetails?: boolean
+  paymentOption?: boolean
+  paymentStatus?: boolean
+  totalAmount?: boolean
+  depositAmount?: boolean
+  paymentReference?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  branch?: boolean | Prisma.Appointment$branchArgs<ExtArgs>
+  chair?: boolean | Prisma.Appointment$chairArgs<ExtArgs>
   patient?: boolean | Prisma.Appointment$patientArgs<ExtArgs>
   dentist?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   service?: boolean | Prisma.Appointment$serviceArgs<ExtArgs>
@@ -1143,14 +2439,28 @@ export type AppointmentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   patientId?: boolean
   dentistId?: boolean
   serviceId?: boolean
+  branchId?: boolean
+  chairId?: boolean
   guestName?: boolean
   guestEmail?: boolean
   guestPhone?: boolean
   appointmentDate?: boolean
+  appointmentEnd?: boolean
+  lockExpiresAt?: boolean
   reason?: boolean
+  painScale?: boolean
+  hasMedicalAlert?: boolean
+  medicalAlertDetails?: boolean
+  paymentOption?: boolean
+  paymentStatus?: boolean
+  totalAmount?: boolean
+  depositAmount?: boolean
+  paymentReference?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  branch?: boolean | Prisma.Appointment$branchArgs<ExtArgs>
+  chair?: boolean | Prisma.Appointment$chairArgs<ExtArgs>
   patient?: boolean | Prisma.Appointment$patientArgs<ExtArgs>
   dentist?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   service?: boolean | Prisma.Appointment$serviceArgs<ExtArgs>
@@ -1161,30 +2471,49 @@ export type AppointmentSelectScalar = {
   patientId?: boolean
   dentistId?: boolean
   serviceId?: boolean
+  branchId?: boolean
+  chairId?: boolean
   guestName?: boolean
   guestEmail?: boolean
   guestPhone?: boolean
   appointmentDate?: boolean
+  appointmentEnd?: boolean
+  lockExpiresAt?: boolean
   reason?: boolean
+  painScale?: boolean
+  hasMedicalAlert?: boolean
+  medicalAlertDetails?: boolean
+  paymentOption?: boolean
+  paymentStatus?: boolean
+  totalAmount?: boolean
+  depositAmount?: boolean
+  paymentReference?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type AppointmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "patientId" | "dentistId" | "serviceId" | "guestName" | "guestEmail" | "guestPhone" | "appointmentDate" | "reason" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["appointment"]>
+export type AppointmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "patientId" | "dentistId" | "serviceId" | "branchId" | "chairId" | "guestName" | "guestEmail" | "guestPhone" | "appointmentDate" | "appointmentEnd" | "lockExpiresAt" | "reason" | "painScale" | "hasMedicalAlert" | "medicalAlertDetails" | "paymentOption" | "paymentStatus" | "totalAmount" | "depositAmount" | "paymentReference" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["appointment"]>
 export type AppointmentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  branch?: boolean | Prisma.Appointment$branchArgs<ExtArgs>
+  chair?: boolean | Prisma.Appointment$chairArgs<ExtArgs>
   patient?: boolean | Prisma.Appointment$patientArgs<ExtArgs>
   dentist?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   service?: boolean | Prisma.Appointment$serviceArgs<ExtArgs>
+  appointmentServices?: boolean | Prisma.Appointment$appointmentServicesArgs<ExtArgs>
   clinicalRecords?: boolean | Prisma.Appointment$clinicalRecordsArgs<ExtArgs>
   _count?: boolean | Prisma.AppointmentCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type AppointmentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  branch?: boolean | Prisma.Appointment$branchArgs<ExtArgs>
+  chair?: boolean | Prisma.Appointment$chairArgs<ExtArgs>
   patient?: boolean | Prisma.Appointment$patientArgs<ExtArgs>
   dentist?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   service?: boolean | Prisma.Appointment$serviceArgs<ExtArgs>
 }
 export type AppointmentIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  branch?: boolean | Prisma.Appointment$branchArgs<ExtArgs>
+  chair?: boolean | Prisma.Appointment$chairArgs<ExtArgs>
   patient?: boolean | Prisma.Appointment$patientArgs<ExtArgs>
   dentist?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   service?: boolean | Prisma.Appointment$serviceArgs<ExtArgs>
@@ -1193,9 +2522,12 @@ export type AppointmentIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.
 export type $AppointmentPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Appointment"
   objects: {
+    branch: Prisma.$BranchPayload<ExtArgs> | null
+    chair: Prisma.$ClinicChairPayload<ExtArgs> | null
     patient: Prisma.$UserPayload<ExtArgs> | null
     dentist: Prisma.$UserPayload<ExtArgs>
     service: Prisma.$DentalServicePayload<ExtArgs> | null
+    appointmentServices: Prisma.$AppointmentServicePayload<ExtArgs>[]
     clinicalRecords: Prisma.$DentalRecordPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -1203,11 +2535,23 @@ export type $AppointmentPayload<ExtArgs extends runtime.Types.Extensions.Interna
     patientId: string | null
     dentistId: string
     serviceId: string | null
+    branchId: string | null
+    chairId: string | null
     guestName: string | null
     guestEmail: string | null
     guestPhone: string | null
     appointmentDate: Date
+    appointmentEnd: Date | null
+    lockExpiresAt: Date | null
     reason: string | null
+    painScale: number | null
+    hasMedicalAlert: boolean
+    medicalAlertDetails: string | null
+    paymentOption: $Enums.PaymentOption
+    paymentStatus: $Enums.PaymentStatus
+    totalAmount: runtime.Decimal
+    depositAmount: runtime.Decimal
+    paymentReference: string | null
     status: $Enums.AppointmentStatus
     createdAt: Date
     updatedAt: Date
@@ -1605,9 +2949,12 @@ readonly fields: AppointmentFieldRefs;
  */
 export interface Prisma__AppointmentClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  branch<T extends Prisma.Appointment$branchArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Appointment$branchArgs<ExtArgs>>): Prisma.Prisma__BranchClient<runtime.Types.Result.GetResult<Prisma.$BranchPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  chair<T extends Prisma.Appointment$chairArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Appointment$chairArgs<ExtArgs>>): Prisma.Prisma__ClinicChairClient<runtime.Types.Result.GetResult<Prisma.$ClinicChairPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   patient<T extends Prisma.Appointment$patientArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Appointment$patientArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   dentist<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   service<T extends Prisma.Appointment$serviceArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Appointment$serviceArgs<ExtArgs>>): Prisma.Prisma__DentalServiceClient<runtime.Types.Result.GetResult<Prisma.$DentalServicePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  appointmentServices<T extends Prisma.Appointment$appointmentServicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Appointment$appointmentServicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AppointmentServicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   clinicalRecords<T extends Prisma.Appointment$clinicalRecordsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Appointment$clinicalRecordsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DentalRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1642,11 +2989,23 @@ export interface AppointmentFieldRefs {
   readonly patientId: Prisma.FieldRef<"Appointment", 'String'>
   readonly dentistId: Prisma.FieldRef<"Appointment", 'String'>
   readonly serviceId: Prisma.FieldRef<"Appointment", 'String'>
+  readonly branchId: Prisma.FieldRef<"Appointment", 'String'>
+  readonly chairId: Prisma.FieldRef<"Appointment", 'String'>
   readonly guestName: Prisma.FieldRef<"Appointment", 'String'>
   readonly guestEmail: Prisma.FieldRef<"Appointment", 'String'>
   readonly guestPhone: Prisma.FieldRef<"Appointment", 'String'>
   readonly appointmentDate: Prisma.FieldRef<"Appointment", 'DateTime'>
+  readonly appointmentEnd: Prisma.FieldRef<"Appointment", 'DateTime'>
+  readonly lockExpiresAt: Prisma.FieldRef<"Appointment", 'DateTime'>
   readonly reason: Prisma.FieldRef<"Appointment", 'String'>
+  readonly painScale: Prisma.FieldRef<"Appointment", 'Int'>
+  readonly hasMedicalAlert: Prisma.FieldRef<"Appointment", 'Boolean'>
+  readonly medicalAlertDetails: Prisma.FieldRef<"Appointment", 'String'>
+  readonly paymentOption: Prisma.FieldRef<"Appointment", 'PaymentOption'>
+  readonly paymentStatus: Prisma.FieldRef<"Appointment", 'PaymentStatus'>
+  readonly totalAmount: Prisma.FieldRef<"Appointment", 'Decimal'>
+  readonly depositAmount: Prisma.FieldRef<"Appointment", 'Decimal'>
+  readonly paymentReference: Prisma.FieldRef<"Appointment", 'String'>
   readonly status: Prisma.FieldRef<"Appointment", 'AppointmentStatus'>
   readonly createdAt: Prisma.FieldRef<"Appointment", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Appointment", 'DateTime'>
@@ -2051,6 +3410,44 @@ export type AppointmentDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.I
 }
 
 /**
+ * Appointment.branch
+ */
+export type Appointment$branchArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Branch
+   */
+  select?: Prisma.BranchSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Branch
+   */
+  omit?: Prisma.BranchOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BranchInclude<ExtArgs> | null
+  where?: Prisma.BranchWhereInput
+}
+
+/**
+ * Appointment.chair
+ */
+export type Appointment$chairArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ClinicChair
+   */
+  select?: Prisma.ClinicChairSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ClinicChair
+   */
+  omit?: Prisma.ClinicChairOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClinicChairInclude<ExtArgs> | null
+  where?: Prisma.ClinicChairWhereInput
+}
+
+/**
  * Appointment.patient
  */
 export type Appointment$patientArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2086,6 +3483,30 @@ export type Appointment$serviceArgs<ExtArgs extends runtime.Types.Extensions.Int
    */
   include?: Prisma.DentalServiceInclude<ExtArgs> | null
   where?: Prisma.DentalServiceWhereInput
+}
+
+/**
+ * Appointment.appointmentServices
+ */
+export type Appointment$appointmentServicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AppointmentService
+   */
+  select?: Prisma.AppointmentServiceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AppointmentService
+   */
+  omit?: Prisma.AppointmentServiceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AppointmentServiceInclude<ExtArgs> | null
+  where?: Prisma.AppointmentServiceWhereInput
+  orderBy?: Prisma.AppointmentServiceOrderByWithRelationInput | Prisma.AppointmentServiceOrderByWithRelationInput[]
+  cursor?: Prisma.AppointmentServiceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AppointmentServiceScalarFieldEnum | Prisma.AppointmentServiceScalarFieldEnum[]
 }
 
 /**

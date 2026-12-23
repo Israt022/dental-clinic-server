@@ -54,6 +54,13 @@ export const ModelName = {
   User: 'User',
   MedicalIntake: 'MedicalIntake',
   Appointment: 'Appointment',
+  AppointmentService: 'AppointmentService',
+  Branch: 'Branch',
+  DentistBranch: 'DentistBranch',
+  DentistSchedule: 'DentistSchedule',
+  DentistScheduleBreak: 'DentistScheduleBreak',
+  DentistLeave: 'DentistLeave',
+  ClinicChair: 'ClinicChair',
   OtpVerification: 'OtpVerification',
   PhoneOtpSession: 'PhoneOtpSession',
   AuditLog: 'AuditLog',
@@ -135,17 +142,124 @@ export const AppointmentScalarFieldEnum = {
   patientId: 'patientId',
   dentistId: 'dentistId',
   serviceId: 'serviceId',
+  branchId: 'branchId',
+  chairId: 'chairId',
   guestName: 'guestName',
   guestEmail: 'guestEmail',
   guestPhone: 'guestPhone',
   appointmentDate: 'appointmentDate',
+  appointmentEnd: 'appointmentEnd',
+  lockExpiresAt: 'lockExpiresAt',
   reason: 'reason',
+  painScale: 'painScale',
+  hasMedicalAlert: 'hasMedicalAlert',
+  medicalAlertDetails: 'medicalAlertDetails',
+  paymentOption: 'paymentOption',
+  paymentStatus: 'paymentStatus',
+  totalAmount: 'totalAmount',
+  depositAmount: 'depositAmount',
+  paymentReference: 'paymentReference',
   status: 'status',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type AppointmentScalarFieldEnum = (typeof AppointmentScalarFieldEnum)[keyof typeof AppointmentScalarFieldEnum]
+
+
+export const AppointmentServiceScalarFieldEnum = {
+  id: 'id',
+  appointmentId: 'appointmentId',
+  serviceId: 'serviceId',
+  serviceName: 'serviceName',
+  quantity: 'quantity',
+  durationMins: 'durationMins',
+  bufferMins: 'bufferMins',
+  unitPrice: 'unitPrice',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AppointmentServiceScalarFieldEnum = (typeof AppointmentServiceScalarFieldEnum)[keyof typeof AppointmentServiceScalarFieldEnum]
+
+
+export const BranchScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  slug: 'slug',
+  address: 'address',
+  phone: 'phone',
+  timezone: 'timezone',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BranchScalarFieldEnum = (typeof BranchScalarFieldEnum)[keyof typeof BranchScalarFieldEnum]
+
+
+export const DentistBranchScalarFieldEnum = {
+  id: 'id',
+  dentistId: 'dentistId',
+  branchId: 'branchId',
+  createdAt: 'createdAt'
+} as const
+
+export type DentistBranchScalarFieldEnum = (typeof DentistBranchScalarFieldEnum)[keyof typeof DentistBranchScalarFieldEnum]
+
+
+export const DentistScheduleScalarFieldEnum = {
+  id: 'id',
+  dentistId: 'dentistId',
+  branchId: 'branchId',
+  dayOfWeek: 'dayOfWeek',
+  startMinute: 'startMinute',
+  endMinute: 'endMinute',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DentistScheduleScalarFieldEnum = (typeof DentistScheduleScalarFieldEnum)[keyof typeof DentistScheduleScalarFieldEnum]
+
+
+export const DentistScheduleBreakScalarFieldEnum = {
+  id: 'id',
+  scheduleId: 'scheduleId',
+  startMinute: 'startMinute',
+  endMinute: 'endMinute',
+  label: 'label',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DentistScheduleBreakScalarFieldEnum = (typeof DentistScheduleBreakScalarFieldEnum)[keyof typeof DentistScheduleBreakScalarFieldEnum]
+
+
+export const DentistLeaveScalarFieldEnum = {
+  id: 'id',
+  dentistId: 'dentistId',
+  startAt: 'startAt',
+  endAt: 'endAt',
+  reason: 'reason',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DentistLeaveScalarFieldEnum = (typeof DentistLeaveScalarFieldEnum)[keyof typeof DentistLeaveScalarFieldEnum]
+
+
+export const ClinicChairScalarFieldEnum = {
+  id: 'id',
+  branchId: 'branchId',
+  name: 'name',
+  code: 'code',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ClinicChairScalarFieldEnum = (typeof ClinicChairScalarFieldEnum)[keyof typeof ClinicChairScalarFieldEnum]
 
 
 export const OtpVerificationScalarFieldEnum = {

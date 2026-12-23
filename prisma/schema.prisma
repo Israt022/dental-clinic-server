@@ -45,6 +45,10 @@ model User {
   patientDentalRecords  DentalRecord[] @relation("PatientDentalRecords")
   uploadedDentalRecords DentalRecord[] @relation("DentalRecordUploader")
 
+  dentistBranches  DentistBranch[]
+  dentistSchedules DentistSchedule[]
+  dentistLeaves    DentistLeave[]
+
   patientToothConditions ToothCondition[] @relation("PatientToothConditions")
   dentistToothConditions ToothCondition[] @relation("DentistToothConditions")
 
@@ -90,18 +94,43 @@ model Appointment {
   dentistId String
   serviceId String?
 
+  branchId String?
+  chairId  String?
+
   guestName  String?
   guestEmail String?
   guestPhone String?
 
   appointmentDate DateTime
-  reason          String?
-  status          AppointmentStatus @default(Pending)
+  appointmentEnd  DateTime?
+
+  // Booking checkout lock
+  lockExpiresAt DateTime?
+
+  // Patient details
+  reason              String?
+  painScale           Int?
+  hasMedicalAlert     Boolean @default(false)
+  medicalAlertDetails String? @db.Text
+
+  // Payment information
+  paymentOption    PaymentOption @default(PayAtClinic)
+  paymentStatus    PaymentStatus @default(NotRequired)
+  totalAmount      Decimal       @default(0) @db.Decimal(10, 2)
+  depositAmount    Decimal       @default(0) @db.Decimal(10, 2)
+  paymentReference String?
+
+  status AppointmentStatus @default(Pending)
+
+  branch Branch?      @relation(fields: [branchId], references: [id], onDelete: SetNull)
+  chair  ClinicChair? @relation(fields: [chairId], references: [id], onDelete: SetNull)
 
   patient User? @relation("PatientAppointments", fields: [patientId], references: [id])
   dentist User  @relation("DentistAppointments", fields: [dentistId], references: [id])
 
   service DentalService? @relation(fields: [serviceId], references: [id], onDelete: SetNull)
+
+  appointmentServices AppointmentService[]
 
   clinicalRecords DentalRecord[]
 
@@ -114,7 +143,150 @@ model Appointment {
   @@index([dentistId, appointmentDate])
   @@index([serviceId])
   @@index([status, appointmentDate])
+  @@index([branchId, appointmentDate])
+  @@index([chairId, appointmentDate])
+  @@index([status, lockExpiresAt])
   @@map("appointments")
+}
+
+model AppointmentService {
+  id            String @id @default(uuid())
+  appointmentId String
+  serviceId     String
+
+  // Booking-time snapshots
+  serviceName String
+  quantity    Int    @default(1)
+
+  durationMins Int
+  bufferMins   Int @default(10)
+
+  unitPrice Decimal @db.Decimal(10, 2)
+
+  appointment Appointment   @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
+  service     DentalService @relation(fields: [serviceId], references: [id], onDelete: Restrict)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([appointmentId])
+  @@index([serviceId])
+  @@map("appointment_services")
+}
+
+model Branch {
+  id       String  @id @default(uuid())
+  name     String
+  slug     String  @unique
+  address  String  @db.Text
+  phone    String?
+  timezone String  @default("Asia/Dhaka")
+  isActive Boolean @default(true)
+
+  dentists     DentistBranch[]
+  schedules    DentistSchedule[]
+  chairs       ClinicChair[]
+  appointments Appointment[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([isActive])
+  @@map("branches")
+}
+
+model DentistBranch {
+  id        String @id @default(uuid())
+  dentistId String
+  branchId  String
+
+  dentist User   @relation(fields: [dentistId], references: [id], onDelete: Cascade)
+  branch  Branch @relation(fields: [branchId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@unique([dentistId, branchId])
+  @@index([branchId])
+  @@map("dentist_branches")
+}
+
+model DentistSchedule {
+  id        String @id @default(uuid())
+  dentistId String
+  branchId  String
+
+  // Sunday = 0, Monday = 1 ... Saturday = 6
+  dayOfWeek Int
+
+  startMinute Int
+  endMinute   Int
+
+  isActive Boolean @default(true)
+
+  dentist User   @relation(fields: [dentistId], references: [id], onDelete: Cascade)
+  branch  Branch @relation(fields: [branchId], references: [id], onDelete: Cascade)
+
+  breaks DentistScheduleBreak[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // @@unique([dentistId, branchId, dayOfWeek])
+  @@index([dentistId, branchId, dayOfWeek, isActive])
+  @@map("dentist_schedules")
+}
+
+model DentistScheduleBreak {
+  id         String @id @default(uuid())
+  scheduleId String
+
+  startMinute Int
+  endMinute   Int
+  label       String?
+
+  schedule DentistSchedule @relation(fields: [scheduleId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([scheduleId])
+  @@map("dentist_schedule_breaks")
+}
+
+model DentistLeave {
+  id        String @id @default(uuid())
+  dentistId String
+
+  startAt DateTime
+  endAt   DateTime
+  reason  String?
+
+  dentist User @relation(fields: [dentistId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([dentistId, startAt, endAt])
+  @@map("dentist_leaves")
+}
+
+model ClinicChair {
+  id       String @id @default(uuid())
+  branchId String
+
+  name     String
+  code     String
+  isActive Boolean @default(true)
+
+  branch       Branch        @relation(fields: [branchId], references: [id], onDelete: Cascade)
+  appointments Appointment[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([branchId, code])
+  @@index([branchId, isActive])
+  @@map("clinic_chairs")
 }
 
 model OtpVerification {
@@ -170,12 +342,27 @@ enum Gender {
 }
 
 enum AppointmentStatus {
+  PendingLock
   Pending
   Confirmed
   CheckedIn
   InProgress
   Completed
+  FollowUp
   Cancelled
+}
+
+enum PaymentOption {
+  Deposit
+  PayAtClinic
+}
+
+enum PaymentStatus {
+  NotRequired
+  Pending
+  Paid
+  Failed
+  Refunded
 }
 
 enum DentalRecordType {
@@ -293,7 +480,7 @@ model DentalService {
   anesthesiaNote   String? @db.Text
 
   durationMins Int
-  bufferMins   Int @default(0)
+  bufferMins   Int @default(10)
 
   basePrice     Decimal @db.Decimal(10, 2)
   depositAmount Decimal @default(0) @db.Decimal(10, 2)
@@ -311,8 +498,10 @@ model DentalService {
   postOpSummary String? @db.Text
 
   treatmentPlanItems TreatmentPlanItem[]
-  appointments Appointment[]
-  
+  appointments       Appointment[]
+
+  appointmentItems AppointmentService[]
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 

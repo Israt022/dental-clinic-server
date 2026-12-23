@@ -48,7 +48,7 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.JsonNullValueFilter = exports.NullsOrder = exports.QueryMode = exports.NullableJsonNullValueInput = exports.JsonNullValueInput = exports.SortOrder = exports.TreatmentPlanItemScalarFieldEnum = exports.TreatmentPlanScalarFieldEnum = exports.ToothConditionHistoryScalarFieldEnum = exports.ToothConditionScalarFieldEnum = exports.DentalRecordScalarFieldEnum = exports.DentalServiceScalarFieldEnum = exports.FaqItemScalarFieldEnum = exports.HeroBannerScalarFieldEnum = exports.BlogPostScalarFieldEnum = exports.AuditLogScalarFieldEnum = exports.PhoneOtpSessionScalarFieldEnum = exports.OtpVerificationScalarFieldEnum = exports.AppointmentScalarFieldEnum = exports.MedicalIntakeScalarFieldEnum = exports.UserScalarFieldEnum = exports.TransactionIsolationLevel = exports.ModelName = exports.AnyNull = exports.JsonNull = exports.DbNull = exports.NullTypes = exports.Decimal = void 0;
+exports.JsonNullValueFilter = exports.NullsOrder = exports.QueryMode = exports.NullableJsonNullValueInput = exports.JsonNullValueInput = exports.SortOrder = exports.TreatmentPlanItemScalarFieldEnum = exports.TreatmentPlanScalarFieldEnum = exports.ToothConditionHistoryScalarFieldEnum = exports.ToothConditionScalarFieldEnum = exports.DentalRecordScalarFieldEnum = exports.DentalServiceScalarFieldEnum = exports.FaqItemScalarFieldEnum = exports.HeroBannerScalarFieldEnum = exports.BlogPostScalarFieldEnum = exports.AuditLogScalarFieldEnum = exports.PhoneOtpSessionScalarFieldEnum = exports.OtpVerificationScalarFieldEnum = exports.ClinicChairScalarFieldEnum = exports.DentistLeaveScalarFieldEnum = exports.DentistScheduleBreakScalarFieldEnum = exports.DentistScheduleScalarFieldEnum = exports.DentistBranchScalarFieldEnum = exports.BranchScalarFieldEnum = exports.AppointmentServiceScalarFieldEnum = exports.AppointmentScalarFieldEnum = exports.MedicalIntakeScalarFieldEnum = exports.UserScalarFieldEnum = exports.TransactionIsolationLevel = exports.ModelName = exports.AnyNull = exports.JsonNull = exports.DbNull = exports.NullTypes = exports.Decimal = void 0;
 const runtime = __importStar(require("@prisma/client/runtime/index-browser"));
 exports.Decimal = runtime.Decimal;
 exports.NullTypes = {
@@ -78,6 +78,13 @@ exports.ModelName = {
     User: 'User',
     MedicalIntake: 'MedicalIntake',
     Appointment: 'Appointment',
+    AppointmentService: 'AppointmentService',
+    Branch: 'Branch',
+    DentistBranch: 'DentistBranch',
+    DentistSchedule: 'DentistSchedule',
+    DentistScheduleBreak: 'DentistScheduleBreak',
+    DentistLeave: 'DentistLeave',
+    ClinicChair: 'ClinicChair',
     OtpVerification: 'OtpVerification',
     PhoneOtpSession: 'PhoneOtpSession',
     AuditLog: 'AuditLog',
@@ -143,12 +150,91 @@ exports.AppointmentScalarFieldEnum = {
     patientId: 'patientId',
     dentistId: 'dentistId',
     serviceId: 'serviceId',
+    branchId: 'branchId',
+    chairId: 'chairId',
     guestName: 'guestName',
     guestEmail: 'guestEmail',
     guestPhone: 'guestPhone',
     appointmentDate: 'appointmentDate',
+    appointmentEnd: 'appointmentEnd',
+    lockExpiresAt: 'lockExpiresAt',
     reason: 'reason',
+    painScale: 'painScale',
+    hasMedicalAlert: 'hasMedicalAlert',
+    medicalAlertDetails: 'medicalAlertDetails',
+    paymentOption: 'paymentOption',
+    paymentStatus: 'paymentStatus',
+    totalAmount: 'totalAmount',
+    depositAmount: 'depositAmount',
+    paymentReference: 'paymentReference',
     status: 'status',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+};
+exports.AppointmentServiceScalarFieldEnum = {
+    id: 'id',
+    appointmentId: 'appointmentId',
+    serviceId: 'serviceId',
+    serviceName: 'serviceName',
+    quantity: 'quantity',
+    durationMins: 'durationMins',
+    bufferMins: 'bufferMins',
+    unitPrice: 'unitPrice',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+};
+exports.BranchScalarFieldEnum = {
+    id: 'id',
+    name: 'name',
+    slug: 'slug',
+    address: 'address',
+    phone: 'phone',
+    timezone: 'timezone',
+    isActive: 'isActive',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+};
+exports.DentistBranchScalarFieldEnum = {
+    id: 'id',
+    dentistId: 'dentistId',
+    branchId: 'branchId',
+    createdAt: 'createdAt'
+};
+exports.DentistScheduleScalarFieldEnum = {
+    id: 'id',
+    dentistId: 'dentistId',
+    branchId: 'branchId',
+    dayOfWeek: 'dayOfWeek',
+    startMinute: 'startMinute',
+    endMinute: 'endMinute',
+    isActive: 'isActive',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+};
+exports.DentistScheduleBreakScalarFieldEnum = {
+    id: 'id',
+    scheduleId: 'scheduleId',
+    startMinute: 'startMinute',
+    endMinute: 'endMinute',
+    label: 'label',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+};
+exports.DentistLeaveScalarFieldEnum = {
+    id: 'id',
+    dentistId: 'dentistId',
+    startAt: 'startAt',
+    endAt: 'endAt',
+    reason: 'reason',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+};
+exports.ClinicChairScalarFieldEnum = {
+    id: 'id',
+    branchId: 'branchId',
+    name: 'name',
+    code: 'code',
+    isActive: 'isActive',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
 };

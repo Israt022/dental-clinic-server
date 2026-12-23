@@ -9,7 +9,7 @@
 * 🟢 You can import this file directly.
 */
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.TreatmentPlanItemStatus = exports.TreatmentConsentStatus = exports.TreatmentPlanStatus = exports.ToothSurface = exports.ToothConditionStatus = exports.DentalRecordType = exports.AppointmentStatus = exports.Gender = exports.UserRole = void 0;
+exports.TreatmentPlanItemStatus = exports.TreatmentConsentStatus = exports.TreatmentPlanStatus = exports.ToothSurface = exports.ToothConditionStatus = exports.DentalRecordType = exports.PaymentStatus = exports.PaymentOption = exports.AppointmentStatus = exports.Gender = exports.UserRole = void 0;
 exports.UserRole = {
     Patient: 'Patient',
     Dentist: 'Dentist',
@@ -23,12 +23,25 @@ exports.Gender = {
     PreferNotToSay: 'PreferNotToSay'
 };
 exports.AppointmentStatus = {
+    PendingLock: 'PendingLock',
     Pending: 'Pending',
     Confirmed: 'Confirmed',
     CheckedIn: 'CheckedIn',
     InProgress: 'InProgress',
     Completed: 'Completed',
+    FollowUp: 'FollowUp',
     Cancelled: 'Cancelled'
+};
+exports.PaymentOption = {
+    Deposit: 'Deposit',
+    PayAtClinic: 'PayAtClinic'
+};
+exports.PaymentStatus = {
+    NotRequired: 'NotRequired',
+    Pending: 'Pending',
+    Paid: 'Paid',
+    Failed: 'Failed',
+    Refunded: 'Refunded'
 };
 exports.DentalRecordType = {
     XRay: 'XRay',

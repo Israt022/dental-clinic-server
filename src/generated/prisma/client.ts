@@ -55,6 +55,41 @@ export type MedicalIntake = Prisma.MedicalIntakeModel
  */
 export type Appointment = Prisma.AppointmentModel
 /**
+ * Model AppointmentService
+ * 
+ */
+export type AppointmentService = Prisma.AppointmentServiceModel
+/**
+ * Model Branch
+ * 
+ */
+export type Branch = Prisma.BranchModel
+/**
+ * Model DentistBranch
+ * 
+ */
+export type DentistBranch = Prisma.DentistBranchModel
+/**
+ * Model DentistSchedule
+ * 
+ */
+export type DentistSchedule = Prisma.DentistScheduleModel
+/**
+ * Model DentistScheduleBreak
+ * 
+ */
+export type DentistScheduleBreak = Prisma.DentistScheduleBreakModel
+/**
+ * Model DentistLeave
+ * 
+ */
+export type DentistLeave = Prisma.DentistLeaveModel
+/**
+ * Model ClinicChair
+ * 
+ */
+export type ClinicChair = Prisma.ClinicChairModel
+/**
  * Model OtpVerification
  * 
  */

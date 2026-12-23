@@ -400,6 +400,13 @@ export const ModelName = {
   User: 'User',
   MedicalIntake: 'MedicalIntake',
   Appointment: 'Appointment',
+  AppointmentService: 'AppointmentService',
+  Branch: 'Branch',
+  DentistBranch: 'DentistBranch',
+  DentistSchedule: 'DentistSchedule',
+  DentistScheduleBreak: 'DentistScheduleBreak',
+  DentistLeave: 'DentistLeave',
+  ClinicChair: 'ClinicChair',
   OtpVerification: 'OtpVerification',
   PhoneOtpSession: 'PhoneOtpSession',
   AuditLog: 'AuditLog',
@@ -427,7 +434,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "medicalIntake" | "appointment" | "otpVerification" | "phoneOtpSession" | "auditLog" | "blogPost" | "heroBanner" | "faqItem" | "dentalService" | "dentalRecord" | "toothCondition" | "toothConditionHistory" | "treatmentPlan" | "treatmentPlanItem"
+    modelProps: "user" | "medicalIntake" | "appointment" | "appointmentService" | "branch" | "dentistBranch" | "dentistSchedule" | "dentistScheduleBreak" | "dentistLeave" | "clinicChair" | "otpVerification" | "phoneOtpSession" | "auditLog" | "blogPost" | "heroBanner" | "faqItem" | "dentalService" | "dentalRecord" | "toothCondition" | "toothConditionHistory" | "treatmentPlan" | "treatmentPlanItem"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -650,6 +657,524 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.AppointmentCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.AppointmentCountAggregateOutputType> | number
+        }
+      }
+    }
+    AppointmentService: {
+      payload: Prisma.$AppointmentServicePayload<ExtArgs>
+      fields: Prisma.AppointmentServiceFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AppointmentServiceFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AppointmentServicePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AppointmentServiceFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AppointmentServicePayload>
+        }
+        findFirst: {
+          args: Prisma.AppointmentServiceFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AppointmentServicePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AppointmentServiceFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AppointmentServicePayload>
+        }
+        findMany: {
+          args: Prisma.AppointmentServiceFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AppointmentServicePayload>[]
+        }
+        create: {
+          args: Prisma.AppointmentServiceCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AppointmentServicePayload>
+        }
+        createMany: {
+          args: Prisma.AppointmentServiceCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AppointmentServiceCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AppointmentServicePayload>[]
+        }
+        delete: {
+          args: Prisma.AppointmentServiceDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AppointmentServicePayload>
+        }
+        update: {
+          args: Prisma.AppointmentServiceUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AppointmentServicePayload>
+        }
+        deleteMany: {
+          args: Prisma.AppointmentServiceDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AppointmentServiceUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AppointmentServiceUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AppointmentServicePayload>[]
+        }
+        upsert: {
+          args: Prisma.AppointmentServiceUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AppointmentServicePayload>
+        }
+        aggregate: {
+          args: Prisma.AppointmentServiceAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAppointmentService>
+        }
+        groupBy: {
+          args: Prisma.AppointmentServiceGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AppointmentServiceGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AppointmentServiceCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AppointmentServiceCountAggregateOutputType> | number
+        }
+      }
+    }
+    Branch: {
+      payload: Prisma.$BranchPayload<ExtArgs>
+      fields: Prisma.BranchFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.BranchFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BranchPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.BranchFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BranchPayload>
+        }
+        findFirst: {
+          args: Prisma.BranchFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BranchPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.BranchFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BranchPayload>
+        }
+        findMany: {
+          args: Prisma.BranchFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BranchPayload>[]
+        }
+        create: {
+          args: Prisma.BranchCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BranchPayload>
+        }
+        createMany: {
+          args: Prisma.BranchCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.BranchCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BranchPayload>[]
+        }
+        delete: {
+          args: Prisma.BranchDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BranchPayload>
+        }
+        update: {
+          args: Prisma.BranchUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BranchPayload>
+        }
+        deleteMany: {
+          args: Prisma.BranchDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.BranchUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.BranchUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BranchPayload>[]
+        }
+        upsert: {
+          args: Prisma.BranchUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BranchPayload>
+        }
+        aggregate: {
+          args: Prisma.BranchAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBranch>
+        }
+        groupBy: {
+          args: Prisma.BranchGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BranchGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.BranchCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BranchCountAggregateOutputType> | number
+        }
+      }
+    }
+    DentistBranch: {
+      payload: Prisma.$DentistBranchPayload<ExtArgs>
+      fields: Prisma.DentistBranchFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.DentistBranchFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentistBranchPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.DentistBranchFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentistBranchPayload>
+        }
+        findFirst: {
+          args: Prisma.DentistBranchFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentistBranchPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.DentistBranchFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentistBranchPayload>
+        }
+        findMany: {
+          args: Prisma.DentistBranchFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentistBranchPayload>[]
+        }
+        create: {
+          args: Prisma.DentistBranchCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentistBranchPayload>
+        }
+        createMany: {
+          args: Prisma.DentistBranchCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.DentistBranchCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentistBranchPayload>[]
+        }
+        delete: {
+          args: Prisma.DentistBranchDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentistBranchPayload>
+        }
+        update: {
+          args: Prisma.DentistBranchUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentistBranchPayload>
+        }
+        deleteMany: {
+          args: Prisma.DentistBranchDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.DentistBranchUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.DentistBranchUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentistBranchPayload>[]
+        }
+        upsert: {
+          args: Prisma.DentistBranchUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentistBranchPayload>
+        }
+        aggregate: {
+          args: Prisma.DentistBranchAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDentistBranch>
+        }
+        groupBy: {
+          args: Prisma.DentistBranchGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DentistBranchGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.DentistBranchCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DentistBranchCountAggregateOutputType> | number
+        }
+      }
+    }
+    DentistSchedule: {
+      payload: Prisma.$DentistSchedulePayload<ExtArgs>
+      fields: Prisma.DentistScheduleFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.DentistScheduleFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentistSchedulePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.DentistScheduleFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentistSchedulePayload>
+        }
+        findFirst: {
+          args: Prisma.DentistScheduleFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentistSchedulePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.DentistScheduleFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentistSchedulePayload>
+        }
+        findMany: {
+          args: Prisma.DentistScheduleFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentistSchedulePayload>[]
+        }
+        create: {
+          args: Prisma.DentistScheduleCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentistSchedulePayload>
+        }
+        createMany: {
+          args: Prisma.DentistScheduleCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.DentistScheduleCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentistSchedulePayload>[]
+        }
+        delete: {
+          args: Prisma.DentistScheduleDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentistSchedulePayload>
+        }
+        update: {
+          args: Prisma.DentistScheduleUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentistSchedulePayload>
+        }
+        deleteMany: {
+          args: Prisma.DentistScheduleDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.DentistScheduleUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.DentistScheduleUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentistSchedulePayload>[]
+        }
+        upsert: {
+          args: Prisma.DentistScheduleUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentistSchedulePayload>
+        }
+        aggregate: {
+          args: Prisma.DentistScheduleAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDentistSchedule>
+        }
+        groupBy: {
+          args: Prisma.DentistScheduleGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DentistScheduleGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.DentistScheduleCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DentistScheduleCountAggregateOutputType> | number
+        }
+      }
+    }
+    DentistScheduleBreak: {
+      payload: Prisma.$DentistScheduleBreakPayload<ExtArgs>
+      fields: Prisma.DentistScheduleBreakFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.DentistScheduleBreakFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentistScheduleBreakPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.DentistScheduleBreakFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentistScheduleBreakPayload>
+        }
+        findFirst: {
+          args: Prisma.DentistScheduleBreakFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentistScheduleBreakPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.DentistScheduleBreakFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentistScheduleBreakPayload>
+        }
+        findMany: {
+          args: Prisma.DentistScheduleBreakFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentistScheduleBreakPayload>[]
+        }
+        create: {
+          args: Prisma.DentistScheduleBreakCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentistScheduleBreakPayload>
+        }
+        createMany: {
+          args: Prisma.DentistScheduleBreakCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.DentistScheduleBreakCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentistScheduleBreakPayload>[]
+        }
+        delete: {
+          args: Prisma.DentistScheduleBreakDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentistScheduleBreakPayload>
+        }
+        update: {
+          args: Prisma.DentistScheduleBreakUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentistScheduleBreakPayload>
+        }
+        deleteMany: {
+          args: Prisma.DentistScheduleBreakDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.DentistScheduleBreakUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.DentistScheduleBreakUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentistScheduleBreakPayload>[]
+        }
+        upsert: {
+          args: Prisma.DentistScheduleBreakUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentistScheduleBreakPayload>
+        }
+        aggregate: {
+          args: Prisma.DentistScheduleBreakAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDentistScheduleBreak>
+        }
+        groupBy: {
+          args: Prisma.DentistScheduleBreakGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DentistScheduleBreakGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.DentistScheduleBreakCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DentistScheduleBreakCountAggregateOutputType> | number
+        }
+      }
+    }
+    DentistLeave: {
+      payload: Prisma.$DentistLeavePayload<ExtArgs>
+      fields: Prisma.DentistLeaveFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.DentistLeaveFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentistLeavePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.DentistLeaveFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentistLeavePayload>
+        }
+        findFirst: {
+          args: Prisma.DentistLeaveFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentistLeavePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.DentistLeaveFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentistLeavePayload>
+        }
+        findMany: {
+          args: Prisma.DentistLeaveFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentistLeavePayload>[]
+        }
+        create: {
+          args: Prisma.DentistLeaveCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentistLeavePayload>
+        }
+        createMany: {
+          args: Prisma.DentistLeaveCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.DentistLeaveCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentistLeavePayload>[]
+        }
+        delete: {
+          args: Prisma.DentistLeaveDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentistLeavePayload>
+        }
+        update: {
+          args: Prisma.DentistLeaveUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentistLeavePayload>
+        }
+        deleteMany: {
+          args: Prisma.DentistLeaveDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.DentistLeaveUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.DentistLeaveUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentistLeavePayload>[]
+        }
+        upsert: {
+          args: Prisma.DentistLeaveUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentistLeavePayload>
+        }
+        aggregate: {
+          args: Prisma.DentistLeaveAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDentistLeave>
+        }
+        groupBy: {
+          args: Prisma.DentistLeaveGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DentistLeaveGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.DentistLeaveCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DentistLeaveCountAggregateOutputType> | number
+        }
+      }
+    }
+    ClinicChair: {
+      payload: Prisma.$ClinicChairPayload<ExtArgs>
+      fields: Prisma.ClinicChairFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ClinicChairFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClinicChairPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ClinicChairFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClinicChairPayload>
+        }
+        findFirst: {
+          args: Prisma.ClinicChairFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClinicChairPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ClinicChairFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClinicChairPayload>
+        }
+        findMany: {
+          args: Prisma.ClinicChairFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClinicChairPayload>[]
+        }
+        create: {
+          args: Prisma.ClinicChairCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClinicChairPayload>
+        }
+        createMany: {
+          args: Prisma.ClinicChairCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ClinicChairCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClinicChairPayload>[]
+        }
+        delete: {
+          args: Prisma.ClinicChairDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClinicChairPayload>
+        }
+        update: {
+          args: Prisma.ClinicChairUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClinicChairPayload>
+        }
+        deleteMany: {
+          args: Prisma.ClinicChairDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ClinicChairUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ClinicChairUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClinicChairPayload>[]
+        }
+        upsert: {
+          args: Prisma.ClinicChairUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClinicChairPayload>
+        }
+        aggregate: {
+          args: Prisma.ClinicChairAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateClinicChair>
+        }
+        groupBy: {
+          args: Prisma.ClinicChairGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ClinicChairGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ClinicChairCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ClinicChairCountAggregateOutputType> | number
         }
       }
     }
@@ -1631,17 +2156,124 @@ export const AppointmentScalarFieldEnum = {
   patientId: 'patientId',
   dentistId: 'dentistId',
   serviceId: 'serviceId',
+  branchId: 'branchId',
+  chairId: 'chairId',
   guestName: 'guestName',
   guestEmail: 'guestEmail',
   guestPhone: 'guestPhone',
   appointmentDate: 'appointmentDate',
+  appointmentEnd: 'appointmentEnd',
+  lockExpiresAt: 'lockExpiresAt',
   reason: 'reason',
+  painScale: 'painScale',
+  hasMedicalAlert: 'hasMedicalAlert',
+  medicalAlertDetails: 'medicalAlertDetails',
+  paymentOption: 'paymentOption',
+  paymentStatus: 'paymentStatus',
+  totalAmount: 'totalAmount',
+  depositAmount: 'depositAmount',
+  paymentReference: 'paymentReference',
   status: 'status',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type AppointmentScalarFieldEnum = (typeof AppointmentScalarFieldEnum)[keyof typeof AppointmentScalarFieldEnum]
+
+
+export const AppointmentServiceScalarFieldEnum = {
+  id: 'id',
+  appointmentId: 'appointmentId',
+  serviceId: 'serviceId',
+  serviceName: 'serviceName',
+  quantity: 'quantity',
+  durationMins: 'durationMins',
+  bufferMins: 'bufferMins',
+  unitPrice: 'unitPrice',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AppointmentServiceScalarFieldEnum = (typeof AppointmentServiceScalarFieldEnum)[keyof typeof AppointmentServiceScalarFieldEnum]
+
+
+export const BranchScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  slug: 'slug',
+  address: 'address',
+  phone: 'phone',
+  timezone: 'timezone',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BranchScalarFieldEnum = (typeof BranchScalarFieldEnum)[keyof typeof BranchScalarFieldEnum]
+
+
+export const DentistBranchScalarFieldEnum = {
+  id: 'id',
+  dentistId: 'dentistId',
+  branchId: 'branchId',
+  createdAt: 'createdAt'
+} as const
+
+export type DentistBranchScalarFieldEnum = (typeof DentistBranchScalarFieldEnum)[keyof typeof DentistBranchScalarFieldEnum]
+
+
+export const DentistScheduleScalarFieldEnum = {
+  id: 'id',
+  dentistId: 'dentistId',
+  branchId: 'branchId',
+  dayOfWeek: 'dayOfWeek',
+  startMinute: 'startMinute',
+  endMinute: 'endMinute',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DentistScheduleScalarFieldEnum = (typeof DentistScheduleScalarFieldEnum)[keyof typeof DentistScheduleScalarFieldEnum]
+
+
+export const DentistScheduleBreakScalarFieldEnum = {
+  id: 'id',
+  scheduleId: 'scheduleId',
+  startMinute: 'startMinute',
+  endMinute: 'endMinute',
+  label: 'label',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DentistScheduleBreakScalarFieldEnum = (typeof DentistScheduleBreakScalarFieldEnum)[keyof typeof DentistScheduleBreakScalarFieldEnum]
+
+
+export const DentistLeaveScalarFieldEnum = {
+  id: 'id',
+  dentistId: 'dentistId',
+  startAt: 'startAt',
+  endAt: 'endAt',
+  reason: 'reason',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DentistLeaveScalarFieldEnum = (typeof DentistLeaveScalarFieldEnum)[keyof typeof DentistLeaveScalarFieldEnum]
+
+
+export const ClinicChairScalarFieldEnum = {
+  id: 'id',
+  branchId: 'branchId',
+  name: 'name',
+  code: 'code',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ClinicChairScalarFieldEnum = (typeof ClinicChairScalarFieldEnum)[keyof typeof ClinicChairScalarFieldEnum]
 
 
 export const OtpVerificationScalarFieldEnum = {
@@ -1970,20 +2602,6 @@ export type ListEnumGenderFieldRefInput<$PrismaModel> = FieldRefInputType<$Prism
 
 
 /**
- * Reference to a field of type 'AppointmentStatus'
- */
-export type EnumAppointmentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AppointmentStatus'>
-    
-
-
-/**
- * Reference to a field of type 'AppointmentStatus[]'
- */
-export type ListEnumAppointmentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AppointmentStatus[]'>
-    
-
-
-/**
  * Reference to a field of type 'Int'
  */
 export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
@@ -1998,6 +2616,34 @@ export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel,
 
 
 /**
+ * Reference to a field of type 'PaymentOption'
+ */
+export type EnumPaymentOptionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentOption'>
+    
+
+
+/**
+ * Reference to a field of type 'PaymentOption[]'
+ */
+export type ListEnumPaymentOptionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentOption[]'>
+    
+
+
+/**
+ * Reference to a field of type 'PaymentStatus'
+ */
+export type EnumPaymentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'PaymentStatus[]'
+ */
+export type ListEnumPaymentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentStatus[]'>
+    
+
+
+/**
  * Reference to a field of type 'Decimal'
  */
 export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal'>
@@ -2008,6 +2654,20 @@ export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel,
  * Reference to a field of type 'Decimal[]'
  */
 export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal[]'>
+    
+
+
+/**
+ * Reference to a field of type 'AppointmentStatus'
+ */
+export type EnumAppointmentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AppointmentStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'AppointmentStatus[]'
+ */
+export type ListEnumAppointmentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AppointmentStatus[]'>
     
 
 
@@ -2276,6 +2936,13 @@ export type GlobalOmitConfig = {
   user?: Prisma.UserOmit
   medicalIntake?: Prisma.MedicalIntakeOmit
   appointment?: Prisma.AppointmentOmit
+  appointmentService?: Prisma.AppointmentServiceOmit
+  branch?: Prisma.BranchOmit
+  dentistBranch?: Prisma.DentistBranchOmit
+  dentistSchedule?: Prisma.DentistScheduleOmit
+  dentistScheduleBreak?: Prisma.DentistScheduleBreakOmit
+  dentistLeave?: Prisma.DentistLeaveOmit
+  clinicChair?: Prisma.ClinicChairOmit
   otpVerification?: Prisma.OtpVerificationOmit
   phoneOtpSession?: Prisma.PhoneOtpSessionOmit
   auditLog?: Prisma.AuditLogOmit

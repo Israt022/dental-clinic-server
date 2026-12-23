@@ -7,47 +7,115 @@ const express_1 = require("express");
 const prisma_1 = __importDefault(require("../lib/prisma"));
 const auth_1 = __importDefault(require("../middleware/auth"));
 const router = (0, express_1.Router)();
-// POST - Create Appointment
-router.post("/", async (req, res) => {
+const CLINIC_TIMEZONE_OFFSET = "+06:00";
+const SLOT_INTERVAL_MINS = 15;
+const ACTIVE_APPOINTMENT_STATUSES = [
+    "PendingLock",
+    "Pending",
+    "Confirmed",
+    "CheckedIn",
+    "InProgress",
+];
+const isValidDateString = (value) => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value))
+        return false;
+    const [year, month, day] = value.split("-").map(Number);
+    const date = new Date(Date.UTC(year, month - 1, day));
+    return (date.getUTCFullYear() === year &&
+        date.getUTCMonth() === month - 1 &&
+        date.getUTCDate() === day);
+};
+const getClinicDayRange = (date) => {
+    const start = new Date(`${date}T00:00:00${CLINIC_TIMEZONE_OFFSET}`);
+    const end = new Date(start);
+    end.setUTCDate(end.getUTCDate() + 1);
+    return { start, end };
+};
+const overlaps = (startA, endA, startB, endB) => startA < endB && endA > startB;
+/**
+ * GET - Active Branches for Public Booking
+ * GET /appointments/branches
+ */
+router.get("/branches", async (_req, res) => {
     try {
-        const { patientId, dentistId, appointmentDate, reason } = req.body;
-        if (!patientId || !dentistId || !appointmentDate) {
-            return res.status(400).json({
+        const branches = await prisma_1.default.branch.findMany({
+            where: {
+                isActive: true,
+            },
+            select: {
+                id: true,
+                name: true,
+                slug: true,
+                address: true,
+                phone: true,
+                timezone: true,
+            },
+            orderBy: {
+                name: "asc",
+            },
+        });
+        return res.status(200).json({
+            success: true,
+            message: "Booking branches retrieved successfully.",
+            data: branches,
+        });
+    }
+    catch (error) {
+        console.error("GET BOOKING BRANCHES ERROR:", error);
+        return res.status(500).json({
+            success: false,
+            message: "Failed to fetch booking branches.",
+        });
+    }
+});
+// POST - Create Appointment
+router.post("/", auth_1.default, async (req, res) => {
+    try {
+        const userRole = res.locals.userRole;
+        const profile = res.locals.profile;
+        if (userRole !== "Patient" || !profile?.id) {
+            return res.status(403).json({
                 success: false,
-                message: "Patient, dentist, and appointment date are required",
+                message: "Only logged-in patients can create appointments.",
             });
         }
-        const patient = await prisma_1.default.user.findUnique({
-            where: { id: patientId },
-        });
-        if (!patient || patient.role !== "Patient") {
-            return res.status(404).json({
+        const { dentistId, appointmentDate, reason } = req.body;
+        if (!dentistId || !appointmentDate) {
+            return res.status(400).json({
                 success: false,
-                message: "Valid patient not found",
+                message: "Dentist and appointment date are required.",
             });
         }
         const dentist = await prisma_1.default.user.findUnique({
             where: { id: dentistId },
+            select: {
+                id: true,
+                name: true,
+                role: true,
+                isActive: true,
+            },
         });
-        if (!dentist || dentist.role !== "Dentist") {
+        if (!dentist ||
+            dentist.role !== "Dentist" ||
+            !dentist.isActive) {
             return res.status(404).json({
                 success: false,
-                message: "Valid dentist not found",
+                message: "Valid active dentist not found.",
             });
         }
         const date = new Date(appointmentDate);
-        if (isNaN(date.getTime())) {
+        if (isNaN(date.getTime()) || date <= new Date()) {
             return res.status(400).json({
                 success: false,
-                message: "Invalid appointment date",
+                message: "Please provide a valid future appointment date.",
             });
         }
         const appointment = await prisma_1.default.appointment.create({
             data: {
-                patientId,
+                patientId: profile.id,
                 dentistId,
                 appointmentDate: date,
-                reason,
+                reason: reason?.trim() || null,
             },
             include: {
                 patient: {
@@ -77,7 +145,6 @@ router.post("/", async (req, res) => {
         return res.status(500).json({
             success: false,
             message: "Failed to create appointment!",
-            error: error instanceof Error ? error.message : String(error),
         });
     }
 });
@@ -425,12 +492,360 @@ router.post("/guest/lookup", async (req, res) => {
         });
     }
 });
-// Get all active Dentist profiles
+/**
+ * GET - Active Services for Public Booking
+ * GET /appointments/services
+ */
+router.get("/services", async (_req, res) => {
+    try {
+        const services = await prisma_1.default.dentalService.findMany({
+            where: {
+                isActive: true,
+            },
+            select: {
+                id: true,
+                name: true,
+                slug: true,
+                category: true,
+                shortDescription: true,
+                durationMins: true,
+                bufferMins: true,
+                basePrice: true,
+                depositAmount: true,
+                iconName: true,
+                isCalculatorEnabled: true,
+            },
+            orderBy: [
+                { category: "asc" },
+                { name: "asc" },
+            ],
+        });
+        return res.status(200).json({
+            success: true,
+            message: "Booking services retrieved successfully.",
+            data: services,
+        });
+    }
+    catch (error) {
+        console.error("GET BOOKING SERVICES ERROR:", error);
+        return res.status(500).json({
+            success: false,
+            message: "Failed to fetch booking services.",
+        });
+    }
+});
+/**
+ * GET - Live Appointment Availability
+ *
+ * GET /appointments/availability
+ * Query:
+ * branchId
+ * dentistId
+ * date=YYYY-MM-DD
+ * serviceIds=id1,id2
+ */
+router.get("/availability", async (req, res) => {
+    try {
+        const { branchId, dentistId, date } = req.query;
+        const serviceIds = typeof req.query.serviceIds === "string"
+            ? req.query.serviceIds.split(",").filter(Boolean)
+            : [];
+        if (typeof branchId !== "string" ||
+            typeof dentistId !== "string" ||
+            typeof date !== "string" ||
+            !isValidDateString(date) ||
+            serviceIds.length === 0) {
+            return res.status(400).json({
+                success: false,
+                message: "Branch, dentist, valid date and at least one service are required.",
+            });
+        }
+        const branch = await prisma_1.default.branch.findFirst({
+            where: {
+                id: branchId,
+                isActive: true,
+            },
+            select: {
+                id: true,
+                name: true,
+                timezone: true,
+            },
+        });
+        if (!branch) {
+            return res.status(404).json({
+                success: false,
+                message: "Active branch not found.",
+            });
+        }
+        const dentistAssignment = await prisma_1.default.dentistBranch.findFirst({
+            where: {
+                branchId,
+                dentistId,
+                dentist: {
+                    role: "Dentist",
+                    isActive: true,
+                },
+            },
+        });
+        if (!dentistAssignment) {
+            return res.status(404).json({
+                success: false,
+                message: "Dentist is not assigned to this branch.",
+            });
+        }
+        const services = await prisma_1.default.dentalService.findMany({
+            where: {
+                id: {
+                    in: [...new Set(serviceIds)],
+                },
+                isActive: true,
+            },
+            select: {
+                id: true,
+                name: true,
+                durationMins: true,
+                bufferMins: true,
+                basePrice: true,
+            },
+        });
+        if (services.length !== new Set(serviceIds).size) {
+            return res.status(400).json({
+                success: false,
+                message: "One or more selected services are invalid.",
+            });
+        }
+        // Procedure duration + sanitization buffer.
+        const totalDuration = services.reduce((total, service) => total +
+            service.durationMins +
+            Math.max(service.bufferMins, 10), 0);
+        const { start: dayStart, end: dayEnd } = getClinicDayRange(date);
+        const dayOfWeek = new Date(`${date}T00:00:00Z`).getUTCDay();
+        const schedules = await prisma_1.default.dentistSchedule.findMany({
+            where: {
+                dentistId,
+                branchId,
+                dayOfWeek,
+                isActive: true,
+            },
+            include: {
+                breaks: true,
+            },
+            orderBy: {
+                startMinute: "asc",
+            },
+        });
+        if (schedules.length === 0) {
+            return res.status(200).json({
+                success: true,
+                message: "No working schedule found for this date.",
+                data: {
+                    date,
+                    durationMins: totalDuration,
+                    slots: [],
+                    groupedSlots: {
+                        morning: [],
+                        afternoon: [],
+                        evening: [],
+                    },
+                },
+            });
+        }
+        const [leaves, chairs, appointments] = await Promise.all([
+            prisma_1.default.dentistLeave.findMany({
+                where: {
+                    dentistId,
+                    startAt: {
+                        lt: dayEnd,
+                    },
+                    endAt: {
+                        gt: dayStart,
+                    },
+                },
+                select: {
+                    startAt: true,
+                    endAt: true,
+                },
+            }),
+            prisma_1.default.clinicChair.findMany({
+                where: {
+                    branchId,
+                    isActive: true,
+                },
+                select: {
+                    id: true,
+                    name: true,
+                    code: true,
+                },
+            }),
+            prisma_1.default.appointment.findMany({
+                where: {
+                    dentistId,
+                    branchId,
+                    appointmentDate: {
+                        lt: dayEnd,
+                    },
+                    status: {
+                        in: ACTIVE_APPOINTMENT_STATUSES,
+                    },
+                },
+                select: {
+                    id: true,
+                    appointmentDate: true,
+                    appointmentEnd: true,
+                    chairId: true,
+                    status: true,
+                    lockExpiresAt: true,
+                },
+            }),
+        ]);
+        const now = new Date();
+        const validAppointments = appointments.filter((appointment) => {
+            if (appointment.status === "PendingLock" &&
+                appointment.lockExpiresAt &&
+                appointment.lockExpiresAt <= now) {
+                return false;
+            }
+            return true;
+        });
+        const slots = [];
+        if (chairs.length > 0) {
+            for (const schedule of schedules) {
+                for (let minute = schedule.startMinute; minute + totalDuration <= schedule.endMinute; minute += SLOT_INTERVAL_MINS) {
+                    // Schedule minutes are local Bangladesh time.
+                    const slotStart = new Date(dayStart.getTime() + minute * 60_000);
+                    const slotEnd = new Date(slotStart.getTime() + totalDuration * 60_000);
+                    if (slotStart <= now)
+                        continue;
+                    // Break overlap check.
+                    const breakConflict = schedule.breaks.some((item) => {
+                        const breakStart = new Date(dayStart.getTime() +
+                            item.startMinute * 60_000);
+                        const breakEnd = new Date(dayStart.getTime() +
+                            item.endMinute * 60_000);
+                        return overlaps(slotStart, slotEnd, breakStart, breakEnd);
+                    });
+                    if (breakConflict)
+                        continue;
+                    // Dentist leave overlap check.
+                    const leaveConflict = leaves.some((leave) => overlaps(slotStart, slotEnd, leave.startAt, leave.endAt));
+                    if (leaveConflict)
+                        continue;
+                    // A dentist cannot handle two simultaneous appointments.
+                    const dentistBusy = validAppointments.some((appointment) => {
+                        const appointmentEnd = appointment.appointmentEnd ??
+                            new Date(appointment.appointmentDate.getTime() +
+                                30 * 60_000);
+                        return overlaps(slotStart, slotEnd, appointment.appointmentDate, appointmentEnd);
+                    });
+                    if (dentistBusy)
+                        continue;
+                    // Check chair availability.
+                    const busyChairIds = new Set(validAppointments
+                        .filter((appointment) => {
+                        if (!appointment.chairId)
+                            return false;
+                        const appointmentEnd = appointment.appointmentEnd ??
+                            new Date(appointment.appointmentDate.getTime() +
+                                30 * 60_000);
+                        return overlaps(slotStart, slotEnd, appointment.appointmentDate, appointmentEnd);
+                    })
+                        .map((appointment) => appointment.chairId));
+                    const availableChairs = chairs.length - busyChairIds.size;
+                    if (availableChairs <= 0)
+                        continue;
+                    slots.push({
+                        startTime: slotStart.toISOString(),
+                        endTime: slotEnd.toISOString(),
+                        availableChairs,
+                    });
+                }
+            }
+        }
+        const groupedSlots = {
+            morning: slots.filter((slot) => new Date(slot.startTime).getUTCHours() < 6),
+            afternoon: slots.filter((slot) => {
+                const hour = new Date(slot.startTime).getUTCHours();
+                return hour >= 6 && hour < 12;
+            }),
+            evening: slots.filter((slot) => new Date(slot.startTime).getUTCHours() >= 12),
+        };
+        return res.status(200).json({
+            success: true,
+            message: "Live availability retrieved successfully.",
+            data: {
+                date,
+                branch,
+                dentistId,
+                services,
+                durationMins: totalDuration,
+                slots,
+                groupedSlots,
+            },
+        });
+    }
+    catch (error) {
+        console.error("GET APPOINTMENT AVAILABILITY ERROR:", error);
+        return res.status(500).json({
+            success: false,
+            message: "Failed to fetch appointment availability.",
+        });
+    }
+});
+/**
+ * GET - Active Dentists for Public Booking
+ * GET /appointments/doctors?branchId=...
+ */
 router.get("/doctors", async (req, res) => {
     try {
+        const branchId = typeof req.query.branchId === "string"
+            ? req.query.branchId
+            : undefined;
+        if (branchId) {
+            const branch = await prisma_1.default.branch.findFirst({
+                where: {
+                    id: branchId,
+                    isActive: true,
+                },
+                select: {
+                    id: true,
+                },
+            });
+            if (!branch) {
+                return res.status(404).json({
+                    success: false,
+                    message: "Active branch not found.",
+                });
+            }
+            const assignments = await prisma_1.default.dentistBranch.findMany({
+                where: {
+                    branchId,
+                    dentist: {
+                        role: "Dentist",
+                        isActive: true,
+                    },
+                },
+                select: {
+                    dentist: {
+                        select: {
+                            id: true,
+                            name: true,
+                            avatar: true,
+                            email: true,
+                            phone: true,
+                        },
+                    },
+                },
+            });
+            return res.status(200).json({
+                success: true,
+                message: "Branch dentists retrieved successfully.",
+                data: assignments.map((item) => item.dentist),
+            });
+        }
         const doctors = await prisma_1.default.user.findMany({
             where: {
                 role: "Dentist",
+                isActive: true,
             },
             select: {
                 id: true,
@@ -445,14 +860,15 @@ router.get("/doctors", async (req, res) => {
         });
         return res.status(200).json({
             success: true,
+            message: "Active dentists retrieved successfully.",
             data: doctors,
         });
     }
     catch (error) {
-        console.error("GET DOCTORS ERROR:", error);
+        console.error("GET BOOKING DOCTORS ERROR:", error);
         return res.status(500).json({
             success: false,
-            message: "Failed to fetch doctors.",
+            message: "Failed to fetch booking doctors.",
         });
     }
 });

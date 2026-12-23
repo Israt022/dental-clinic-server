@@ -13,11 +13,20 @@ datasource db {
 }
 
 model User {
-  id          String    @id
-  name        String
-  email       String?   @unique
-  phone       String?   @unique
-  avatar      String?
+  id              String   @id
+  name            String
+  email           String?  @unique
+  phone           String?  @unique
+  avatar          String?
+  // Dentist Professional Profile
+  credentials     String?
+  specialty       String?
+  licenseNo       String?
+  yearsExperience Int?
+  bio             String?  @db.Text
+  languages       String[] @default([])
+  isPublic        Boolean  @default(false)
+
   role        UserRole  @default(Patient)
   isActive    Boolean   @default(true)
   dateOfBirth DateTime?

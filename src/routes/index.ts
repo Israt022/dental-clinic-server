@@ -8,6 +8,7 @@ import publicContentRouter from "../services/publicContent";
 import patientProfileRouter from "../services/patientProfile";
 import patientRecordsRouter from "../services/patientRecords";
 import doctorProfileRouter from "../services/doctorProfile";
+import cmsClinicRouter from "../services/cmsClinic";
 
 const router = Router();
 
@@ -16,6 +17,7 @@ router.use("/users", userRouter);
 router.use("/staff", staffRouter);
 router.use("/appointments", appointmentRouter);
 router.use("/cms/content", cmsContentRouter);
+router.use("/cms/clinic", cmsClinicRouter);
 router.use("/public/content", publicContentRouter);
 router.use("/patient", patientProfileRouter);
 router.use("/patient-records", patientRecordsRouter);

@@ -20,8 +20,18 @@ export type UserModel = runtime.Types.Result.DefaultSelection<Prisma.$UserPayloa
 
 export type AggregateUser = {
   _count: UserCountAggregateOutputType | null
+  _avg: UserAvgAggregateOutputType | null
+  _sum: UserSumAggregateOutputType | null
   _min: UserMinAggregateOutputType | null
   _max: UserMaxAggregateOutputType | null
+}
+
+export type UserAvgAggregateOutputType = {
+  yearsExperience: number | null
+}
+
+export type UserSumAggregateOutputType = {
+  yearsExperience: number | null
 }
 
 export type UserMinAggregateOutputType = {
@@ -30,6 +40,12 @@ export type UserMinAggregateOutputType = {
   email: string | null
   phone: string | null
   avatar: string | null
+  credentials: string | null
+  specialty: string | null
+  licenseNo: string | null
+  yearsExperience: number | null
+  bio: string | null
+  isPublic: boolean | null
   role: $Enums.UserRole | null
   isActive: boolean | null
   dateOfBirth: Date | null
@@ -53,6 +69,12 @@ export type UserMaxAggregateOutputType = {
   email: string | null
   phone: string | null
   avatar: string | null
+  credentials: string | null
+  specialty: string | null
+  licenseNo: string | null
+  yearsExperience: number | null
+  bio: string | null
+  isPublic: boolean | null
   role: $Enums.UserRole | null
   isActive: boolean | null
   dateOfBirth: Date | null
@@ -76,6 +98,13 @@ export type UserCountAggregateOutputType = {
   email: number
   phone: number
   avatar: number
+  credentials: number
+  specialty: number
+  licenseNo: number
+  yearsExperience: number
+  bio: number
+  languages: number
+  isPublic: number
   role: number
   isActive: number
   dateOfBirth: number
@@ -95,12 +124,26 @@ export type UserCountAggregateOutputType = {
 }
 
 
+export type UserAvgAggregateInputType = {
+  yearsExperience?: true
+}
+
+export type UserSumAggregateInputType = {
+  yearsExperience?: true
+}
+
 export type UserMinAggregateInputType = {
   id?: true
   name?: true
   email?: true
   phone?: true
   avatar?: true
+  credentials?: true
+  specialty?: true
+  licenseNo?: true
+  yearsExperience?: true
+  bio?: true
+  isPublic?: true
   role?: true
   isActive?: true
   dateOfBirth?: true
@@ -124,6 +167,12 @@ export type UserMaxAggregateInputType = {
   email?: true
   phone?: true
   avatar?: true
+  credentials?: true
+  specialty?: true
+  licenseNo?: true
+  yearsExperience?: true
+  bio?: true
+  isPublic?: true
   role?: true
   isActive?: true
   dateOfBirth?: true
@@ -147,6 +196,13 @@ export type UserCountAggregateInputType = {
   email?: true
   phone?: true
   avatar?: true
+  credentials?: true
+  specialty?: true
+  licenseNo?: true
+  yearsExperience?: true
+  bio?: true
+  languages?: true
+  isPublic?: true
   role?: true
   isActive?: true
   dateOfBirth?: true
@@ -203,6 +259,18 @@ export type UserAggregateArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: UserAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: UserSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: UserMinAggregateInputType
@@ -233,6 +301,8 @@ export type UserGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
   take?: number
   skip?: number
   _count?: UserCountAggregateInputType | true
+  _avg?: UserAvgAggregateInputType
+  _sum?: UserSumAggregateInputType
   _min?: UserMinAggregateInputType
   _max?: UserMaxAggregateInputType
 }
@@ -243,6 +313,13 @@ export type UserGroupByOutputType = {
   email: string | null
   phone: string | null
   avatar: string | null
+  credentials: string | null
+  specialty: string | null
+  licenseNo: string | null
+  yearsExperience: number | null
+  bio: string | null
+  languages: string[]
+  isPublic: boolean
   role: $Enums.UserRole
   isActive: boolean
   dateOfBirth: Date | null
@@ -259,6 +336,8 @@ export type UserGroupByOutputType = {
   createdAt: Date
   updatedAt: Date
   _count: UserCountAggregateOutputType | null
+  _avg: UserAvgAggregateOutputType | null
+  _sum: UserSumAggregateOutputType | null
   _min: UserMinAggregateOutputType | null
   _max: UserMaxAggregateOutputType | null
 }
@@ -287,6 +366,13 @@ export type UserWhereInput = {
   email?: Prisma.StringNullableFilter<"User"> | string | null
   phone?: Prisma.StringNullableFilter<"User"> | string | null
   avatar?: Prisma.StringNullableFilter<"User"> | string | null
+  credentials?: Prisma.StringNullableFilter<"User"> | string | null
+  specialty?: Prisma.StringNullableFilter<"User"> | string | null
+  licenseNo?: Prisma.StringNullableFilter<"User"> | string | null
+  yearsExperience?: Prisma.IntNullableFilter<"User"> | number | null
+  bio?: Prisma.StringNullableFilter<"User"> | string | null
+  languages?: Prisma.StringNullableListFilter<"User">
+  isPublic?: Prisma.BoolFilter<"User"> | boolean
   role?: Prisma.EnumUserRoleFilter<"User"> | $Enums.UserRole
   isActive?: Prisma.BoolFilter<"User"> | boolean
   dateOfBirth?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
@@ -324,6 +410,13 @@ export type UserOrderByWithRelationInput = {
   email?: Prisma.SortOrderInput | Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
   avatar?: Prisma.SortOrderInput | Prisma.SortOrder
+  credentials?: Prisma.SortOrderInput | Prisma.SortOrder
+  specialty?: Prisma.SortOrderInput | Prisma.SortOrder
+  licenseNo?: Prisma.SortOrderInput | Prisma.SortOrder
+  yearsExperience?: Prisma.SortOrderInput | Prisma.SortOrder
+  bio?: Prisma.SortOrderInput | Prisma.SortOrder
+  languages?: Prisma.SortOrder
+  isPublic?: Prisma.SortOrder
   role?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   dateOfBirth?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -364,6 +457,13 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   name?: Prisma.StringFilter<"User"> | string
   avatar?: Prisma.StringNullableFilter<"User"> | string | null
+  credentials?: Prisma.StringNullableFilter<"User"> | string | null
+  specialty?: Prisma.StringNullableFilter<"User"> | string | null
+  licenseNo?: Prisma.StringNullableFilter<"User"> | string | null
+  yearsExperience?: Prisma.IntNullableFilter<"User"> | number | null
+  bio?: Prisma.StringNullableFilter<"User"> | string | null
+  languages?: Prisma.StringNullableListFilter<"User">
+  isPublic?: Prisma.BoolFilter<"User"> | boolean
   role?: Prisma.EnumUserRoleFilter<"User"> | $Enums.UserRole
   isActive?: Prisma.BoolFilter<"User"> | boolean
   dateOfBirth?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
@@ -401,6 +501,13 @@ export type UserOrderByWithAggregationInput = {
   email?: Prisma.SortOrderInput | Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
   avatar?: Prisma.SortOrderInput | Prisma.SortOrder
+  credentials?: Prisma.SortOrderInput | Prisma.SortOrder
+  specialty?: Prisma.SortOrderInput | Prisma.SortOrder
+  licenseNo?: Prisma.SortOrderInput | Prisma.SortOrder
+  yearsExperience?: Prisma.SortOrderInput | Prisma.SortOrder
+  bio?: Prisma.SortOrderInput | Prisma.SortOrder
+  languages?: Prisma.SortOrder
+  isPublic?: Prisma.SortOrder
   role?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   dateOfBirth?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -417,8 +524,10 @@ export type UserOrderByWithAggregationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
+  _avg?: Prisma.UserAvgOrderByAggregateInput
   _max?: Prisma.UserMaxOrderByAggregateInput
   _min?: Prisma.UserMinOrderByAggregateInput
+  _sum?: Prisma.UserSumOrderByAggregateInput
 }
 
 export type UserScalarWhereWithAggregatesInput = {
@@ -430,6 +539,13 @@ export type UserScalarWhereWithAggregatesInput = {
   email?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   phone?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   avatar?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  credentials?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  specialty?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  licenseNo?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  yearsExperience?: Prisma.IntNullableWithAggregatesFilter<"User"> | number | null
+  bio?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  languages?: Prisma.StringNullableListFilter<"User">
+  isPublic?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   role?: Prisma.EnumUserRoleWithAggregatesFilter<"User"> | $Enums.UserRole
   isActive?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   dateOfBirth?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
@@ -453,6 +569,13 @@ export type UserCreateInput = {
   email?: string | null
   phone?: string | null
   avatar?: string | null
+  credentials?: string | null
+  specialty?: string | null
+  licenseNo?: string | null
+  yearsExperience?: number | null
+  bio?: string | null
+  languages?: Prisma.UserCreatelanguagesInput | string[]
+  isPublic?: boolean
   role?: $Enums.UserRole
   isActive?: boolean
   dateOfBirth?: Date | string | null
@@ -490,6 +613,13 @@ export type UserUncheckedCreateInput = {
   email?: string | null
   phone?: string | null
   avatar?: string | null
+  credentials?: string | null
+  specialty?: string | null
+  licenseNo?: string | null
+  yearsExperience?: number | null
+  bio?: string | null
+  languages?: Prisma.UserCreatelanguagesInput | string[]
+  isPublic?: boolean
   role?: $Enums.UserRole
   isActive?: boolean
   dateOfBirth?: Date | string | null
@@ -527,6 +657,13 @@ export type UserUpdateInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credentials?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licenseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearsExperience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  languages?: Prisma.UserUpdatelanguagesInput | string[]
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -564,6 +701,13 @@ export type UserUncheckedUpdateInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credentials?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licenseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearsExperience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  languages?: Prisma.UserUpdatelanguagesInput | string[]
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -601,6 +745,13 @@ export type UserCreateManyInput = {
   email?: string | null
   phone?: string | null
   avatar?: string | null
+  credentials?: string | null
+  specialty?: string | null
+  licenseNo?: string | null
+  yearsExperience?: number | null
+  bio?: string | null
+  languages?: Prisma.UserCreatelanguagesInput | string[]
+  isPublic?: boolean
   role?: $Enums.UserRole
   isActive?: boolean
   dateOfBirth?: Date | string | null
@@ -624,6 +775,13 @@ export type UserUpdateManyMutationInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credentials?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licenseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearsExperience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  languages?: Prisma.UserUpdatelanguagesInput | string[]
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -647,6 +805,13 @@ export type UserUncheckedUpdateManyInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credentials?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licenseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearsExperience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  languages?: Prisma.UserUpdatelanguagesInput | string[]
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -664,12 +829,27 @@ export type UserUncheckedUpdateManyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+export type StringNullableListFilter<$PrismaModel = never> = {
+  equals?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
+  has?: string | Prisma.StringFieldRefInput<$PrismaModel> | null
+  hasEvery?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  hasSome?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  isEmpty?: boolean
+}
+
 export type UserCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   avatar?: Prisma.SortOrder
+  credentials?: Prisma.SortOrder
+  specialty?: Prisma.SortOrder
+  licenseNo?: Prisma.SortOrder
+  yearsExperience?: Prisma.SortOrder
+  bio?: Prisma.SortOrder
+  languages?: Prisma.SortOrder
+  isPublic?: Prisma.SortOrder
   role?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   dateOfBirth?: Prisma.SortOrder
@@ -687,12 +867,22 @@ export type UserCountOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
+export type UserAvgOrderByAggregateInput = {
+  yearsExperience?: Prisma.SortOrder
+}
+
 export type UserMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   avatar?: Prisma.SortOrder
+  credentials?: Prisma.SortOrder
+  specialty?: Prisma.SortOrder
+  licenseNo?: Prisma.SortOrder
+  yearsExperience?: Prisma.SortOrder
+  bio?: Prisma.SortOrder
+  isPublic?: Prisma.SortOrder
   role?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   dateOfBirth?: Prisma.SortOrder
@@ -716,6 +906,12 @@ export type UserMinOrderByAggregateInput = {
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   avatar?: Prisma.SortOrder
+  credentials?: Prisma.SortOrder
+  specialty?: Prisma.SortOrder
+  licenseNo?: Prisma.SortOrder
+  yearsExperience?: Prisma.SortOrder
+  bio?: Prisma.SortOrder
+  isPublic?: Prisma.SortOrder
   role?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   dateOfBirth?: Prisma.SortOrder
@@ -733,6 +929,10 @@ export type UserMinOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
+export type UserSumOrderByAggregateInput = {
+  yearsExperience?: Prisma.SortOrder
+}
+
 export type UserScalarRelationFilter = {
   is?: Prisma.UserWhereInput
   isNot?: Prisma.UserWhereInput
@@ -743,6 +943,10 @@ export type UserNullableScalarRelationFilter = {
   isNot?: Prisma.UserWhereInput | null
 }
 
+export type UserCreatelanguagesInput = {
+  set: string[]
+}
+
 export type StringFieldUpdateOperationsInput = {
   set?: string
 }
@@ -751,12 +955,25 @@ export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null
 }
 
-export type EnumUserRoleFieldUpdateOperationsInput = {
-  set?: $Enums.UserRole
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
+export type UserUpdatelanguagesInput = {
+  set?: string[]
+  push?: string | string[]
 }
 
 export type BoolFieldUpdateOperationsInput = {
   set?: boolean
+}
+
+export type EnumUserRoleFieldUpdateOperationsInput = {
+  set?: $Enums.UserRole
 }
 
 export type NullableDateTimeFieldUpdateOperationsInput = {
@@ -979,6 +1196,13 @@ export type UserCreateWithoutMedicalIntakeInput = {
   email?: string | null
   phone?: string | null
   avatar?: string | null
+  credentials?: string | null
+  specialty?: string | null
+  licenseNo?: string | null
+  yearsExperience?: number | null
+  bio?: string | null
+  languages?: Prisma.UserCreatelanguagesInput | string[]
+  isPublic?: boolean
   role?: $Enums.UserRole
   isActive?: boolean
   dateOfBirth?: Date | string | null
@@ -1015,6 +1239,13 @@ export type UserUncheckedCreateWithoutMedicalIntakeInput = {
   email?: string | null
   phone?: string | null
   avatar?: string | null
+  credentials?: string | null
+  specialty?: string | null
+  licenseNo?: string | null
+  yearsExperience?: number | null
+  bio?: string | null
+  languages?: Prisma.UserCreatelanguagesInput | string[]
+  isPublic?: boolean
   role?: $Enums.UserRole
   isActive?: boolean
   dateOfBirth?: Date | string | null
@@ -1067,6 +1298,13 @@ export type UserUpdateWithoutMedicalIntakeInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credentials?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licenseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearsExperience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  languages?: Prisma.UserUpdatelanguagesInput | string[]
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1103,6 +1341,13 @@ export type UserUncheckedUpdateWithoutMedicalIntakeInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credentials?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licenseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearsExperience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  languages?: Prisma.UserUpdatelanguagesInput | string[]
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1139,6 +1384,13 @@ export type UserCreateWithoutPatientAppointmentsInput = {
   email?: string | null
   phone?: string | null
   avatar?: string | null
+  credentials?: string | null
+  specialty?: string | null
+  licenseNo?: string | null
+  yearsExperience?: number | null
+  bio?: string | null
+  languages?: Prisma.UserCreatelanguagesInput | string[]
+  isPublic?: boolean
   role?: $Enums.UserRole
   isActive?: boolean
   dateOfBirth?: Date | string | null
@@ -1175,6 +1427,13 @@ export type UserUncheckedCreateWithoutPatientAppointmentsInput = {
   email?: string | null
   phone?: string | null
   avatar?: string | null
+  credentials?: string | null
+  specialty?: string | null
+  licenseNo?: string | null
+  yearsExperience?: number | null
+  bio?: string | null
+  languages?: Prisma.UserCreatelanguagesInput | string[]
+  isPublic?: boolean
   role?: $Enums.UserRole
   isActive?: boolean
   dateOfBirth?: Date | string | null
@@ -1216,6 +1475,13 @@ export type UserCreateWithoutDentistAppointmentsInput = {
   email?: string | null
   phone?: string | null
   avatar?: string | null
+  credentials?: string | null
+  specialty?: string | null
+  licenseNo?: string | null
+  yearsExperience?: number | null
+  bio?: string | null
+  languages?: Prisma.UserCreatelanguagesInput | string[]
+  isPublic?: boolean
   role?: $Enums.UserRole
   isActive?: boolean
   dateOfBirth?: Date | string | null
@@ -1252,6 +1518,13 @@ export type UserUncheckedCreateWithoutDentistAppointmentsInput = {
   email?: string | null
   phone?: string | null
   avatar?: string | null
+  credentials?: string | null
+  specialty?: string | null
+  licenseNo?: string | null
+  yearsExperience?: number | null
+  bio?: string | null
+  languages?: Prisma.UserCreatelanguagesInput | string[]
+  isPublic?: boolean
   role?: $Enums.UserRole
   isActive?: boolean
   dateOfBirth?: Date | string | null
@@ -1304,6 +1577,13 @@ export type UserUpdateWithoutPatientAppointmentsInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credentials?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licenseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearsExperience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  languages?: Prisma.UserUpdatelanguagesInput | string[]
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1340,6 +1620,13 @@ export type UserUncheckedUpdateWithoutPatientAppointmentsInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credentials?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licenseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearsExperience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  languages?: Prisma.UserUpdatelanguagesInput | string[]
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1387,6 +1674,13 @@ export type UserUpdateWithoutDentistAppointmentsInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credentials?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licenseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearsExperience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  languages?: Prisma.UserUpdatelanguagesInput | string[]
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1423,6 +1717,13 @@ export type UserUncheckedUpdateWithoutDentistAppointmentsInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credentials?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licenseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearsExperience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  languages?: Prisma.UserUpdatelanguagesInput | string[]
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1459,6 +1760,13 @@ export type UserCreateWithoutDentistBranchesInput = {
   email?: string | null
   phone?: string | null
   avatar?: string | null
+  credentials?: string | null
+  specialty?: string | null
+  licenseNo?: string | null
+  yearsExperience?: number | null
+  bio?: string | null
+  languages?: Prisma.UserCreatelanguagesInput | string[]
+  isPublic?: boolean
   role?: $Enums.UserRole
   isActive?: boolean
   dateOfBirth?: Date | string | null
@@ -1495,6 +1803,13 @@ export type UserUncheckedCreateWithoutDentistBranchesInput = {
   email?: string | null
   phone?: string | null
   avatar?: string | null
+  credentials?: string | null
+  specialty?: string | null
+  licenseNo?: string | null
+  yearsExperience?: number | null
+  bio?: string | null
+  languages?: Prisma.UserCreatelanguagesInput | string[]
+  isPublic?: boolean
   role?: $Enums.UserRole
   isActive?: boolean
   dateOfBirth?: Date | string | null
@@ -1547,6 +1862,13 @@ export type UserUpdateWithoutDentistBranchesInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credentials?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licenseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearsExperience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  languages?: Prisma.UserUpdatelanguagesInput | string[]
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1583,6 +1905,13 @@ export type UserUncheckedUpdateWithoutDentistBranchesInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credentials?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licenseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearsExperience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  languages?: Prisma.UserUpdatelanguagesInput | string[]
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1619,6 +1948,13 @@ export type UserCreateWithoutDentistSchedulesInput = {
   email?: string | null
   phone?: string | null
   avatar?: string | null
+  credentials?: string | null
+  specialty?: string | null
+  licenseNo?: string | null
+  yearsExperience?: number | null
+  bio?: string | null
+  languages?: Prisma.UserCreatelanguagesInput | string[]
+  isPublic?: boolean
   role?: $Enums.UserRole
   isActive?: boolean
   dateOfBirth?: Date | string | null
@@ -1655,6 +1991,13 @@ export type UserUncheckedCreateWithoutDentistSchedulesInput = {
   email?: string | null
   phone?: string | null
   avatar?: string | null
+  credentials?: string | null
+  specialty?: string | null
+  licenseNo?: string | null
+  yearsExperience?: number | null
+  bio?: string | null
+  languages?: Prisma.UserCreatelanguagesInput | string[]
+  isPublic?: boolean
   role?: $Enums.UserRole
   isActive?: boolean
   dateOfBirth?: Date | string | null
@@ -1707,6 +2050,13 @@ export type UserUpdateWithoutDentistSchedulesInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credentials?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licenseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearsExperience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  languages?: Prisma.UserUpdatelanguagesInput | string[]
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1743,6 +2093,13 @@ export type UserUncheckedUpdateWithoutDentistSchedulesInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credentials?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licenseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearsExperience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  languages?: Prisma.UserUpdatelanguagesInput | string[]
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1779,6 +2136,13 @@ export type UserCreateWithoutDentistLeavesInput = {
   email?: string | null
   phone?: string | null
   avatar?: string | null
+  credentials?: string | null
+  specialty?: string | null
+  licenseNo?: string | null
+  yearsExperience?: number | null
+  bio?: string | null
+  languages?: Prisma.UserCreatelanguagesInput | string[]
+  isPublic?: boolean
   role?: $Enums.UserRole
   isActive?: boolean
   dateOfBirth?: Date | string | null
@@ -1815,6 +2179,13 @@ export type UserUncheckedCreateWithoutDentistLeavesInput = {
   email?: string | null
   phone?: string | null
   avatar?: string | null
+  credentials?: string | null
+  specialty?: string | null
+  licenseNo?: string | null
+  yearsExperience?: number | null
+  bio?: string | null
+  languages?: Prisma.UserCreatelanguagesInput | string[]
+  isPublic?: boolean
   role?: $Enums.UserRole
   isActive?: boolean
   dateOfBirth?: Date | string | null
@@ -1867,6 +2238,13 @@ export type UserUpdateWithoutDentistLeavesInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credentials?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licenseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearsExperience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  languages?: Prisma.UserUpdatelanguagesInput | string[]
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1903,6 +2281,13 @@ export type UserUncheckedUpdateWithoutDentistLeavesInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credentials?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licenseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearsExperience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  languages?: Prisma.UserUpdatelanguagesInput | string[]
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1939,6 +2324,13 @@ export type UserCreateWithoutBlogPostsInput = {
   email?: string | null
   phone?: string | null
   avatar?: string | null
+  credentials?: string | null
+  specialty?: string | null
+  licenseNo?: string | null
+  yearsExperience?: number | null
+  bio?: string | null
+  languages?: Prisma.UserCreatelanguagesInput | string[]
+  isPublic?: boolean
   role?: $Enums.UserRole
   isActive?: boolean
   dateOfBirth?: Date | string | null
@@ -1975,6 +2367,13 @@ export type UserUncheckedCreateWithoutBlogPostsInput = {
   email?: string | null
   phone?: string | null
   avatar?: string | null
+  credentials?: string | null
+  specialty?: string | null
+  licenseNo?: string | null
+  yearsExperience?: number | null
+  bio?: string | null
+  languages?: Prisma.UserCreatelanguagesInput | string[]
+  isPublic?: boolean
   role?: $Enums.UserRole
   isActive?: boolean
   dateOfBirth?: Date | string | null
@@ -2027,6 +2426,13 @@ export type UserUpdateWithoutBlogPostsInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credentials?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licenseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearsExperience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  languages?: Prisma.UserUpdatelanguagesInput | string[]
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2063,6 +2469,13 @@ export type UserUncheckedUpdateWithoutBlogPostsInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credentials?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licenseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearsExperience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  languages?: Prisma.UserUpdatelanguagesInput | string[]
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2099,6 +2512,13 @@ export type UserCreateWithoutPatientDentalRecordsInput = {
   email?: string | null
   phone?: string | null
   avatar?: string | null
+  credentials?: string | null
+  specialty?: string | null
+  licenseNo?: string | null
+  yearsExperience?: number | null
+  bio?: string | null
+  languages?: Prisma.UserCreatelanguagesInput | string[]
+  isPublic?: boolean
   role?: $Enums.UserRole
   isActive?: boolean
   dateOfBirth?: Date | string | null
@@ -2135,6 +2555,13 @@ export type UserUncheckedCreateWithoutPatientDentalRecordsInput = {
   email?: string | null
   phone?: string | null
   avatar?: string | null
+  credentials?: string | null
+  specialty?: string | null
+  licenseNo?: string | null
+  yearsExperience?: number | null
+  bio?: string | null
+  languages?: Prisma.UserCreatelanguagesInput | string[]
+  isPublic?: boolean
   role?: $Enums.UserRole
   isActive?: boolean
   dateOfBirth?: Date | string | null
@@ -2176,6 +2603,13 @@ export type UserCreateWithoutUploadedDentalRecordsInput = {
   email?: string | null
   phone?: string | null
   avatar?: string | null
+  credentials?: string | null
+  specialty?: string | null
+  licenseNo?: string | null
+  yearsExperience?: number | null
+  bio?: string | null
+  languages?: Prisma.UserCreatelanguagesInput | string[]
+  isPublic?: boolean
   role?: $Enums.UserRole
   isActive?: boolean
   dateOfBirth?: Date | string | null
@@ -2212,6 +2646,13 @@ export type UserUncheckedCreateWithoutUploadedDentalRecordsInput = {
   email?: string | null
   phone?: string | null
   avatar?: string | null
+  credentials?: string | null
+  specialty?: string | null
+  licenseNo?: string | null
+  yearsExperience?: number | null
+  bio?: string | null
+  languages?: Prisma.UserCreatelanguagesInput | string[]
+  isPublic?: boolean
   role?: $Enums.UserRole
   isActive?: boolean
   dateOfBirth?: Date | string | null
@@ -2264,6 +2705,13 @@ export type UserUpdateWithoutPatientDentalRecordsInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credentials?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licenseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearsExperience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  languages?: Prisma.UserUpdatelanguagesInput | string[]
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2300,6 +2748,13 @@ export type UserUncheckedUpdateWithoutPatientDentalRecordsInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credentials?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licenseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearsExperience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  languages?: Prisma.UserUpdatelanguagesInput | string[]
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2347,6 +2802,13 @@ export type UserUpdateWithoutUploadedDentalRecordsInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credentials?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licenseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearsExperience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  languages?: Prisma.UserUpdatelanguagesInput | string[]
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2383,6 +2845,13 @@ export type UserUncheckedUpdateWithoutUploadedDentalRecordsInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credentials?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licenseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearsExperience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  languages?: Prisma.UserUpdatelanguagesInput | string[]
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2419,6 +2888,13 @@ export type UserCreateWithoutPatientToothConditionsInput = {
   email?: string | null
   phone?: string | null
   avatar?: string | null
+  credentials?: string | null
+  specialty?: string | null
+  licenseNo?: string | null
+  yearsExperience?: number | null
+  bio?: string | null
+  languages?: Prisma.UserCreatelanguagesInput | string[]
+  isPublic?: boolean
   role?: $Enums.UserRole
   isActive?: boolean
   dateOfBirth?: Date | string | null
@@ -2455,6 +2931,13 @@ export type UserUncheckedCreateWithoutPatientToothConditionsInput = {
   email?: string | null
   phone?: string | null
   avatar?: string | null
+  credentials?: string | null
+  specialty?: string | null
+  licenseNo?: string | null
+  yearsExperience?: number | null
+  bio?: string | null
+  languages?: Prisma.UserCreatelanguagesInput | string[]
+  isPublic?: boolean
   role?: $Enums.UserRole
   isActive?: boolean
   dateOfBirth?: Date | string | null
@@ -2496,6 +2979,13 @@ export type UserCreateWithoutDentistToothConditionsInput = {
   email?: string | null
   phone?: string | null
   avatar?: string | null
+  credentials?: string | null
+  specialty?: string | null
+  licenseNo?: string | null
+  yearsExperience?: number | null
+  bio?: string | null
+  languages?: Prisma.UserCreatelanguagesInput | string[]
+  isPublic?: boolean
   role?: $Enums.UserRole
   isActive?: boolean
   dateOfBirth?: Date | string | null
@@ -2532,6 +3022,13 @@ export type UserUncheckedCreateWithoutDentistToothConditionsInput = {
   email?: string | null
   phone?: string | null
   avatar?: string | null
+  credentials?: string | null
+  specialty?: string | null
+  licenseNo?: string | null
+  yearsExperience?: number | null
+  bio?: string | null
+  languages?: Prisma.UserCreatelanguagesInput | string[]
+  isPublic?: boolean
   role?: $Enums.UserRole
   isActive?: boolean
   dateOfBirth?: Date | string | null
@@ -2584,6 +3081,13 @@ export type UserUpdateWithoutPatientToothConditionsInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credentials?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licenseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearsExperience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  languages?: Prisma.UserUpdatelanguagesInput | string[]
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2620,6 +3124,13 @@ export type UserUncheckedUpdateWithoutPatientToothConditionsInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credentials?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licenseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearsExperience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  languages?: Prisma.UserUpdatelanguagesInput | string[]
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2667,6 +3178,13 @@ export type UserUpdateWithoutDentistToothConditionsInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credentials?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licenseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearsExperience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  languages?: Prisma.UserUpdatelanguagesInput | string[]
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2703,6 +3221,13 @@ export type UserUncheckedUpdateWithoutDentistToothConditionsInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credentials?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licenseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearsExperience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  languages?: Prisma.UserUpdatelanguagesInput | string[]
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2739,6 +3264,13 @@ export type UserCreateWithoutToothConditionHistoryInput = {
   email?: string | null
   phone?: string | null
   avatar?: string | null
+  credentials?: string | null
+  specialty?: string | null
+  licenseNo?: string | null
+  yearsExperience?: number | null
+  bio?: string | null
+  languages?: Prisma.UserCreatelanguagesInput | string[]
+  isPublic?: boolean
   role?: $Enums.UserRole
   isActive?: boolean
   dateOfBirth?: Date | string | null
@@ -2775,6 +3307,13 @@ export type UserUncheckedCreateWithoutToothConditionHistoryInput = {
   email?: string | null
   phone?: string | null
   avatar?: string | null
+  credentials?: string | null
+  specialty?: string | null
+  licenseNo?: string | null
+  yearsExperience?: number | null
+  bio?: string | null
+  languages?: Prisma.UserCreatelanguagesInput | string[]
+  isPublic?: boolean
   role?: $Enums.UserRole
   isActive?: boolean
   dateOfBirth?: Date | string | null
@@ -2827,6 +3366,13 @@ export type UserUpdateWithoutToothConditionHistoryInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credentials?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licenseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearsExperience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  languages?: Prisma.UserUpdatelanguagesInput | string[]
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2863,6 +3409,13 @@ export type UserUncheckedUpdateWithoutToothConditionHistoryInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credentials?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licenseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearsExperience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  languages?: Prisma.UserUpdatelanguagesInput | string[]
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2899,6 +3452,13 @@ export type UserCreateWithoutPatientTreatmentPlansInput = {
   email?: string | null
   phone?: string | null
   avatar?: string | null
+  credentials?: string | null
+  specialty?: string | null
+  licenseNo?: string | null
+  yearsExperience?: number | null
+  bio?: string | null
+  languages?: Prisma.UserCreatelanguagesInput | string[]
+  isPublic?: boolean
   role?: $Enums.UserRole
   isActive?: boolean
   dateOfBirth?: Date | string | null
@@ -2935,6 +3495,13 @@ export type UserUncheckedCreateWithoutPatientTreatmentPlansInput = {
   email?: string | null
   phone?: string | null
   avatar?: string | null
+  credentials?: string | null
+  specialty?: string | null
+  licenseNo?: string | null
+  yearsExperience?: number | null
+  bio?: string | null
+  languages?: Prisma.UserCreatelanguagesInput | string[]
+  isPublic?: boolean
   role?: $Enums.UserRole
   isActive?: boolean
   dateOfBirth?: Date | string | null
@@ -2976,6 +3543,13 @@ export type UserCreateWithoutDentistTreatmentPlansInput = {
   email?: string | null
   phone?: string | null
   avatar?: string | null
+  credentials?: string | null
+  specialty?: string | null
+  licenseNo?: string | null
+  yearsExperience?: number | null
+  bio?: string | null
+  languages?: Prisma.UserCreatelanguagesInput | string[]
+  isPublic?: boolean
   role?: $Enums.UserRole
   isActive?: boolean
   dateOfBirth?: Date | string | null
@@ -3012,6 +3586,13 @@ export type UserUncheckedCreateWithoutDentistTreatmentPlansInput = {
   email?: string | null
   phone?: string | null
   avatar?: string | null
+  credentials?: string | null
+  specialty?: string | null
+  licenseNo?: string | null
+  yearsExperience?: number | null
+  bio?: string | null
+  languages?: Prisma.UserCreatelanguagesInput | string[]
+  isPublic?: boolean
   role?: $Enums.UserRole
   isActive?: boolean
   dateOfBirth?: Date | string | null
@@ -3064,6 +3645,13 @@ export type UserUpdateWithoutPatientTreatmentPlansInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credentials?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licenseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearsExperience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  languages?: Prisma.UserUpdatelanguagesInput | string[]
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3100,6 +3688,13 @@ export type UserUncheckedUpdateWithoutPatientTreatmentPlansInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credentials?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licenseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearsExperience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  languages?: Prisma.UserUpdatelanguagesInput | string[]
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3147,6 +3742,13 @@ export type UserUpdateWithoutDentistTreatmentPlansInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credentials?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licenseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearsExperience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  languages?: Prisma.UserUpdatelanguagesInput | string[]
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3183,6 +3785,13 @@ export type UserUncheckedUpdateWithoutDentistTreatmentPlansInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credentials?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licenseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearsExperience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  languages?: Prisma.UserUpdatelanguagesInput | string[]
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3358,6 +3967,13 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   email?: boolean
   phone?: boolean
   avatar?: boolean
+  credentials?: boolean
+  specialty?: boolean
+  licenseNo?: boolean
+  yearsExperience?: boolean
+  bio?: boolean
+  languages?: boolean
+  isPublic?: boolean
   role?: boolean
   isActive?: boolean
   dateOfBirth?: boolean
@@ -3396,6 +4012,13 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   email?: boolean
   phone?: boolean
   avatar?: boolean
+  credentials?: boolean
+  specialty?: boolean
+  licenseNo?: boolean
+  yearsExperience?: boolean
+  bio?: boolean
+  languages?: boolean
+  isPublic?: boolean
   role?: boolean
   isActive?: boolean
   dateOfBirth?: boolean
@@ -3419,6 +4042,13 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   email?: boolean
   phone?: boolean
   avatar?: boolean
+  credentials?: boolean
+  specialty?: boolean
+  licenseNo?: boolean
+  yearsExperience?: boolean
+  bio?: boolean
+  languages?: boolean
+  isPublic?: boolean
   role?: boolean
   isActive?: boolean
   dateOfBirth?: boolean
@@ -3442,6 +4072,13 @@ export type UserSelectScalar = {
   email?: boolean
   phone?: boolean
   avatar?: boolean
+  credentials?: boolean
+  specialty?: boolean
+  licenseNo?: boolean
+  yearsExperience?: boolean
+  bio?: boolean
+  languages?: boolean
+  isPublic?: boolean
   role?: boolean
   isActive?: boolean
   dateOfBirth?: boolean
@@ -3459,7 +4096,7 @@ export type UserSelectScalar = {
   updatedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "phone" | "avatar" | "role" | "isActive" | "dateOfBirth" | "gender" | "bloodGroup" | "address" | "emergencyContactName" | "emergencyContactPhone" | "insuranceProvider" | "insurancePolicyId" | "reminderSms" | "reminderWhatsapp" | "reminderEmail" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "phone" | "avatar" | "credentials" | "specialty" | "licenseNo" | "yearsExperience" | "bio" | "languages" | "isPublic" | "role" | "isActive" | "dateOfBirth" | "gender" | "bloodGroup" | "address" | "emergencyContactName" | "emergencyContactPhone" | "insuranceProvider" | "insurancePolicyId" | "reminderSms" | "reminderWhatsapp" | "reminderEmail" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   patientAppointments?: boolean | Prisma.User$patientAppointmentsArgs<ExtArgs>
   dentistAppointments?: boolean | Prisma.User$dentistAppointmentsArgs<ExtArgs>
@@ -3504,6 +4141,13 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     email: string | null
     phone: string | null
     avatar: string | null
+    credentials: string | null
+    specialty: string | null
+    licenseNo: string | null
+    yearsExperience: number | null
+    bio: string | null
+    languages: string[]
+    isPublic: boolean
     role: $Enums.UserRole
     isActive: boolean
     dateOfBirth: Date | null
@@ -3961,6 +4605,13 @@ export interface UserFieldRefs {
   readonly email: Prisma.FieldRef<"User", 'String'>
   readonly phone: Prisma.FieldRef<"User", 'String'>
   readonly avatar: Prisma.FieldRef<"User", 'String'>
+  readonly credentials: Prisma.FieldRef<"User", 'String'>
+  readonly specialty: Prisma.FieldRef<"User", 'String'>
+  readonly licenseNo: Prisma.FieldRef<"User", 'String'>
+  readonly yearsExperience: Prisma.FieldRef<"User", 'Int'>
+  readonly bio: Prisma.FieldRef<"User", 'String'>
+  readonly languages: Prisma.FieldRef<"User", 'String[]'>
+  readonly isPublic: Prisma.FieldRef<"User", 'Boolean'>
   readonly role: Prisma.FieldRef<"User", 'UserRole'>
   readonly isActive: Prisma.FieldRef<"User", 'Boolean'>
   readonly dateOfBirth: Prisma.FieldRef<"User", 'DateTime'>

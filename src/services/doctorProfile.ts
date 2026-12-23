@@ -35,6 +35,16 @@ const doctorProfileSelect = {
     dateOfBirth: true,
     gender: true,
     address: true,
+
+    // Professional Profile
+    credentials: true,
+    specialty: true,
+    licenseNo: true,
+    yearsExperience: true,
+    bio: true,
+    languages: true,
+    isPublic: true,
+
     createdAt: true,
     updatedAt: true,
 };
@@ -95,6 +105,12 @@ router.patch("/profile", async (req: Request, res: Response) => {
             dateOfBirth,
             gender,
             address,
+            credentials,
+            specialty,
+            licenseNo,
+            yearsExperience,
+            bio,
+            languages,
         } = req.body;
 
         const validGenders = [
@@ -125,6 +141,47 @@ router.patch("/profile", async (req: Request, res: Response) => {
             }
         }
 
+        // Validate professional profile fields
+        if (
+            yearsExperience !== undefined &&
+            yearsExperience !== null &&
+            (!Number.isInteger(yearsExperience) || yearsExperience < 0)
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "Years of experience must be a non-negative integer.",
+            });
+        }
+
+        if (
+            languages !== undefined &&
+            (
+                !Array.isArray(languages) ||
+                !languages.every((language) => typeof language === "string")
+            )
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "Languages must be an array of strings.",
+            });
+        }
+
+        const professionalStringFields = {
+            credentials,
+            specialty,
+            licenseNo,
+            bio,
+        };
+
+        for (const [field, value] of Object.entries(professionalStringFields)) {
+            if (value !== undefined && value !== null && typeof value !== "string") {
+                return res.status(400).json({
+                    success: false,
+                    message: `Invalid ${field} value.`,
+                });
+            }
+        }
+
         const updateData: Record<string, unknown> = {};
 
         const fields = {
@@ -137,6 +194,14 @@ router.patch("/profile", async (req: Request, res: Response) => {
                     : undefined,
             gender,
             address,
+
+            // Professional Profile
+            credentials,
+            specialty,
+            licenseNo,
+            yearsExperience,
+            bio,
+            languages,
         };
 
         Object.entries(fields).forEach(([key, value]) => {

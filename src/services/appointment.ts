@@ -859,6 +859,7 @@ router.get("/availability", async (req: Request, res: Response) => {
                     dentistId,
                     branchId,
                     appointmentDate: {
+                        gte: dayStart,
                         lt: dayEnd,
                     },
                     status: {
@@ -890,10 +891,36 @@ router.get("/availability", async (req: Request, res: Response) => {
             return true;
         });
 
+        console.log("========== BOOKING AVAILABILITY DEBUG ==========");
+        console.log("Date:", date);
+        console.log("Day of Week:", dayOfWeek);
+        console.log("Current Time:", now.toISOString());
+
+        console.log(
+            "Schedules:",
+            schedules.map((s) => ({
+                startMinute: s.startMinute,
+                endMinute: s.endMinute,
+                isActive: s.isActive,
+                breaks: s.breaks.map((b) => ({
+                    startMinute: b.startMinute,
+                    endMinute: b.endMinute,
+                })),
+            }))
+        );
+
+        console.log("Active Chairs:", chairs);
+        console.log("Dentist Leaves:", leaves);
+        console.log("Appointments:", validAppointments);
+        console.log("Required Duration:", totalDuration);
+
         const slots: {
             startTime: string;
             endTime: string;
-            availableChairs: number;
+            availableChairs: {
+                id: string;
+                name: string;
+            }[];
         }[] = [];
 
         if (chairs.length > 0) {
@@ -992,9 +1019,14 @@ router.get("/availability", async (req: Request, res: Response) => {
                             .map((appointment) => appointment.chairId)
                     );
 
-                    const availableChairs = chairs.length - busyChairIds.size;
+                    const availableChairs = chairs
+                        .filter((chair) => !busyChairIds.has(chair.id))
+                        .map((chair) => ({
+                            id: chair.id,
+                            name: chair.name,
+                        }));
 
-                    if (availableChairs <= 0) continue;
+                    if (availableChairs.length === 0) continue;
 
                     slots.push({
                         startTime: slotStart.toISOString(),
@@ -1004,6 +1036,10 @@ router.get("/availability", async (req: Request, res: Response) => {
                 }
             }
         }
+
+        console.log("Generated Slots:", slots.length);
+        console.log("Generated Slot Details:", slots);
+        console.log("===============================================");
 
         const groupedSlots = {
             morning: slots.filter(
@@ -1129,5 +1165,691 @@ router.get("/doctors", async (req: Request, res: Response) => {
         });
     }
 });
+
+
+const CALENDAR_ROLES = ["ClinicAdmin", "Receptionist"];
+
+const canManageCalendar = (res: Response) => {
+    if (!CALENDAR_ROLES.includes(res.locals.userRole)) {
+        res.status(403).json({
+            success: false,
+            message: "You are not authorized to manage the clinic calendar.",
+        });
+        return false;
+    }
+    return true;
+};
+
+// ============================================
+// ADMIN CALENDAR - CHAIR MANAGEMENT
+// ============================================
+
+// GET /appointments/chairs?branchId=...
+router.get("/chairs", authenticate, async (req: Request, res: Response) => {
+    try {
+        if (!canManageCalendar(res)) return;
+
+        const branchId = req.query.branchId;
+
+        if (typeof branchId !== "string" || !branchId.trim()) {
+            return res.status(400).json({
+                success: false,
+                message: "Branch ID is required.",
+            });
+        }
+
+        const chairs = await prisma.clinicChair.findMany({
+            where: { branchId },
+            orderBy: { name: "asc" },
+        });
+
+        return res.status(200).json({
+            success: true,
+            data: chairs,
+        });
+    } catch (error) {
+        console.error("GET CHAIRS ERROR:", error);
+        return res.status(500).json({
+            success: false,
+            message: "Failed to fetch chairs.",
+        });
+    }
+});
+
+// POST /appointments/chairs
+router.post("/chairs", authenticate, async (req: Request, res: Response) => {
+    try {
+        if (!canManageCalendar(res)) return;
+
+        const { branchId, name, code } = req.body;
+
+        if (
+            typeof branchId !== "string" ||
+            !branchId.trim() ||
+            typeof name !== "string" ||
+            !name.trim() ||
+            typeof code !== "string" ||
+            !code.trim()
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "Branch, chair name and code are required.",
+            });
+        }
+
+        const branch = await prisma.branch.findFirst({
+            where: { id: branchId, isActive: true },
+        });
+
+        if (!branch) {
+            return res.status(404).json({
+                success: false,
+                message: "Active branch not found.",
+            });
+        }
+
+        const normalizedCode = code.trim().toUpperCase();
+
+        const chair = await prisma.clinicChair.create({
+            data: {
+                branchId,
+                name: name.trim(),
+                code: normalizedCode,
+            },
+        });
+
+        return res.status(201).json({
+            success: true,
+            message: "Chair created successfully.",
+            data: chair,
+        });
+    } catch (error) {
+        if (
+            error &&
+            typeof error === "object" &&
+            "code" in error &&
+            error.code === "P2002"
+        ) {
+            return res.status(409).json({
+                success: false,
+                message: "This chair code already exists in the branch.",
+            });
+        }
+
+        console.error("CREATE CHAIR ERROR:", error);
+        return res.status(500).json({
+            success: false,
+            message: "Failed to create chair.",
+        });
+    }
+});
+
+// PATCH /appointments/chairs/:id
+router.patch(
+    "/chairs/:id",
+    authenticate,
+    async (req: Request, res: Response) => {
+        try {
+            if (!canManageCalendar(res)) return;
+
+            const id = req.params.id;
+
+            if (typeof id !== "string") {
+                return res.status(400).json({
+                    success: false,
+                    message: "Invalid chair ID.",
+                });
+            }
+            const { name, code, isActive } = req.body;
+
+            if (
+                (name !== undefined &&
+                    (typeof name !== "string" || !name.trim())) ||
+                (code !== undefined &&
+                    (typeof code !== "string" || !code.trim())) ||
+                (isActive !== undefined && typeof isActive !== "boolean")
+            ) {
+                return res.status(400).json({
+                    success: false,
+                    message: "Invalid chair update data.",
+                });
+            }
+
+            if (
+                name === undefined &&
+                code === undefined &&
+                isActive === undefined
+            ) {
+                return res.status(400).json({
+                    success: false,
+                    message: "No update data provided.",
+                });
+            }
+
+            const existing = await prisma.clinicChair.findUnique({
+                where: { id },
+            });
+
+            if (!existing) {
+                return res.status(404).json({
+                    success: false,
+                    message: "Chair not found.",
+                });
+            }
+
+            const chair = await prisma.clinicChair.update({
+                where: { id },
+                data: {
+                    ...(name !== undefined && { name: name.trim() }),
+                    ...(code !== undefined && {
+                        code: code.trim().toUpperCase(),
+                    }),
+                    ...(isActive !== undefined && { isActive }),
+                },
+            });
+
+            return res.status(200).json({
+                success: true,
+                message: "Chair updated successfully.",
+                data: chair,
+            });
+        } catch (error) {
+            if (
+                error &&
+                typeof error === "object" &&
+                "code" in error &&
+                error.code === "P2002"
+            ) {
+                return res.status(409).json({
+                    success: false,
+                    message: "This chair code already exists in the branch.",
+                });
+            }
+
+            console.error("UPDATE CHAIR ERROR:", error);
+            return res.status(500).json({
+                success: false,
+                message: "Failed to update chair.",
+            });
+        }
+    }
+);
+
+// GET /appointments/calendar/schedule?branchId=...&date=YYYY-MM-DD
+router.get(
+    "/calendar/schedule",
+    authenticate,
+    async (req: Request, res: Response) => {
+        try {
+            if (!canManageCalendar(res)) return;
+
+            const { branchId, date } = req.query;
+
+            if (
+                typeof branchId !== "string" ||
+                !branchId.trim() ||
+                typeof date !== "string" ||
+                !isValidDateString(date)
+            ) {
+                return res.status(400).json({
+                    success: false,
+                    message: "Branch and valid date are required.",
+                });
+            }
+
+            const branch = await prisma.branch.findFirst({
+                where: { id: branchId, isActive: true },
+                select: {
+                    id: true,
+                    name: true,
+                    timezone: true,
+                },
+            });
+
+            if (!branch) {
+                return res.status(404).json({
+                    success: false,
+                    message: "Active branch not found.",
+                });
+            }
+
+            const dayOfWeek = new Date(
+                `${date}T00:00:00Z`
+            ).getUTCDay();
+
+            const { start, end } = getClinicDayRange(date);
+
+            const [assignments, chairs] = await Promise.all([
+                prisma.dentistBranch.findMany({
+                    where: {
+                        branchId,
+                        dentist: {
+                            role: "Dentist",
+                            isActive: true,
+                        },
+                    },
+                    select: {
+                        dentist: {
+                            select: {
+                                id: true,
+                                name: true,
+                                avatar: true,
+                            },
+                        },
+                    },
+                }),
+
+                prisma.clinicChair.findMany({
+                    where: {
+                        branchId,
+                        isActive: true,
+                    },
+                    select: {
+                        id: true,
+                        name: true,
+                        code: true,
+                        isActive: true,
+                    },
+                    orderBy: { name: "asc" },
+                }),
+            ]);
+
+            const dentistIds = assignments.map(
+                (item) => item.dentist.id
+            );
+
+            const [schedules, leaves] = await Promise.all([
+                prisma.dentistSchedule.findMany({
+                    where: {
+                        branchId,
+                        dentistId: { in: dentistIds },
+                        dayOfWeek,
+                        isActive: true,
+                    },
+                    include: {
+                        breaks: true,
+                    },
+                    orderBy: {
+                        startMinute: "asc",
+                    },
+                }),
+
+                prisma.dentistLeave.findMany({
+                    where: {
+                        dentistId: { in: dentistIds },
+                        startAt: { lt: end },
+                        endAt: { gt: start },
+                    },
+                    select: {
+                        dentistId: true,
+                        startAt: true,
+                        endAt: true,
+                    },
+                }),
+            ]);
+
+            const doctors = assignments.map(({ dentist }) => {
+                const doctorSchedules = schedules
+                    .filter((item) => item.dentistId === dentist.id)
+                    .map((item) => ({
+                        id: item.id,
+                        startMinute: item.startMinute,
+                        endMinute: item.endMinute,
+                        breaks: item.breaks.map((breakItem) => ({
+                            id: breakItem.id,
+                            startMinute: breakItem.startMinute,
+                            endMinute: breakItem.endMinute,
+                        })),
+                    }));
+
+                const doctorLeaves = leaves
+                    .filter((leave) => leave.dentistId === dentist.id)
+                    .map((leave) => ({
+                        startAt: leave.startAt,
+                        endAt: leave.endAt,
+                    }));
+
+                return {
+                    ...dentist,
+                    schedules: doctorSchedules,
+                    leaves: doctorLeaves,
+                };
+            });
+
+            const workingSchedules = schedules.filter(
+                (schedule) =>
+                    !leaves.some(
+                        (leave) =>
+                            leave.dentistId === schedule.dentistId &&
+                            leave.startAt < end &&
+                            leave.endAt > start
+                    )
+            );
+
+            const startMinute =
+                workingSchedules.length > 0
+                    ? Math.min(
+                        ...workingSchedules.map((item) => item.startMinute)
+                    )
+                    : null;
+
+            const endMinute =
+                workingSchedules.length > 0
+                    ? Math.max(
+                        ...workingSchedules.map((item) => item.endMinute)
+                    )
+                    : null;
+
+            return res.status(200).json({
+                success: true,
+                data: {
+                    date,
+                    branch,
+                    dayOfWeek,
+                    startMinute,
+                    endMinute,
+                    doctors,
+                    chairs,
+                },
+            });
+        } catch (error) {
+            console.error("GET CALENDAR SCHEDULE ERROR:", error);
+
+            return res.status(500).json({
+                success: false,
+                message: "Failed to fetch calendar schedule.",
+            });
+        }
+    }
+);
+
+// ============================================
+// ADMIN CALENDAR - APPOINTMENTS
+// ============================================
+
+// GET /appointments/calendar?from=YYYY-MM-DD&to=YYYY-MM-DD
+// Optional: branchId, dentistId, chairId, status
+router.get(
+    "/calendar",
+    authenticate,
+    async (req: Request, res: Response) => {
+        try {
+            if (!canManageCalendar(res)) return;
+
+            const { from, to, branchId, dentistId, chairId, status } =
+                req.query;
+
+            if (
+                typeof from !== "string" ||
+                typeof to !== "string" ||
+                !isValidDateString(from) ||
+                !isValidDateString(to)
+            ) {
+                return res.status(400).json({
+                    success: false,
+                    message: "Valid from and to dates are required.",
+                });
+            }
+
+            const { start } = getClinicDayRange(from);
+            const { end } = getClinicDayRange(to);
+
+            if (start >= end) {
+                return res.status(400).json({
+                    success: false,
+                    message: "Invalid calendar date range.",
+                });
+            }
+
+            const appointments = await prisma.appointment.findMany({
+                where: {
+                    appointmentDate: {
+                        gte: start,
+                        lt: end,
+                    },
+                    ...(typeof branchId === "string" && { branchId }),
+                    ...(typeof dentistId === "string" && { dentistId }),
+                    ...(typeof chairId === "string" && { chairId }),
+                    ...(typeof status === "string" && {
+                        status: status as never,
+                    }),
+                },
+                include: {
+                    patient: {
+                        select: {
+                            id: true,
+                            name: true,
+                            email: true,
+                            phone: true,
+                            avatar: true,
+                        },
+                    },
+                    dentist: {
+                        select: {
+                            id: true,
+                            name: true,
+                            avatar: true,
+                        },
+                    },
+                    branch: {
+                        select: {
+                            id: true,
+                            name: true,
+                        },
+                    },
+                    chair: {
+                        select: {
+                            id: true,
+                            name: true,
+                            code: true,
+                        },
+                    },
+                    service: {
+                        select: {
+                            id: true,
+                            name: true,
+                            durationMins: true,
+                        },
+                    },
+                    appointmentServices: true,
+                },
+                orderBy: {
+                    appointmentDate: "asc",
+                },
+            });
+
+            return res.status(200).json({
+                success: true,
+                data: appointments,
+            });
+        } catch (error) {
+            console.error("GET CALENDAR APPOINTMENTS ERROR:", error);
+            return res.status(500).json({
+                success: false,
+                message: "Failed to fetch calendar appointments.",
+            });
+        }
+    }
+);
+
+// GET /appointments/calendar/waiting-room?date=YYYY-MM-DD
+router.get(
+    "/calendar/waiting-room",
+    authenticate,
+    async (req: Request, res: Response) => {
+        try {
+            if (!canManageCalendar(res)) return;
+
+            const date = req.query.date;
+
+            if (
+                typeof date !== "string" ||
+                !isValidDateString(date)
+            ) {
+                return res.status(400).json({
+                    success: false,
+                    message: "A valid date is required.",
+                });
+            }
+
+            const { start, end } = getClinicDayRange(date);
+
+            const appointments = await prisma.appointment.findMany({
+                where: {
+                    appointmentDate: {
+                        gte: start,
+                        lt: end,
+                    },
+                    status: "CheckedIn",
+                },
+                include: {
+                    patient: {
+                        select: {
+                            id: true,
+                            name: true,
+                            phone: true,
+                        },
+                    },
+                    dentist: {
+                        select: {
+                            id: true,
+                            name: true,
+                        },
+                    },
+                    chair: {
+                        select: {
+                            id: true,
+                            name: true,
+                            code: true,
+                        },
+                    },
+                    service: {
+                        select: {
+                            id: true,
+                            name: true,
+                        },
+                    },
+                },
+                orderBy: {
+                    updatedAt: "asc",
+                },
+            });
+
+            return res.status(200).json({
+                success: true,
+                data: appointments.map((appointment) => ({
+                    ...appointment,
+                    patientName:
+                        appointment.patient?.name ||
+                        appointment.guestName ||
+                        "Guest Patient",
+                    patientPhone:
+                        appointment.patient?.phone ||
+                        appointment.guestPhone,
+                    checkedInAt: appointment.updatedAt,
+                    waitingMinutes: Math.max(
+                        0,
+                        Math.floor(
+                            (Date.now() -
+                                appointment.updatedAt.getTime()) /
+                            60_000
+                        )
+                    ),
+                })),
+            });
+        } catch (error) {
+            console.error("GET WAITING ROOM ERROR:", error);
+            return res.status(500).json({
+                success: false,
+                message: "Failed to fetch waiting room.",
+            });
+        }
+    }
+);
+
+// PATCH /appointments/calendar/:id/status
+router.patch(
+    "/calendar/:id/status",
+    authenticate,
+    async (req: Request, res: Response) => {
+        try {
+            if (!canManageCalendar(res)) return;
+
+            const id = req.params.id;
+            const { status } = req.body;
+
+            if (typeof id !== "string" || !id.trim()) {
+                return res.status(400).json({
+                    success: false,
+                    message: "Invalid appointment ID.",
+                });
+            }
+
+            const allowedStatuses = [
+                "CheckedIn",
+                "InProgress",
+                "Completed",
+                "Cancelled",
+            ];
+
+            if (!allowedStatuses.includes(status)) {
+                return res.status(400).json({
+                    success: false,
+                    message: "Invalid appointment status.",
+                });
+            }
+
+            const appointment = await prisma.appointment.findUnique({
+                where: { id },
+            });
+
+            if (!appointment) {
+                return res.status(404).json({
+                    success: false,
+                    message: "Appointment not found.",
+                });
+            }
+
+            const allowedTransitions: Record<string, string[]> = {
+                Pending: ["CheckedIn", "Cancelled"],
+                Confirmed: ["CheckedIn", "Cancelled"],
+                CheckedIn: ["InProgress", "Cancelled"],
+                InProgress: ["Completed"],
+            };
+
+            if (
+                !allowedTransitions[appointment.status]?.includes(status)
+            ) {
+                return res.status(409).json({
+                    success: false,
+                    message: `Cannot change appointment from ${appointment.status} to ${status}.`,
+                });
+            }
+
+            const updated = await prisma.appointment.update({
+                where: { id },
+                data: {
+                    status,
+                    ...(status === "Cancelled" && {
+                        lockExpiresAt: null,
+                    }),
+                },
+            });
+
+            return res.status(200).json({
+                success: true,
+                message: "Appointment status updated successfully.",
+                data: updated,
+            });
+        } catch (error) {
+            console.error("UPDATE APPOINTMENT STATUS ERROR:", error);
+            return res.status(500).json({
+                success: false,
+                message: "Failed to update appointment status.",
+            });
+        }
+    }
+);
+
 
 export default router;

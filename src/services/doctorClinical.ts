@@ -107,6 +107,92 @@ async function verifyDentistPatientAccess(
     return { allowed: true as const, patient };
 }
 
+
+router.get("/patients", async (req, res) => {
+    try {
+        const dentistId = getDentistId(res);
+
+        if (!dentistId) {
+            return res.status(403).json({
+                message: "Dentist access required.",
+            });
+        }
+
+        const page = Math.max(1, Number(req.query.page) || 1);
+        const limit = Math.min(10, Math.max(1, Number(req.query.limit) || 10));
+        const search = String(req.query.search || "").trim();
+
+        const where = {
+            role: "Patient" as const,
+
+            // Only patients who have at least one appointment.
+            // Includes every appointment status.
+            patientAppointments: {
+                some: {},
+            },
+
+            ...(search
+                ? {
+                    OR: [
+                        { name: { contains: search, mode: "insensitive" as const } },
+                        { email: { contains: search, mode: "insensitive" as const } },
+                        { phone: { contains: search, mode: "insensitive" as const } },
+                    ],
+                }
+                : {}),
+        };
+
+        const [patients, totalPatients] = await prisma.$transaction([
+            prisma.user.findMany({
+                where,
+                skip: (page - 1) * limit,
+                take: limit,
+                orderBy: { createdAt: "desc" },
+                select: {
+                    id: true,
+                    name: true,
+                    email: true,
+                    phone: true,
+                    patientAppointments: {
+                        orderBy: { appointmentDate: "desc" },
+                        take: 1,
+                        select: {
+                            appointmentDate: true,
+                            status: true,
+                        },
+                    },
+                },
+            }),
+
+            prisma.user.count({ where }),
+        ]);
+
+        return res.json({
+            patients: patients.map((patient) => ({
+                id: patient.id,
+                name: patient.name,
+                email: patient.email,
+                phone: patient.phone,
+                lastVisit:
+                    patient.patientAppointments[0]?.appointmentDate ?? null,
+                latestAppointmentStatus:
+                    patient.patientAppointments[0]?.status ?? "No appointment",
+            })),
+            pagination: {
+                page,
+                totalPages: Math.ceil(totalPatients / limit),
+                totalPatients,
+            },
+        });
+    } catch (error) {
+        console.error("Get appointment patients error:", error);
+
+        return res.status(500).json({
+            message: "Failed to load patients.",
+        });
+    }
+});
+
 // ============================================================================
 // GET /api/doctor/clinical/patients/:patientId
 // ============================================================================

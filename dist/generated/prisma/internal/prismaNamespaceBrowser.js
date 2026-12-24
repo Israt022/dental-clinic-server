@@ -48,7 +48,7 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.JsonNullValueFilter = exports.NullsOrder = exports.QueryMode = exports.NullableJsonNullValueInput = exports.JsonNullValueInput = exports.SortOrder = exports.PaymentTransactionScalarFieldEnum = exports.TreatmentPlanItemScalarFieldEnum = exports.TreatmentPlanScalarFieldEnum = exports.ToothConditionHistoryScalarFieldEnum = exports.ToothConditionScalarFieldEnum = exports.DentalRecordScalarFieldEnum = exports.DentalServiceScalarFieldEnum = exports.FaqItemScalarFieldEnum = exports.HeroBannerScalarFieldEnum = exports.BlogPostScalarFieldEnum = exports.AuditLogScalarFieldEnum = exports.PhoneOtpSessionScalarFieldEnum = exports.OtpVerificationScalarFieldEnum = exports.ClinicChairScalarFieldEnum = exports.DentistLeaveScalarFieldEnum = exports.DentistScheduleBreakScalarFieldEnum = exports.DentistScheduleScalarFieldEnum = exports.DentistBranchScalarFieldEnum = exports.BranchScalarFieldEnum = exports.AppointmentServiceScalarFieldEnum = exports.AppointmentScalarFieldEnum = exports.MedicalIntakeScalarFieldEnum = exports.UserScalarFieldEnum = exports.TransactionIsolationLevel = exports.ModelName = exports.AnyNull = exports.JsonNull = exports.DbNull = exports.NullTypes = exports.Decimal = void 0;
+exports.JsonNullValueFilter = exports.NullsOrder = exports.QueryMode = exports.NullableJsonNullValueInput = exports.JsonNullValueInput = exports.SortOrder = exports.ClinicalNoteScalarFieldEnum = exports.PaymentTransactionScalarFieldEnum = exports.TreatmentPlanItemScalarFieldEnum = exports.TreatmentPlanScalarFieldEnum = exports.ToothConditionHistoryScalarFieldEnum = exports.ToothConditionScalarFieldEnum = exports.DentalRecordScalarFieldEnum = exports.DentalServiceScalarFieldEnum = exports.FaqItemScalarFieldEnum = exports.HeroBannerScalarFieldEnum = exports.BlogPostScalarFieldEnum = exports.AuditLogScalarFieldEnum = exports.PhoneOtpSessionScalarFieldEnum = exports.OtpVerificationScalarFieldEnum = exports.ClinicChairScalarFieldEnum = exports.DentistLeaveScalarFieldEnum = exports.DentistScheduleBreakScalarFieldEnum = exports.DentistScheduleScalarFieldEnum = exports.DentistBranchScalarFieldEnum = exports.BranchScalarFieldEnum = exports.AppointmentServiceScalarFieldEnum = exports.AppointmentScalarFieldEnum = exports.MedicalIntakeScalarFieldEnum = exports.UserScalarFieldEnum = exports.TransactionIsolationLevel = exports.ModelName = exports.AnyNull = exports.JsonNull = exports.DbNull = exports.NullTypes = exports.Decimal = void 0;
 const runtime = __importStar(require("@prisma/client/runtime/index-browser"));
 exports.Decimal = runtime.Decimal;
 exports.NullTypes = {
@@ -97,7 +97,8 @@ exports.ModelName = {
     ToothConditionHistory: 'ToothConditionHistory',
     TreatmentPlan: 'TreatmentPlan',
     TreatmentPlanItem: 'TreatmentPlanItem',
-    PaymentTransaction: 'PaymentTransaction'
+    PaymentTransaction: 'PaymentTransaction',
+    ClinicalNote: 'ClinicalNote'
 };
 /*
  * Enums
@@ -358,6 +359,7 @@ exports.ToothConditionScalarFieldEnum = {
     dentistId: 'dentistId',
     toothNumber: 'toothNumber',
     condition: 'condition',
+    surface: 'surface',
     treatmentDate: 'treatmentDate',
     notes: 'notes',
     materialUsed: 'materialUsed',
@@ -421,6 +423,18 @@ exports.PaymentTransactionScalarFieldEnum = {
     cardIssuer: 'cardIssuer',
     rawPayload: 'rawPayload',
     verifiedAt: 'verifiedAt',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+};
+exports.ClinicalNoteScalarFieldEnum = {
+    id: 'id',
+    patientId: 'patientId',
+    dentistId: 'dentistId',
+    appointmentId: 'appointmentId',
+    subjective: 'subjective',
+    objective: 'objective',
+    assessment: 'assessment',
+    plan: 'plan',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
 };

@@ -419,7 +419,8 @@ export const ModelName = {
   ToothConditionHistory: 'ToothConditionHistory',
   TreatmentPlan: 'TreatmentPlan',
   TreatmentPlanItem: 'TreatmentPlanItem',
-  PaymentTransaction: 'PaymentTransaction'
+  PaymentTransaction: 'PaymentTransaction',
+  ClinicalNote: 'ClinicalNote'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -435,7 +436,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "medicalIntake" | "appointment" | "appointmentService" | "branch" | "dentistBranch" | "dentistSchedule" | "dentistScheduleBreak" | "dentistLeave" | "clinicChair" | "otpVerification" | "phoneOtpSession" | "auditLog" | "blogPost" | "heroBanner" | "faqItem" | "dentalService" | "dentalRecord" | "toothCondition" | "toothConditionHistory" | "treatmentPlan" | "treatmentPlanItem" | "paymentTransaction"
+    modelProps: "user" | "medicalIntake" | "appointment" | "appointmentService" | "branch" | "dentistBranch" | "dentistSchedule" | "dentistScheduleBreak" | "dentistLeave" | "clinicChair" | "otpVerification" | "phoneOtpSession" | "auditLog" | "blogPost" | "heroBanner" | "faqItem" | "dentalService" | "dentalRecord" | "toothCondition" | "toothConditionHistory" | "treatmentPlan" | "treatmentPlanItem" | "paymentTransaction" | "clinicalNote"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2141,6 +2142,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ClinicalNote: {
+      payload: Prisma.$ClinicalNotePayload<ExtArgs>
+      fields: Prisma.ClinicalNoteFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ClinicalNoteFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClinicalNotePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ClinicalNoteFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClinicalNotePayload>
+        }
+        findFirst: {
+          args: Prisma.ClinicalNoteFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClinicalNotePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ClinicalNoteFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClinicalNotePayload>
+        }
+        findMany: {
+          args: Prisma.ClinicalNoteFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClinicalNotePayload>[]
+        }
+        create: {
+          args: Prisma.ClinicalNoteCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClinicalNotePayload>
+        }
+        createMany: {
+          args: Prisma.ClinicalNoteCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ClinicalNoteCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClinicalNotePayload>[]
+        }
+        delete: {
+          args: Prisma.ClinicalNoteDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClinicalNotePayload>
+        }
+        update: {
+          args: Prisma.ClinicalNoteUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClinicalNotePayload>
+        }
+        deleteMany: {
+          args: Prisma.ClinicalNoteDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ClinicalNoteUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ClinicalNoteUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClinicalNotePayload>[]
+        }
+        upsert: {
+          args: Prisma.ClinicalNoteUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClinicalNotePayload>
+        }
+        aggregate: {
+          args: Prisma.ClinicalNoteAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateClinicalNote>
+        }
+        groupBy: {
+          args: Prisma.ClinicalNoteGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ClinicalNoteGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ClinicalNoteCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ClinicalNoteCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -2502,6 +2577,7 @@ export const ToothConditionScalarFieldEnum = {
   dentistId: 'dentistId',
   toothNumber: 'toothNumber',
   condition: 'condition',
+  surface: 'surface',
   treatmentDate: 'treatmentDate',
   notes: 'notes',
   materialUsed: 'materialUsed',
@@ -2586,6 +2662,22 @@ export const PaymentTransactionScalarFieldEnum = {
 } as const
 
 export type PaymentTransactionScalarFieldEnum = (typeof PaymentTransactionScalarFieldEnum)[keyof typeof PaymentTransactionScalarFieldEnum]
+
+
+export const ClinicalNoteScalarFieldEnum = {
+  id: 'id',
+  patientId: 'patientId',
+  dentistId: 'dentistId',
+  appointmentId: 'appointmentId',
+  subjective: 'subjective',
+  objective: 'objective',
+  assessment: 'assessment',
+  plan: 'plan',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ClinicalNoteScalarFieldEnum = (typeof ClinicalNoteScalarFieldEnum)[keyof typeof ClinicalNoteScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -3060,6 +3152,7 @@ export type GlobalOmitConfig = {
   treatmentPlan?: Prisma.TreatmentPlanOmit
   treatmentPlanItem?: Prisma.TreatmentPlanItemOmit
   paymentTransaction?: Prisma.PaymentTransactionOmit
+  clinicalNote?: Prisma.ClinicalNoteOmit
 }
 
 /* Types for Logging */

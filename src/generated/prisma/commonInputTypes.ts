@@ -453,6 +453,13 @@ export type EnumToothConditionStatusFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumToothConditionStatusFilter<$PrismaModel> | $Enums.ToothConditionStatus
 }
 
+export type EnumToothSurfaceNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.ToothSurface | Prisma.EnumToothSurfaceFieldRefInput<$PrismaModel> | null
+  in?: $Enums.ToothSurface[] | Prisma.ListEnumToothSurfaceFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.ToothSurface[] | Prisma.ListEnumToothSurfaceFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumToothSurfaceNullableFilter<$PrismaModel> | $Enums.ToothSurface | null
+}
+
 export type EnumToothConditionStatusWithAggregatesFilter<$PrismaModel = never> = {
   equals?: $Enums.ToothConditionStatus | Prisma.EnumToothConditionStatusFieldRefInput<$PrismaModel>
   in?: $Enums.ToothConditionStatus[] | Prisma.ListEnumToothConditionStatusFieldRefInput<$PrismaModel>
@@ -463,18 +470,21 @@ export type EnumToothConditionStatusWithAggregatesFilter<$PrismaModel = never> =
   _max?: Prisma.NestedEnumToothConditionStatusFilter<$PrismaModel>
 }
 
+export type EnumToothSurfaceNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ToothSurface | Prisma.EnumToothSurfaceFieldRefInput<$PrismaModel> | null
+  in?: $Enums.ToothSurface[] | Prisma.ListEnumToothSurfaceFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.ToothSurface[] | Prisma.ListEnumToothSurfaceFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumToothSurfaceNullableWithAggregatesFilter<$PrismaModel> | $Enums.ToothSurface | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumToothSurfaceNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumToothSurfaceNullableFilter<$PrismaModel>
+}
+
 export type EnumToothConditionStatusNullableFilter<$PrismaModel = never> = {
   equals?: $Enums.ToothConditionStatus | Prisma.EnumToothConditionStatusFieldRefInput<$PrismaModel> | null
   in?: $Enums.ToothConditionStatus[] | Prisma.ListEnumToothConditionStatusFieldRefInput<$PrismaModel> | null
   notIn?: $Enums.ToothConditionStatus[] | Prisma.ListEnumToothConditionStatusFieldRefInput<$PrismaModel> | null
   not?: Prisma.NestedEnumToothConditionStatusNullableFilter<$PrismaModel> | $Enums.ToothConditionStatus | null
-}
-
-export type EnumToothSurfaceNullableFilter<$PrismaModel = never> = {
-  equals?: $Enums.ToothSurface | Prisma.EnumToothSurfaceFieldRefInput<$PrismaModel> | null
-  in?: $Enums.ToothSurface[] | Prisma.ListEnumToothSurfaceFieldRefInput<$PrismaModel> | null
-  notIn?: $Enums.ToothSurface[] | Prisma.ListEnumToothSurfaceFieldRefInput<$PrismaModel> | null
-  not?: Prisma.NestedEnumToothSurfaceNullableFilter<$PrismaModel> | $Enums.ToothSurface | null
 }
 
 export type EnumToothConditionStatusNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -485,16 +495,6 @@ export type EnumToothConditionStatusNullableWithAggregatesFilter<$PrismaModel = 
   _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
   _min?: Prisma.NestedEnumToothConditionStatusNullableFilter<$PrismaModel>
   _max?: Prisma.NestedEnumToothConditionStatusNullableFilter<$PrismaModel>
-}
-
-export type EnumToothSurfaceNullableWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.ToothSurface | Prisma.EnumToothSurfaceFieldRefInput<$PrismaModel> | null
-  in?: $Enums.ToothSurface[] | Prisma.ListEnumToothSurfaceFieldRefInput<$PrismaModel> | null
-  notIn?: $Enums.ToothSurface[] | Prisma.ListEnumToothSurfaceFieldRefInput<$PrismaModel> | null
-  not?: Prisma.NestedEnumToothSurfaceNullableWithAggregatesFilter<$PrismaModel> | $Enums.ToothSurface | null
-  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumToothSurfaceNullableFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumToothSurfaceNullableFilter<$PrismaModel>
 }
 
 export type EnumTreatmentPlanStatusFilter<$PrismaModel = never> = {
@@ -946,6 +946,13 @@ export type NestedEnumToothConditionStatusFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumToothConditionStatusFilter<$PrismaModel> | $Enums.ToothConditionStatus
 }
 
+export type NestedEnumToothSurfaceNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.ToothSurface | Prisma.EnumToothSurfaceFieldRefInput<$PrismaModel> | null
+  in?: $Enums.ToothSurface[] | Prisma.ListEnumToothSurfaceFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.ToothSurface[] | Prisma.ListEnumToothSurfaceFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumToothSurfaceNullableFilter<$PrismaModel> | $Enums.ToothSurface | null
+}
+
 export type NestedEnumToothConditionStatusWithAggregatesFilter<$PrismaModel = never> = {
   equals?: $Enums.ToothConditionStatus | Prisma.EnumToothConditionStatusFieldRefInput<$PrismaModel>
   in?: $Enums.ToothConditionStatus[] | Prisma.ListEnumToothConditionStatusFieldRefInput<$PrismaModel>
@@ -956,18 +963,21 @@ export type NestedEnumToothConditionStatusWithAggregatesFilter<$PrismaModel = ne
   _max?: Prisma.NestedEnumToothConditionStatusFilter<$PrismaModel>
 }
 
+export type NestedEnumToothSurfaceNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ToothSurface | Prisma.EnumToothSurfaceFieldRefInput<$PrismaModel> | null
+  in?: $Enums.ToothSurface[] | Prisma.ListEnumToothSurfaceFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.ToothSurface[] | Prisma.ListEnumToothSurfaceFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumToothSurfaceNullableWithAggregatesFilter<$PrismaModel> | $Enums.ToothSurface | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumToothSurfaceNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumToothSurfaceNullableFilter<$PrismaModel>
+}
+
 export type NestedEnumToothConditionStatusNullableFilter<$PrismaModel = never> = {
   equals?: $Enums.ToothConditionStatus | Prisma.EnumToothConditionStatusFieldRefInput<$PrismaModel> | null
   in?: $Enums.ToothConditionStatus[] | Prisma.ListEnumToothConditionStatusFieldRefInput<$PrismaModel> | null
   notIn?: $Enums.ToothConditionStatus[] | Prisma.ListEnumToothConditionStatusFieldRefInput<$PrismaModel> | null
   not?: Prisma.NestedEnumToothConditionStatusNullableFilter<$PrismaModel> | $Enums.ToothConditionStatus | null
-}
-
-export type NestedEnumToothSurfaceNullableFilter<$PrismaModel = never> = {
-  equals?: $Enums.ToothSurface | Prisma.EnumToothSurfaceFieldRefInput<$PrismaModel> | null
-  in?: $Enums.ToothSurface[] | Prisma.ListEnumToothSurfaceFieldRefInput<$PrismaModel> | null
-  notIn?: $Enums.ToothSurface[] | Prisma.ListEnumToothSurfaceFieldRefInput<$PrismaModel> | null
-  not?: Prisma.NestedEnumToothSurfaceNullableFilter<$PrismaModel> | $Enums.ToothSurface | null
 }
 
 export type NestedEnumToothConditionStatusNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -978,16 +988,6 @@ export type NestedEnumToothConditionStatusNullableWithAggregatesFilter<$PrismaMo
   _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
   _min?: Prisma.NestedEnumToothConditionStatusNullableFilter<$PrismaModel>
   _max?: Prisma.NestedEnumToothConditionStatusNullableFilter<$PrismaModel>
-}
-
-export type NestedEnumToothSurfaceNullableWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.ToothSurface | Prisma.EnumToothSurfaceFieldRefInput<$PrismaModel> | null
-  in?: $Enums.ToothSurface[] | Prisma.ListEnumToothSurfaceFieldRefInput<$PrismaModel> | null
-  notIn?: $Enums.ToothSurface[] | Prisma.ListEnumToothSurfaceFieldRefInput<$PrismaModel> | null
-  not?: Prisma.NestedEnumToothSurfaceNullableWithAggregatesFilter<$PrismaModel> | $Enums.ToothSurface | null
-  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumToothSurfaceNullableFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumToothSurfaceNullableFilter<$PrismaModel>
 }
 
 export type NestedEnumTreatmentPlanStatusFilter<$PrismaModel = never> = {

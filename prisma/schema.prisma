@@ -66,6 +66,9 @@ model User {
   patientTreatmentPlans TreatmentPlan[] @relation("PatientTreatmentPlans")
   dentistTreatmentPlans TreatmentPlan[] @relation("DentistTreatmentPlans")
 
+  patientClinicalNotes ClinicalNote[] @relation("PatientClinicalNotes")
+  dentistClinicalNotes ClinicalNote[] @relation("DentistClinicalNotes")
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -143,6 +146,7 @@ model Appointment {
   paymentTransactions PaymentTransaction[]
 
   clinicalRecords DentalRecord[]
+  clinicalNotes   ClinicalNote[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -556,6 +560,7 @@ model ToothCondition {
 
   toothNumber Int
   condition   ToothConditionStatus
+  surface     ToothSurface?
 
   treatmentDate DateTime?
   notes         String?   @db.Text
@@ -681,4 +686,28 @@ model PaymentTransaction {
 
   @@index([appointmentId, status])
   @@map("payment_transactions")
+}
+
+model ClinicalNote {
+  id            String  @id @default(uuid())
+  patientId     String
+  dentistId     String
+  appointmentId String?
+
+  subjective String @db.Text
+  objective  String @db.Text
+  assessment String @db.Text
+  plan       String @db.Text
+
+  patient     User         @relation("PatientClinicalNotes", fields: [patientId], references: [id], onDelete: Cascade)
+  dentist     User         @relation("DentistClinicalNotes", fields: [dentistId], references: [id], onDelete: Restrict)
+  appointment Appointment? @relation(fields: [appointmentId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([patientId, createdAt])
+  @@index([dentistId])
+  @@index([appointmentId])
+  @@map("clinical_notes")
 }

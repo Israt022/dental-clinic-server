@@ -418,7 +418,8 @@ export const ModelName = {
   ToothCondition: 'ToothCondition',
   ToothConditionHistory: 'ToothConditionHistory',
   TreatmentPlan: 'TreatmentPlan',
-  TreatmentPlanItem: 'TreatmentPlanItem'
+  TreatmentPlanItem: 'TreatmentPlanItem',
+  PaymentTransaction: 'PaymentTransaction'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -434,7 +435,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "medicalIntake" | "appointment" | "appointmentService" | "branch" | "dentistBranch" | "dentistSchedule" | "dentistScheduleBreak" | "dentistLeave" | "clinicChair" | "otpVerification" | "phoneOtpSession" | "auditLog" | "blogPost" | "heroBanner" | "faqItem" | "dentalService" | "dentalRecord" | "toothCondition" | "toothConditionHistory" | "treatmentPlan" | "treatmentPlanItem"
+    modelProps: "user" | "medicalIntake" | "appointment" | "appointmentService" | "branch" | "dentistBranch" | "dentistSchedule" | "dentistScheduleBreak" | "dentistLeave" | "clinicChair" | "otpVerification" | "phoneOtpSession" | "auditLog" | "blogPost" | "heroBanner" | "faqItem" | "dentalService" | "dentalRecord" | "toothCondition" | "toothConditionHistory" | "treatmentPlan" | "treatmentPlanItem" | "paymentTransaction"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2066,6 +2067,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    PaymentTransaction: {
+      payload: Prisma.$PaymentTransactionPayload<ExtArgs>
+      fields: Prisma.PaymentTransactionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PaymentTransactionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentTransactionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PaymentTransactionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentTransactionPayload>
+        }
+        findFirst: {
+          args: Prisma.PaymentTransactionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentTransactionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PaymentTransactionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentTransactionPayload>
+        }
+        findMany: {
+          args: Prisma.PaymentTransactionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentTransactionPayload>[]
+        }
+        create: {
+          args: Prisma.PaymentTransactionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentTransactionPayload>
+        }
+        createMany: {
+          args: Prisma.PaymentTransactionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PaymentTransactionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentTransactionPayload>[]
+        }
+        delete: {
+          args: Prisma.PaymentTransactionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentTransactionPayload>
+        }
+        update: {
+          args: Prisma.PaymentTransactionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentTransactionPayload>
+        }
+        deleteMany: {
+          args: Prisma.PaymentTransactionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PaymentTransactionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PaymentTransactionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentTransactionPayload>[]
+        }
+        upsert: {
+          args: Prisma.PaymentTransactionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentTransactionPayload>
+        }
+        aggregate: {
+          args: Prisma.PaymentTransactionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePaymentTransaction>
+        }
+        groupBy: {
+          args: Prisma.PaymentTransactionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PaymentTransactionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PaymentTransactionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PaymentTransactionCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -2489,6 +2564,28 @@ export const TreatmentPlanItemScalarFieldEnum = {
 } as const
 
 export type TreatmentPlanItemScalarFieldEnum = (typeof TreatmentPlanItemScalarFieldEnum)[keyof typeof TreatmentPlanItemScalarFieldEnum]
+
+
+export const PaymentTransactionScalarFieldEnum = {
+  id: 'id',
+  appointmentId: 'appointmentId',
+  gateway: 'gateway',
+  tranId: 'tranId',
+  valId: 'valId',
+  bankTranId: 'bankTranId',
+  sessionKey: 'sessionKey',
+  amount: 'amount',
+  currency: 'currency',
+  status: 'status',
+  cardType: 'cardType',
+  cardIssuer: 'cardIssuer',
+  rawPayload: 'rawPayload',
+  verifiedAt: 'verifiedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PaymentTransactionScalarFieldEnum = (typeof PaymentTransactionScalarFieldEnum)[keyof typeof PaymentTransactionScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -2962,6 +3059,7 @@ export type GlobalOmitConfig = {
   toothConditionHistory?: Prisma.ToothConditionHistoryOmit
   treatmentPlan?: Prisma.TreatmentPlanOmit
   treatmentPlanItem?: Prisma.TreatmentPlanItemOmit
+  paymentTransaction?: Prisma.PaymentTransactionOmit
 }
 
 /* Types for Logging */

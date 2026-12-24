@@ -443,7 +443,7 @@ const createBooking = async (
                     totalAmount,
                     depositAmount: requiresDeposit ? depositAmount : 0,
 
-                    status: requiresDeposit ? "PendingLock" : "Pending",
+                    status: requiresDeposit ? "PendingLock" : "Confirmed",
 
                     appointmentServices: {
                         create: services.map((service) => ({
@@ -476,7 +476,7 @@ const createBooking = async (
                     lockExpiresAt,
                     message: requiresDeposit
                         ? "Booking slot temporarily reserved. Complete sandbox payment before the lock expires."
-                        : "Appointment request created. Payment will be handled at the clinic.",
+                        : "Appointment confirmed. Payment will be collected at the clinic.",
                 },
             };
         },

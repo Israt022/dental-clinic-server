@@ -72,7 +72,8 @@ export const ModelName = {
   ToothCondition: 'ToothCondition',
   ToothConditionHistory: 'ToothConditionHistory',
   TreatmentPlan: 'TreatmentPlan',
-  TreatmentPlanItem: 'TreatmentPlanItem'
+  TreatmentPlanItem: 'TreatmentPlanItem',
+  PaymentTransaction: 'PaymentTransaction'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -475,6 +476,28 @@ export const TreatmentPlanItemScalarFieldEnum = {
 } as const
 
 export type TreatmentPlanItemScalarFieldEnum = (typeof TreatmentPlanItemScalarFieldEnum)[keyof typeof TreatmentPlanItemScalarFieldEnum]
+
+
+export const PaymentTransactionScalarFieldEnum = {
+  id: 'id',
+  appointmentId: 'appointmentId',
+  gateway: 'gateway',
+  tranId: 'tranId',
+  valId: 'valId',
+  bankTranId: 'bankTranId',
+  sessionKey: 'sessionKey',
+  amount: 'amount',
+  currency: 'currency',
+  status: 'status',
+  cardType: 'cardType',
+  cardIssuer: 'cardIssuer',
+  rawPayload: 'rawPayload',
+  verifiedAt: 'verifiedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PaymentTransactionScalarFieldEnum = (typeof PaymentTransactionScalarFieldEnum)[keyof typeof PaymentTransactionScalarFieldEnum]
 
 
 export const SortOrder = {

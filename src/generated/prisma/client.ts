@@ -149,3 +149,8 @@ export type TreatmentPlan = Prisma.TreatmentPlanModel
  * 
  */
 export type TreatmentPlanItem = Prisma.TreatmentPlanItemModel
+/**
+ * Model PaymentTransaction
+ * 
+ */
+export type PaymentTransaction = Prisma.PaymentTransactionModel

@@ -140,6 +140,7 @@ model Appointment {
   service DentalService? @relation(fields: [serviceId], references: [id], onDelete: SetNull)
 
   appointmentServices AppointmentService[]
+  paymentTransactions PaymentTransaction[]
 
   clinicalRecords DentalRecord[]
 
@@ -651,4 +652,33 @@ model TreatmentPlanItem {
   @@index([treatmentPlanId, visitNumber])
   @@index([serviceId])
   @@map("treatment_plan_items")
+}
+
+model PaymentTransaction {
+  id            String @id @default(uuid())
+  appointmentId String
+
+  gateway    String  @default("SSLCommerz")
+  tranId     String  @unique
+  valId      String? @unique
+  bankTranId String?
+  sessionKey String?
+
+  amount   Decimal       @db.Decimal(10, 2)
+  currency String        @default("BDT")
+  status   PaymentStatus @default(Pending)
+
+  cardType   String?
+  cardIssuer String?
+  rawPayload Json?
+
+  verifiedAt DateTime?
+
+  appointment Appointment @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([appointmentId, status])
+  @@map("payment_transactions")
 }

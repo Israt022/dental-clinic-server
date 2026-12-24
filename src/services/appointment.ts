@@ -46,10 +46,44 @@ type CreateBookingInput = {
 
 const BOOKING_LOCK_MINUTES = 10;
 
+
 const createBooking = async (
     input: CreateBookingInput,
     patientId: string | null
 ) => {
+    if (
+        !input ||
+        typeof input !== "object" ||
+        Array.isArray(input) ||
+        typeof input.branchId !== "string" ||
+        !input.branchId.trim() ||
+        typeof input.dentistId !== "string" ||
+        !input.dentistId.trim() ||
+        !Array.isArray(input.serviceIds) ||
+        input.serviceIds.length === 0 ||
+        !input.serviceIds.every(
+            (id) => typeof id === "string" && id.trim()
+        ) ||
+        typeof input.appointmentDate !== "string" ||
+        !input.appointmentDate.trim() ||
+        typeof input.paymentOption !== "string" ||
+        !["Deposit", "PayAtClinic"].includes(input.paymentOption)
+    ) {
+        throw new Error("Invalid booking information.");
+    }
+
+    if (
+        (input.reason !== undefined && typeof input.reason !== "string") ||
+        (input.guestName !== undefined && typeof input.guestName !== "string") ||
+        (input.guestEmail !== undefined && typeof input.guestEmail !== "string") ||
+        (input.guestPhone !== undefined && typeof input.guestPhone !== "string") ||
+        (input.medicalAlertDetails !== undefined &&
+            typeof input.medicalAlertDetails !== "string") ||
+        (input.hasMedicalAlert !== undefined &&
+            typeof input.hasMedicalAlert !== "boolean")
+    ) {
+        throw new Error("Invalid booking field values.");
+    }
     const {
         branchId,
         dentistId,
@@ -118,6 +152,8 @@ const createBooking = async (
     const dayEnd = new Date(dayStart);
     dayEnd.setUTCDate(dayEnd.getUTCDate() + 1);
 
+    await releaseExpiredBookingLocks();
+
     return prisma.$transaction(
         async (tx) => {
             const [branch, dentist, assignment, services] =
@@ -157,6 +193,40 @@ const createBooking = async (
             if (services.length !== uniqueServiceIds.length) {
                 throw new Error("One or more selected services are unavailable.");
             }
+
+            // Validate dentist's primary specialty against selected services.
+            const requiredCategories = [
+                ...new Set(
+                    services.map((service) =>
+                        service.category.trim().toLowerCase()
+                    )
+                ),
+            ];
+
+            if (requiredCategories.length > 1) {
+                throw new Error(
+                    "Selected treatments require different specialties. Please book them separately."
+                );
+            }
+
+            if (
+                requiredCategories.length === 1 &&
+                dentist.specialty?.trim().toLowerCase() !== requiredCategories[0]
+            ) {
+                throw new Error(
+                    "This dentist is not qualified for the selected treatment."
+                );
+            }
+
+            // if (!branch) throw new Error("Active branch not found.");
+            // if (!dentist) throw new Error("Active dentist not found.");
+            // if (!assignment) {
+            //     throw new Error("Dentist is not assigned to this branch.");
+            // }
+
+            // if (services.length !== uniqueServiceIds.length) {
+            //     throw new Error("One or more selected services are unavailable.");
+            // }
 
             const totalDuration = services.reduce(
                 (total, service) =>
@@ -457,6 +527,22 @@ const overlaps = (
     startB: Date,
     endB: Date
 ) => startA < endB && endA > startB;
+const releaseExpiredBookingLocks = async () => {
+    const result = await prisma.appointment.updateMany({
+        where: {
+            status: "PendingLock",
+            lockExpiresAt: {
+                lte: new Date(),
+            },
+        },
+        data: {
+            status: "Cancelled",
+            lockExpiresAt: null,
+        },
+    });
+
+    return result.count;
+};
 
 // POST /appointments/booking - Registered Patient
 router.post(
@@ -1198,13 +1284,14 @@ router.get("/availability", async (req: Request, res: Response) => {
             !isValidDateString(date) ||
             serviceIds.length === 0
         ) {
+            // await releaseExpiredBookingLocks();
             return res.status(400).json({
                 success: false,
                 message:
                     "Branch, dentist, valid date and at least one service are required.",
             });
         }
-
+        await releaseExpiredBookingLocks();
         const branch = await prisma.branch.findFirst({
             where: {
                 id: branchId,
@@ -1234,6 +1321,12 @@ router.get("/availability", async (req: Request, res: Response) => {
                 },
             },
         });
+        const dentist = await prisma.user.findUnique({
+            where: { id: dentistId },
+            select: {
+                specialty: true,
+            },
+        });
 
         if (!dentistAssignment) {
             return res.status(404).json({
@@ -1252,6 +1345,7 @@ router.get("/availability", async (req: Request, res: Response) => {
             select: {
                 id: true,
                 name: true,
+                category: true,
                 durationMins: true,
                 bufferMins: true,
                 basePrice: true,
@@ -1262,6 +1356,26 @@ router.get("/availability", async (req: Request, res: Response) => {
             return res.status(400).json({
                 success: false,
                 message: "One or more selected services are invalid.",
+            });
+        }
+        const requiredCategories = [
+            ...new Set(
+                services.map((service) =>
+                    service.category.trim().toLowerCase()
+                )
+            ),
+        ];
+
+        if (
+            requiredCategories.length > 1 ||
+            (
+                requiredCategories.length === 1 &&
+                dentist?.specialty?.trim().toLowerCase() !== requiredCategories[0]
+            )
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "This dentist is not qualified for the selected treatment.",
             });
         }
 
@@ -1596,7 +1710,7 @@ router.get("/availability", async (req: Request, res: Response) => {
 
 /**
  * GET - Active Dentists for Public Booking
- * GET /appointments/doctors?branchId=...
+ * GET /appointments/doctors?branchId=...&serviceIds=id1,id2
  */
 router.get("/doctors", async (req: Request, res: Response) => {
     try {
@@ -1604,6 +1718,64 @@ router.get("/doctors", async (req: Request, res: Response) => {
             typeof req.query.branchId === "string"
                 ? req.query.branchId
                 : undefined;
+
+        const serviceIds =
+            typeof req.query.serviceIds === "string"
+                ? [...new Set(req.query.serviceIds.split(",").filter(Boolean))]
+                : [];
+
+        let requiredCategory: string | undefined;
+
+        if (serviceIds.length > 0) {
+            const services = await prisma.dentalService.findMany({
+                where: {
+                    id: { in: serviceIds },
+                    isActive: true,
+                },
+                select: {
+                    id: true,
+                    category: true,
+                },
+            });
+
+            if (services.length !== serviceIds.length) {
+                return res.status(400).json({
+                    success: false,
+                    message: "One or more selected services are invalid.",
+                });
+            }
+
+            const categories = [
+                ...new Set(
+                    services.map((service) =>
+                        service.category.trim().toLowerCase()
+                    )
+                ),
+            ];
+
+            if (categories.length > 1) {
+                return res.status(200).json({
+                    success: true,
+                    message: "Selected treatments require different specialties.",
+                    data: [],
+                });
+            }
+
+            requiredCategory = categories[0];
+        }
+
+        const dentistWhere = {
+            role: "Dentist" as const,
+            isActive: true,
+            ...(requiredCategory
+                ? {
+                    specialty: {
+                        equals: requiredCategory,
+                        mode: "insensitive" as const,
+                    },
+                }
+                : {}),
+        };
 
         if (branchId) {
             const branch = await prisma.branch.findFirst({
@@ -1626,10 +1798,7 @@ router.get("/doctors", async (req: Request, res: Response) => {
             const assignments = await prisma.dentistBranch.findMany({
                 where: {
                     branchId,
-                    dentist: {
-                        role: "Dentist",
-                        isActive: true,
-                    },
+                    dentist: dentistWhere,
                 },
                 select: {
                     dentist: {
@@ -1639,7 +1808,13 @@ router.get("/doctors", async (req: Request, res: Response) => {
                             avatar: true,
                             email: true,
                             phone: true,
+                            specialty: true,
                         },
+                    },
+                },
+                orderBy: {
+                    dentist: {
+                        name: "asc",
                     },
                 },
             });
@@ -1652,16 +1827,14 @@ router.get("/doctors", async (req: Request, res: Response) => {
         }
 
         const doctors = await prisma.user.findMany({
-            where: {
-                role: "Dentist",
-                isActive: true,
-            },
+            where: dentistWhere,
             select: {
                 id: true,
                 name: true,
                 avatar: true,
                 email: true,
                 phone: true,
+                specialty: true,
             },
             orderBy: {
                 name: "asc",
@@ -2033,15 +2206,16 @@ router.get(
                 };
             });
 
-            const workingSchedules = schedules.filter(
-                (schedule) =>
-                    !leaves.some(
-                        (leave) =>
-                            leave.dentistId === schedule.dentistId &&
-                            leave.startAt < end &&
-                            leave.endAt > start
-                    )
-            );
+            // const workingSchedules = schedules.filter(
+            //     (schedule) =>
+            //         !leaves.some(
+            //             (leave) =>
+            //                 leave.dentistId === schedule.dentistId &&
+            //                 leave.startAt < end &&
+            //                 leave.endAt > start
+            //         )
+            // );
+            const workingSchedules = schedules;
 
             const startMinute =
                 workingSchedules.length > 0
@@ -2117,7 +2291,7 @@ router.get(
                     message: "Invalid calendar date range.",
                 });
             }
-
+            await releaseExpiredBookingLocks();
             const appointments = await prisma.appointment.findMany({
                 where: {
                     appointmentDate: {

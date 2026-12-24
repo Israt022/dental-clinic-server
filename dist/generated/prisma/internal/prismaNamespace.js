@@ -48,7 +48,7 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.defineExtension = exports.JsonNullValueFilter = exports.NullsOrder = exports.QueryMode = exports.NullableJsonNullValueInput = exports.JsonNullValueInput = exports.SortOrder = exports.TreatmentPlanItemScalarFieldEnum = exports.TreatmentPlanScalarFieldEnum = exports.ToothConditionHistoryScalarFieldEnum = exports.ToothConditionScalarFieldEnum = exports.DentalRecordScalarFieldEnum = exports.DentalServiceScalarFieldEnum = exports.FaqItemScalarFieldEnum = exports.HeroBannerScalarFieldEnum = exports.BlogPostScalarFieldEnum = exports.AuditLogScalarFieldEnum = exports.PhoneOtpSessionScalarFieldEnum = exports.OtpVerificationScalarFieldEnum = exports.ClinicChairScalarFieldEnum = exports.DentistLeaveScalarFieldEnum = exports.DentistScheduleBreakScalarFieldEnum = exports.DentistScheduleScalarFieldEnum = exports.DentistBranchScalarFieldEnum = exports.BranchScalarFieldEnum = exports.AppointmentServiceScalarFieldEnum = exports.AppointmentScalarFieldEnum = exports.MedicalIntakeScalarFieldEnum = exports.UserScalarFieldEnum = exports.TransactionIsolationLevel = exports.ModelName = exports.AnyNull = exports.JsonNull = exports.DbNull = exports.NullTypes = exports.prismaVersion = exports.getExtensionContext = exports.Decimal = exports.Sql = exports.raw = exports.join = exports.empty = exports.sql = exports.PrismaClientValidationError = exports.PrismaClientInitializationError = exports.PrismaClientRustPanicError = exports.PrismaClientUnknownRequestError = exports.PrismaClientKnownRequestError = void 0;
+exports.defineExtension = exports.JsonNullValueFilter = exports.NullsOrder = exports.QueryMode = exports.NullableJsonNullValueInput = exports.JsonNullValueInput = exports.SortOrder = exports.PaymentTransactionScalarFieldEnum = exports.TreatmentPlanItemScalarFieldEnum = exports.TreatmentPlanScalarFieldEnum = exports.ToothConditionHistoryScalarFieldEnum = exports.ToothConditionScalarFieldEnum = exports.DentalRecordScalarFieldEnum = exports.DentalServiceScalarFieldEnum = exports.FaqItemScalarFieldEnum = exports.HeroBannerScalarFieldEnum = exports.BlogPostScalarFieldEnum = exports.AuditLogScalarFieldEnum = exports.PhoneOtpSessionScalarFieldEnum = exports.OtpVerificationScalarFieldEnum = exports.ClinicChairScalarFieldEnum = exports.DentistLeaveScalarFieldEnum = exports.DentistScheduleBreakScalarFieldEnum = exports.DentistScheduleScalarFieldEnum = exports.DentistBranchScalarFieldEnum = exports.BranchScalarFieldEnum = exports.AppointmentServiceScalarFieldEnum = exports.AppointmentScalarFieldEnum = exports.MedicalIntakeScalarFieldEnum = exports.UserScalarFieldEnum = exports.TransactionIsolationLevel = exports.ModelName = exports.AnyNull = exports.JsonNull = exports.DbNull = exports.NullTypes = exports.prismaVersion = exports.getExtensionContext = exports.Decimal = exports.Sql = exports.raw = exports.join = exports.empty = exports.sql = exports.PrismaClientValidationError = exports.PrismaClientInitializationError = exports.PrismaClientRustPanicError = exports.PrismaClientUnknownRequestError = exports.PrismaClientKnownRequestError = void 0;
 const runtime = __importStar(require("@prisma/client/runtime/client"));
 /**
  * Prisma Errors
@@ -124,7 +124,8 @@ exports.ModelName = {
     ToothCondition: 'ToothCondition',
     ToothConditionHistory: 'ToothConditionHistory',
     TreatmentPlan: 'TreatmentPlan',
-    TreatmentPlanItem: 'TreatmentPlanItem'
+    TreatmentPlanItem: 'TreatmentPlanItem',
+    PaymentTransaction: 'PaymentTransaction'
 };
 /**
  * Enums
@@ -430,6 +431,24 @@ exports.TreatmentPlanItemScalarFieldEnum = {
     status: 'status',
     notes: 'notes',
     completedAt: 'completedAt',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+};
+exports.PaymentTransactionScalarFieldEnum = {
+    id: 'id',
+    appointmentId: 'appointmentId',
+    gateway: 'gateway',
+    tranId: 'tranId',
+    valId: 'valId',
+    bankTranId: 'bankTranId',
+    sessionKey: 'sessionKey',
+    amount: 'amount',
+    currency: 'currency',
+    status: 'status',
+    cardType: 'cardType',
+    cardIssuer: 'cardIssuer',
+    rawPayload: 'rawPayload',
+    verifiedAt: 'verifiedAt',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
 };

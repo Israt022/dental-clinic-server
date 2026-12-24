@@ -991,6 +991,180 @@ router.get(
     }
 );
 
+// PATCH /appointments/doctor/:id/status - Start Consultation / Mark Completed
+router.patch(
+    "/doctor/:id/status",
+    authenticate,
+    async (req: Request, res: Response) => {
+        try {
+            const userRole = res.locals.userRole;
+            const profile = res.locals.profile;
+            const id = Array.isArray(req.params.id)
+                ? req.params.id[0]
+                : req.params.id;
+            const nextStatus = req.body?.status;
+
+            if (userRole !== "Dentist" || !profile?.id) {
+                return res.status(403).json({
+                    success: false,
+                    message: "Only dentists can update appointment status.",
+                });
+            }
+
+            if (!["InProgress", "Completed"].includes(nextStatus)) {
+                return res.status(400).json({
+                    success: false,
+                    message: "Status must be InProgress or Completed.",
+                });
+            }
+
+            const existing = await prisma.appointment.findUnique({
+                where: { id },
+            });
+
+            if (!existing || existing.dentistId !== profile.id) {
+                return res.status(404).json({
+                    success: false,
+                    message: "Appointment not found.",
+                });
+            }
+
+            const allowedTransitions: Record<string, string[]> = {
+                Pending: ["InProgress", "Completed"],
+                Confirmed: ["InProgress", "Completed"],
+                CheckedIn: ["InProgress", "Completed"],
+                InProgress: ["Completed"],
+            };
+
+            if (!(allowedTransitions[existing.status] ?? []).includes(nextStatus)) {
+                return res.status(400).json({
+                    success: false,
+                    message: `Cannot transition appointment from ${existing.status} to ${nextStatus}.`,
+                });
+            }
+
+            const updated = await prisma.appointment.update({
+                where: { id: existing.id },
+                data: { status: nextStatus },
+            });
+
+            await createAuditLog({
+                req,
+                action: `DOCTOR_APPOINTMENT_STATUS:${updated.id}:${nextStatus}`,
+                userId: profile.id,
+            });
+
+            return res.status(200).json({
+                success: true,
+                message:
+                    nextStatus === "InProgress"
+                        ? "Consultation started."
+                        : "Appointment marked as completed.",
+                data: updated,
+            });
+        } catch (error) {
+            console.error("DOCTOR STATUS UPDATE ERROR:", error);
+            return res.status(500).json({
+                success: false,
+                message: "Failed to update appointment status.",
+            });
+        }
+    }
+);
+
+// POST /appointments/doctor/follow-up - Book Follow-Up Visit
+router.post(
+    "/doctor/follow-up",
+    authenticate,
+    async (req: Request, res: Response) => {
+        try {
+            const userRole = res.locals.userRole;
+            const profile = res.locals.profile;
+            const { sourceAppointmentId, appointmentDate, reason } = req.body;
+
+            if (userRole !== "Dentist" || !profile?.id) {
+                return res.status(403).json({
+                    success: false,
+                    message: "Only dentists can book follow-up visits.",
+                });
+            }
+
+            if (
+                typeof sourceAppointmentId !== "string" ||
+                !sourceAppointmentId.trim() ||
+                typeof appointmentDate !== "string" ||
+                !appointmentDate.trim()
+            ) {
+                return res.status(400).json({
+                    success: false,
+                    message:
+                        "Source appointment ID and follow-up date/time are required.",
+                });
+            }
+
+            const source = await prisma.appointment.findUnique({
+                where: { id: sourceAppointmentId.trim() },
+            });
+
+            if (!source || source.dentistId !== profile.id) {
+                return res.status(404).json({
+                    success: false,
+                    message: "Source appointment not found.",
+                });
+            }
+
+            const followUpDate = new Date(appointmentDate);
+            if (Number.isNaN(followUpDate.getTime()) || followUpDate <= new Date()) {
+                return res.status(400).json({
+                    success: false,
+                    message: "Please select a valid future date and time.",
+                });
+            }
+
+            const followUpEnd = new Date(followUpDate.getTime() + 30 * 60_000);
+
+            const created = await prisma.appointment.create({
+                data: {
+                    patientId: source.patientId,
+                    dentistId: profile.id,
+                    branchId: source.branchId,
+                    serviceId: source.serviceId,
+                    guestName: source.patientId ? null : source.guestName,
+                    guestEmail: source.patientId ? null : source.guestEmail,
+                    guestPhone: source.patientId ? null : source.guestPhone,
+                    appointmentDate: followUpDate,
+                    appointmentEnd: followUpEnd,
+                    reason:
+                        typeof reason === "string" && reason.trim()
+                            ? reason.trim()
+                            : "Follow-Up Visit",
+                    status: "Confirmed",
+                    paymentOption: "PayAtClinic",
+                    paymentStatus: "NotRequired",
+                },
+            });
+
+            await createAuditLog({
+                req,
+                action: `DOCTOR_BOOK_FOLLOWUP:${created.id}`,
+                userId: profile.id,
+            });
+
+            return res.status(201).json({
+                success: true,
+                message: "Follow-up appointment booked successfully.",
+                data: created,
+            });
+        } catch (error) {
+            console.error("DOCTOR FOLLOW-UP ERROR:", error);
+            return res.status(500).json({
+                success: false,
+                message: "Failed to book follow-up appointment.",
+            });
+        }
+    }
+);
+
 
 // GET - Logged-in Patient's Appointments
 router.get(

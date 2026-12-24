@@ -345,4 +345,166 @@ router.patch("/profile", async (req: Request, res: Response) => {
     }
 });
 
+// GET PATIENT BILLING & INVOICES (P20)
+router.get("/billing", async (_req: Request, res: Response) => {
+    try {
+        const patientId = getPatientId(res);
+        if (!patientId) {
+            return res.status(403).json({
+                success: false,
+                message: "Only patients can access their billing records.",
+            });
+        }
+
+        const now = new Date();
+
+        const appointments = await prisma.appointment.findMany({
+            where: {
+                patientId,
+                status: { not: "Cancelled" },
+            },
+            orderBy: { appointmentDate: "desc" },
+            include: {
+                dentist: { select: { id: true, name: true } },
+                branch: { select: { id: true, name: true } },
+                appointmentServices: {
+                    select: {
+                        id: true,
+                        serviceName: true,
+                        quantity: true,
+                        durationMins: true,
+                        unitPrice: true,
+                    },
+                },
+                paymentTransactions: {
+                    orderBy: { createdAt: "desc" },
+                    select: {
+                        id: true,
+                        gateway: true,
+                        tranId: true,
+                        valId: true,
+                        bankTranId: true,
+                        amount: true,
+                        currency: true,
+                        status: true,
+                        cardType: true,
+                        cardIssuer: true,
+                        verifiedAt: true,
+                        createdAt: true,
+                    },
+                },
+            },
+        });
+
+        const invoices = appointments
+            .filter(
+                (apt) =>
+                    Number(apt.totalAmount) > 0 ||
+                    Number(apt.depositAmount) > 0 ||
+                    apt.paymentTransactions.length > 0
+            )
+            .map((apt) => {
+                const totalAmount = Number(apt.totalAmount);
+                const depositAmount = Number(apt.depositAmount);
+
+                const paidFromTx = apt.paymentTransactions
+                    .filter((tx) => tx.status === "Paid")
+                    .reduce((sum, tx) => sum + Number(tx.amount), 0);
+
+                const paidAmount =
+                    paidFromTx > 0
+                        ? paidFromTx
+                        : apt.paymentStatus === "Paid"
+                          ? totalAmount
+                          : 0;
+
+                const dueAmount = Math.max(0, totalAmount - paidAmount);
+
+                const treatment =
+                    apt.appointmentServices.length > 0
+                        ? apt.appointmentServices
+                              .map((s) => s.serviceName)
+                              .join(", ")
+                        : apt.reason || "Dental Consultation";
+
+                const canPayOnline =
+                    apt.paymentOption === "Deposit" &&
+                    apt.status === "PendingLock" &&
+                    apt.paymentStatus !== "Paid" &&
+                    depositAmount > 0 &&
+                    (!apt.lockExpiresAt || apt.lockExpiresAt > now);
+
+                const computedStatus =
+                    dueAmount <= 0 && paidAmount > 0
+                        ? "Paid"
+                        : paidAmount > 0 && dueAmount > 0
+                          ? "Partial"
+                          : apt.paymentStatus === "NotRequired"
+                            ? "NotRequired"
+                            : "Pending";
+
+                return {
+                    id: apt.id,
+                    invoiceNumber: `INV-${apt.id.slice(0, 8).toUpperCase()}`,
+                    appointmentId: apt.id,
+                    date: apt.appointmentDate,
+                    treatment,
+                    dentistName: apt.dentist.name,
+                    branchName: apt.branch?.name ?? "Serene Dental Care",
+                    totalAmount,
+                    depositAmount,
+                    paidAmount,
+                    dueAmount,
+                    paymentOption: apt.paymentOption,
+                    paymentStatus: computedStatus,
+                    appointmentStatus: apt.status,
+                    canPayOnline,
+                    lineItems: apt.appointmentServices.map((item) => ({
+                        id: item.id,
+                        serviceName: item.serviceName,
+                        quantity: item.quantity,
+                        durationMins: item.durationMins,
+                        unitPrice: Number(item.unitPrice),
+                    })),
+                    transactions: apt.paymentTransactions.map((tx) => ({
+                        ...tx,
+                        amount: Number(tx.amount),
+                    })),
+                };
+            });
+
+        const totalPaid = invoices.reduce((sum, inv) => sum + inv.paidAmount, 0);
+        const outstandingBalance = invoices.reduce(
+            (sum, inv) => sum + inv.dueAmount,
+            0
+        );
+        const nextDueInvoice = [...invoices]
+            .filter((inv) => inv.dueAmount > 0)
+            .sort(
+                (a, b) =>
+                    new Date(a.date).getTime() - new Date(b.date).getTime()
+            )[0];
+
+        return res.status(200).json({
+            success: true,
+            message: "Patient billing records retrieved successfully.",
+            data: {
+                summary: {
+                    totalPaid,
+                    outstandingBalance,
+                    totalInvoices: invoices.length,
+                    nextDueDate: nextDueInvoice ? nextDueInvoice.date : null,
+                },
+                invoices,
+            },
+        });
+    } catch (error) {
+        console.error("GET PATIENT BILLING ERROR:", error);
+        return res.status(500).json({
+            success: false,
+            message: "Failed to retrieve billing records.",
+        });
+    }
+});
+
 export default router;

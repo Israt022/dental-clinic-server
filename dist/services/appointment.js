@@ -6,6 +6,326 @@ Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = require("express");
 const prisma_1 = __importDefault(require("../lib/prisma"));
 const auth_1 = __importDefault(require("../middleware/auth"));
+const audit_1 = __importDefault(require("../services/audit"));
+const BOOKING_LOCK_MINUTES = 10;
+const createBooking = async (input, patientId) => {
+    if (!input ||
+        typeof input !== "object" ||
+        Array.isArray(input) ||
+        typeof input.branchId !== "string" ||
+        !input.branchId.trim() ||
+        typeof input.dentistId !== "string" ||
+        !input.dentistId.trim() ||
+        !Array.isArray(input.serviceIds) ||
+        input.serviceIds.length === 0 ||
+        !input.serviceIds.every((id) => typeof id === "string" && id.trim()) ||
+        typeof input.appointmentDate !== "string" ||
+        !input.appointmentDate.trim() ||
+        typeof input.paymentOption !== "string" ||
+        !["Deposit", "PayAtClinic"].includes(input.paymentOption)) {
+        throw new Error("Invalid booking information.");
+    }
+    if ((input.reason !== undefined && typeof input.reason !== "string") ||
+        (input.guestName !== undefined && typeof input.guestName !== "string") ||
+        (input.guestEmail !== undefined && typeof input.guestEmail !== "string") ||
+        (input.guestPhone !== undefined && typeof input.guestPhone !== "string") ||
+        (input.medicalAlertDetails !== undefined &&
+            typeof input.medicalAlertDetails !== "string") ||
+        (input.hasMedicalAlert !== undefined &&
+            typeof input.hasMedicalAlert !== "boolean")) {
+        throw new Error("Invalid booking field values.");
+    }
+    const { branchId, dentistId, serviceIds, appointmentDate, reason, painScale, hasMedicalAlert = false, medicalAlertDetails, paymentOption, } = input;
+    if (!branchId ||
+        !dentistId ||
+        !Array.isArray(serviceIds) ||
+        serviceIds.length === 0 ||
+        !appointmentDate ||
+        !["Deposit", "PayAtClinic"].includes(paymentOption)) {
+        throw new Error("Please provide all required booking information.");
+    }
+    if (!patientId &&
+        (!input.guestName?.trim() || !input.guestPhone?.trim())) {
+        throw new Error("Guest name and phone number are required.");
+    }
+    if (painScale !== undefined &&
+        (!Number.isInteger(painScale) || painScale < 1 || painScale > 10)) {
+        throw new Error("Pain scale must be between 1 and 10.");
+    }
+    const start = new Date(appointmentDate);
+    if (Number.isNaN(start.getTime()) ||
+        !appointmentDate.endsWith("Z") &&
+            !/[+-]\d{2}:\d{2}$/.test(appointmentDate)) {
+        throw new Error("Please provide a valid appointment date with timezone.");
+    }
+    const now = new Date();
+    if (start <= now) {
+        throw new Error("Please select a future appointment time.");
+    }
+    const uniqueServiceIds = [...new Set(serviceIds)];
+    if (uniqueServiceIds.length !== serviceIds.length) {
+        throw new Error("Duplicate services are not allowed.");
+    }
+    const clinicDate = new Date(start.getTime() + 6 * 60 * 60 * 1000).toISOString().slice(0, 10);
+    const dayStart = new Date(`${clinicDate}T00:00:00+06:00`);
+    const dayEnd = new Date(dayStart);
+    dayEnd.setUTCDate(dayEnd.getUTCDate() + 1);
+    await releaseExpiredBookingLocks();
+    return prisma_1.default.$transaction(async (tx) => {
+        const [branch, dentist, assignment, services] = await Promise.all([
+            tx.branch.findFirst({
+                where: { id: branchId, isActive: true },
+            }),
+            tx.user.findFirst({
+                where: {
+                    id: dentistId,
+                    role: "Dentist",
+                    isActive: true,
+                },
+            }),
+            tx.dentistBranch.findUnique({
+                where: {
+                    dentistId_branchId: {
+                        dentistId,
+                        branchId,
+                    },
+                },
+            }),
+            tx.dentalService.findMany({
+                where: {
+                    id: { in: uniqueServiceIds },
+                    isActive: true,
+                },
+            }),
+        ]);
+        if (!branch)
+            throw new Error("Active branch not found.");
+        if (!dentist)
+            throw new Error("Active dentist not found.");
+        if (!assignment) {
+            throw new Error("Dentist is not assigned to this branch.");
+        }
+        if (services.length !== uniqueServiceIds.length) {
+            throw new Error("One or more selected services are unavailable.");
+        }
+        // Validate dentist's primary specialty against selected services.
+        const requiredCategories = [
+            ...new Set(services.map((service) => service.category.trim().toLowerCase())),
+        ];
+        if (requiredCategories.length > 1) {
+            throw new Error("Selected treatments require different specialties. Please book them separately.");
+        }
+        if (requiredCategories.length === 1 &&
+            dentist.specialty?.trim().toLowerCase() !== requiredCategories[0]) {
+            throw new Error("This dentist is not qualified for the selected treatment.");
+        }
+        // if (!branch) throw new Error("Active branch not found.");
+        // if (!dentist) throw new Error("Active dentist not found.");
+        // if (!assignment) {
+        //     throw new Error("Dentist is not assigned to this branch.");
+        // }
+        // if (services.length !== uniqueServiceIds.length) {
+        //     throw new Error("One or more selected services are unavailable.");
+        // }
+        const totalDuration = services.reduce((total, service) => total +
+            service.durationMins +
+            Math.max(service.bufferMins, 10), 0);
+        const end = new Date(start.getTime() + totalDuration * 60_000);
+        const dayOfWeek = new Date(`${clinicDate}T00:00:00Z`).getUTCDay();
+        const [schedules, leaves] = await Promise.all([
+            tx.dentistSchedule.findMany({
+                where: {
+                    dentistId,
+                    branchId,
+                    dayOfWeek,
+                    isActive: true,
+                },
+                include: { breaks: true },
+            }),
+            tx.dentistLeave.findMany({
+                where: {
+                    dentistId,
+                    startAt: { lt: end },
+                    endAt: { gt: start },
+                },
+            }),
+        ]);
+        const startMinute = Math.floor((start.getTime() - dayStart.getTime()) / 60_000);
+        const endMinute = startMinute + totalDuration;
+        const validSchedule = schedules.find((schedule) => {
+            if (startMinute < schedule.startMinute ||
+                endMinute > schedule.endMinute ||
+                (startMinute - schedule.startMinute) % SLOT_INTERVAL_MINS !== 0) {
+                return false;
+            }
+            return !schedule.breaks.some((item) => startMinute < item.endMinute &&
+                endMinute > item.startMinute);
+        });
+        if (!validSchedule) {
+            throw new Error("This time is outside the dentist's working schedule or overlaps a break.");
+        }
+        if (leaves.some((leave) => overlaps(start, end, leave.startAt, leave.endAt))) {
+            throw new Error("The dentist is unavailable at this time.");
+        }
+        const activeBookingWhere = {
+            OR: [
+                { status: { not: "PendingLock" } },
+                {
+                    status: "PendingLock",
+                    lockExpiresAt: { gt: now },
+                },
+            ],
+        };
+        const [dentistConflicts, chairs] = await Promise.all([
+            tx.appointment.findMany({
+                where: {
+                    dentistId,
+                    AND: [
+                        {
+                            appointmentDate: { lt: end },
+                        },
+                        {
+                            OR: [
+                                { appointmentEnd: { gt: start } },
+                                {
+                                    appointmentEnd: null,
+                                    appointmentDate: {
+                                        gt: new Date(start.getTime() - 30 * 60_000),
+                                    },
+                                },
+                            ],
+                        },
+                    ],
+                    status: {
+                        in: ACTIVE_APPOINTMENT_STATUSES,
+                    },
+                    ...activeBookingWhere,
+                },
+                select: {
+                    id: true,
+                },
+            }),
+            tx.clinicChair.findMany({
+                where: {
+                    branchId,
+                    isActive: true,
+                },
+                orderBy: { name: "asc" },
+            }),
+        ]);
+        if (dentistConflicts.length > 0) {
+            throw new Error("This dentist's time slot has just been booked.");
+        }
+        if (chairs.length === 0) {
+            throw new Error("No active chair is available at this branch.");
+        }
+        const chairConflicts = await tx.appointment.findMany({
+            where: {
+                branchId,
+                chairId: { not: null },
+                AND: [
+                    {
+                        appointmentDate: { lt: end },
+                    },
+                    {
+                        OR: [
+                            { appointmentEnd: { gt: start } },
+                            {
+                                appointmentEnd: null,
+                                appointmentDate: {
+                                    gt: new Date(start.getTime() - 30 * 60_000),
+                                },
+                            },
+                        ],
+                    },
+                ],
+                status: {
+                    in: ACTIVE_APPOINTMENT_STATUSES,
+                },
+                ...activeBookingWhere,
+            },
+            select: {
+                chairId: true,
+            },
+        });
+        const busyChairIds = new Set(chairConflicts.map((item) => item.chairId));
+        const availableChair = chairs.find((chair) => !busyChairIds.has(chair.id));
+        if (!availableChair) {
+            throw new Error("No chair is available for this time slot.");
+        }
+        const totalAmount = services.reduce((total, service) => total + Number(service.basePrice), 0);
+        const depositAmount = services.reduce((total, service) => total + Number(service.depositAmount), 0);
+        const requiresDeposit = paymentOption === "Deposit" && depositAmount > 0;
+        const lockExpiresAt = requiresDeposit
+            ? new Date(Date.now() + BOOKING_LOCK_MINUTES * 60_000)
+            : null;
+        const appointment = await tx.appointment.create({
+            data: {
+                patientId,
+                dentistId,
+                branchId,
+                chairId: availableChair.id,
+                serviceId: services[0].id,
+                guestName: patientId ? null : input.guestName.trim(),
+                guestEmail: patientId
+                    ? null
+                    : input.guestEmail?.trim().toLowerCase() || null,
+                guestPhone: patientId ? null : input.guestPhone.trim(),
+                appointmentDate: start,
+                appointmentEnd: end,
+                lockExpiresAt,
+                reason: reason?.trim() || null,
+                painScale: painScale ?? null,
+                hasMedicalAlert,
+                medicalAlertDetails: hasMedicalAlert
+                    ? medicalAlertDetails?.trim() || null
+                    : null,
+                paymentOption,
+                paymentStatus: requiresDeposit
+                    ? "Pending"
+                    : totalAmount > 0
+                        ? "Pending"
+                        : "NotRequired",
+                totalAmount,
+                depositAmount: requiresDeposit ? depositAmount : 0,
+                status: requiresDeposit ? "PendingLock" : "Confirmed",
+                appointmentServices: {
+                    create: services.map((service) => ({
+                        serviceId: service.id,
+                        serviceName: service.name,
+                        quantity: 1,
+                        durationMins: service.durationMins,
+                        bufferMins: Math.max(service.bufferMins, 10),
+                        unitPrice: service.basePrice,
+                    })),
+                },
+            },
+            include: {
+                branch: { select: { id: true, name: true } },
+                dentist: { select: { id: true, name: true } },
+                chair: { select: { id: true, name: true, code: true } },
+                appointmentServices: true,
+            },
+        });
+        return {
+            appointment,
+            payment: {
+                required: requiresDeposit,
+                status: requiresDeposit
+                    ? "Pending"
+                    : totalAmount > 0
+                        ? "Pending"
+                        : "NotRequired",
+                lockExpiresAt,
+                message: requiresDeposit
+                    ? "Booking slot temporarily reserved. Complete sandbox payment before the lock expires."
+                    : "Appointment confirmed. Payment will be collected at the clinic.",
+            },
+        };
+    }, {
+        isolationLevel: "Serializable",
+    });
+};
 const router = (0, express_1.Router)();
 const CLINIC_TIMEZONE_OFFSET = "+06:00";
 const SLOT_INTERVAL_MINS = 15;
@@ -32,6 +352,87 @@ const getClinicDayRange = (date) => {
     return { start, end };
 };
 const overlaps = (startA, endA, startB, endB) => startA < endB && endA > startB;
+const releaseExpiredBookingLocks = async () => {
+    const result = await prisma_1.default.appointment.updateMany({
+        where: {
+            status: "PendingLock",
+            lockExpiresAt: {
+                lte: new Date(),
+            },
+        },
+        data: {
+            status: "Cancelled",
+            lockExpiresAt: null,
+        },
+    });
+    return result.count;
+};
+// POST /appointments/booking - Registered Patient
+router.post("/booking", auth_1.default, async (req, res) => {
+    try {
+        const profile = res.locals.profile;
+        if (res.locals.userRole !== "Patient" ||
+            !profile?.id) {
+            return res.status(403).json({
+                success: false,
+                message: "Only logged-in patients can book appointments.",
+            });
+        }
+        const result = await createBooking(req.body, profile.id);
+        return res.status(201).json({
+            success: true,
+            message: "Appointment booking created successfully.",
+            data: result,
+        });
+    }
+    catch (error) {
+        console.error("PATIENT BOOKING ERROR:", error);
+        const message = error instanceof Error ? error.message : "Booking failed.";
+        const isPrismaConflict = typeof error === "object" &&
+            error !== null &&
+            "code" in error &&
+            error.code === "P2034";
+        const isConflict = isPrismaConflict ||
+            message.includes("booked") ||
+            message.includes("available") ||
+            message.includes("unavailable");
+        return res.status(isConflict ? 409 : 400).json({
+            success: false,
+            message: isPrismaConflict
+                ? "This slot is being booked by another patient. Please select another time."
+                : message,
+        });
+    }
+});
+// POST /appointments/booking/guest - Guest
+router.post("/booking/guest", async (req, res) => {
+    try {
+        const result = await createBooking(req.body, null);
+        return res.status(201).json({
+            success: true,
+            message: "Guest appointment booking created successfully.",
+            data: result,
+        });
+    }
+    catch (error) {
+        console.error("GUEST BOOKING ERROR:", error);
+        const message = error instanceof Error ? error.message : "Booking failed.";
+        const isPrismaConflict = typeof error === "object" &&
+            error !== null &&
+            "code" in error &&
+            error.code === "P2034";
+        const isConflict = isPrismaConflict ||
+            message.includes("booked") ||
+            message.includes("available") ||
+            message.includes("unavailable");
+        return res.status(isConflict ? 409 : 400).json({
+            success: false,
+            message: isPrismaConflict
+                ? "This slot is being booked by another patient. Please select another time."
+                : message,
+        });
+    }
+});
 /**
  * GET - Active Branches for Public Booking
  * GET /appointments/branches
@@ -149,8 +550,15 @@ router.post("/", auth_1.default, async (req, res) => {
     }
 });
 // GET - All Appointments
-router.get("/", async (req, res) => {
+router.get("/", auth_1.default, async (req, res) => {
     try {
+        const userRole = res.locals.userRole;
+        if (!["ClinicAdmin", "Receptionist"].includes(userRole)) {
+            return res.status(403).json({
+                success: false,
+                message: "You are not authorized to view all appointments.",
+            });
+        }
         const appointments = await prisma_1.default.appointment.findMany({
             orderBy: {
                 appointmentDate: "desc",
@@ -318,6 +726,149 @@ router.get("/doctor/schedule", auth_1.default, async (req, res) => {
         });
     }
 });
+// PATCH /appointments/doctor/:id/status - Start Consultation / Mark Completed
+router.patch("/doctor/:id/status", auth_1.default, async (req, res) => {
+    try {
+        const userRole = res.locals.userRole;
+        const profile = res.locals.profile;
+        const id = Array.isArray(req.params.id)
+            ? req.params.id[0]
+            : req.params.id;
+        const nextStatus = req.body?.status;
+        if (userRole !== "Dentist" || !profile?.id) {
+            return res.status(403).json({
+                success: false,
+                message: "Only dentists can update appointment status.",
+            });
+        }
+        if (!["InProgress", "Completed"].includes(nextStatus)) {
+            return res.status(400).json({
+                success: false,
+                message: "Status must be InProgress or Completed.",
+            });
+        }
+        const existing = await prisma_1.default.appointment.findUnique({
+            where: { id },
+        });
+        if (!existing || existing.dentistId !== profile.id) {
+            return res.status(404).json({
+                success: false,
+                message: "Appointment not found.",
+            });
+        }
+        const allowedTransitions = {
+            Pending: ["InProgress", "Completed"],
+            Confirmed: ["InProgress", "Completed"],
+            CheckedIn: ["InProgress", "Completed"],
+            InProgress: ["Completed"],
+        };
+        if (!(allowedTransitions[existing.status] ?? []).includes(nextStatus)) {
+            return res.status(400).json({
+                success: false,
+                message: `Cannot transition appointment from ${existing.status} to ${nextStatus}.`,
+            });
+        }
+        const updated = await prisma_1.default.appointment.update({
+            where: { id: existing.id },
+            data: { status: nextStatus },
+        });
+        await (0, audit_1.default)({
+            req,
+            action: `DOCTOR_APPOINTMENT_STATUS:${updated.id}:${nextStatus}`,
+            userId: profile.id,
+        });
+        return res.status(200).json({
+            success: true,
+            message: nextStatus === "InProgress"
+                ? "Consultation started."
+                : "Appointment marked as completed.",
+            data: updated,
+        });
+    }
+    catch (error) {
+        console.error("DOCTOR STATUS UPDATE ERROR:", error);
+        return res.status(500).json({
+            success: false,
+            message: "Failed to update appointment status.",
+        });
+    }
+});
+// POST /appointments/doctor/follow-up - Book Follow-Up Visit
+router.post("/doctor/follow-up", auth_1.default, async (req, res) => {
+    try {
+        const userRole = res.locals.userRole;
+        const profile = res.locals.profile;
+        const { sourceAppointmentId, appointmentDate, reason } = req.body;
+        if (userRole !== "Dentist" || !profile?.id) {
+            return res.status(403).json({
+                success: false,
+                message: "Only dentists can book follow-up visits.",
+            });
+        }
+        if (typeof sourceAppointmentId !== "string" ||
+            !sourceAppointmentId.trim() ||
+            typeof appointmentDate !== "string" ||
+            !appointmentDate.trim()) {
+            return res.status(400).json({
+                success: false,
+                message: "Source appointment ID and follow-up date/time are required.",
+            });
+        }
+        const source = await prisma_1.default.appointment.findUnique({
+            where: { id: sourceAppointmentId.trim() },
+        });
+        if (!source || source.dentistId !== profile.id) {
+            return res.status(404).json({
+                success: false,
+                message: "Source appointment not found.",
+            });
+        }
+        const followUpDate = new Date(appointmentDate);
+        if (Number.isNaN(followUpDate.getTime()) || followUpDate <= new Date()) {
+            return res.status(400).json({
+                success: false,
+                message: "Please select a valid future date and time.",
+            });
+        }
+        const followUpEnd = new Date(followUpDate.getTime() + 30 * 60_000);
+        const created = await prisma_1.default.appointment.create({
+            data: {
+                patientId: source.patientId,
+                dentistId: profile.id,
+                branchId: source.branchId,
+                serviceId: source.serviceId,
+                guestName: source.patientId ? null : source.guestName,
+                guestEmail: source.patientId ? null : source.guestEmail,
+                guestPhone: source.patientId ? null : source.guestPhone,
+                appointmentDate: followUpDate,
+                appointmentEnd: followUpEnd,
+                reason: typeof reason === "string" && reason.trim()
+                    ? reason.trim()
+                    : "Follow-Up Visit",
+                status: "Confirmed",
+                paymentOption: "PayAtClinic",
+                paymentStatus: "NotRequired",
+            },
+        });
+        await (0, audit_1.default)({
+            req,
+            action: `DOCTOR_BOOK_FOLLOWUP:${created.id}`,
+            userId: profile.id,
+        });
+        return res.status(201).json({
+            success: true,
+            message: "Follow-up appointment booked successfully.",
+            data: created,
+        });
+    }
+    catch (error) {
+        console.error("DOCTOR FOLLOW-UP ERROR:", error);
+        return res.status(500).json({
+            success: false,
+            message: "Failed to book follow-up appointment.",
+        });
+    }
+});
 // GET - Logged-in Patient's Appointments
 router.get("/mine", auth_1.default, async (_req, res) => {
     try {
@@ -343,6 +894,39 @@ router.get("/mine", auth_1.default, async (_req, res) => {
                         id: true,
                         name: true,
                         avatar: true,
+                        specialty: true,
+                    },
+                },
+                branch: {
+                    select: {
+                        id: true,
+                        name: true,
+                        address: true,
+                    },
+                },
+                chair: {
+                    select: {
+                        id: true,
+                        name: true,
+                        code: true,
+                    },
+                },
+                appointmentServices: {
+                    select: {
+                        id: true,
+                        serviceId: true,
+                        serviceName: true,
+                        durationMins: true,
+                        bufferMins: true,
+                        unitPrice: true,
+                    },
+                },
+                clinicalRecords: {
+                    select: {
+                        id: true,
+                        recordType: true,
+                        title: true,
+                        createdAt: true,
                     },
                 },
             },
@@ -352,12 +936,15 @@ router.get("/mine", auth_1.default, async (_req, res) => {
             ["Pending", "Confirmed", "CheckedIn", "InProgress"].includes(appointment.status))
             .sort((a, b) => a.appointmentDate.getTime() -
             b.appointmentDate.getTime());
-        const pastAppointments = appointments.filter((appointment) => appointment.appointmentDate < now ||
-            ["Completed", "Cancelled"].includes(appointment.status));
+        const canceledAppointments = appointments.filter((appointment) => appointment.status === "Cancelled");
+        const pastAppointments = appointments.filter((appointment) => appointment.status !== "Cancelled" &&
+            (appointment.appointmentDate < now ||
+                appointment.status === "Completed"));
         const stats = {
             total: appointments.length,
             upcoming: upcomingAppointments.length,
             completed: appointments.filter((appointment) => appointment.status === "Completed").length,
+            canceled: canceledAppointments.length,
         };
         return res.status(200).json({
             success: true,
@@ -366,6 +953,7 @@ router.get("/mine", auth_1.default, async (_req, res) => {
                 stats,
                 upcomingAppointments,
                 pastAppointments,
+                canceledAppointments,
             },
         });
     }
@@ -492,6 +1080,326 @@ router.post("/guest/lookup", async (req, res) => {
         });
     }
 });
+const TWELVE_HOURS_MS = 12 * 60 * 60 * 1000;
+// POST /appointments/:id/reschedule - Patient Self-Service (12h Policy)
+router.post("/:id/reschedule", auth_1.default, async (req, res) => {
+    try {
+        const userRole = res.locals.userRole;
+        const profile = res.locals.profile;
+        const id = Array.isArray(req.params.id)
+            ? req.params.id[0]
+            : req.params.id;
+        const { appointmentDate } = req.body;
+        if (userRole !== "Patient" || !profile?.id) {
+            return res.status(403).json({
+                success: false,
+                message: "Only patients can reschedule their appointments.",
+            });
+        }
+        if (typeof appointmentDate !== "string" ||
+            (!appointmentDate.endsWith("Z") &&
+                !/[+-]\d{2}:\d{2}$/.test(appointmentDate))) {
+            return res.status(400).json({
+                success: false,
+                message: "Please provide a valid appointment date with timezone.",
+            });
+        }
+        const newStart = new Date(appointmentDate);
+        if (Number.isNaN(newStart.getTime()) || newStart <= new Date()) {
+            return res.status(400).json({
+                success: false,
+                message: "Please select a future appointment slot.",
+            });
+        }
+        await releaseExpiredBookingLocks();
+        const updated = await prisma_1.default.$transaction(async (tx) => {
+            const existing = await tx.appointment.findUnique({
+                where: { id },
+                include: {
+                    appointmentServices: true,
+                    service: true,
+                },
+            });
+            if (!existing || existing.patientId !== profile.id) {
+                throw new Error("NOT_FOUND:Appointment not found.");
+            }
+            if (!["Pending", "Confirmed"].includes(existing.status)) {
+                throw new Error("POLICY:Only upcoming pending or confirmed appointments can be rescheduled.");
+            }
+            if (existing.appointmentDate.getTime() - Date.now() <
+                TWELVE_HOURS_MS) {
+                throw new Error("POLICY:Online rescheduling is only available up to 12 hours before the scheduled appointment. Please contact reception for assistance.");
+            }
+            if (!existing.branchId) {
+                throw new Error("POLICY:This appointment is missing branch information. Please contact reception.");
+            }
+            const totalDuration = existing.appointmentServices.length > 0
+                ? existing.appointmentServices.reduce((sum, s) => sum +
+                    s.durationMins +
+                    Math.max(s.bufferMins, 10), 0)
+                : existing.service
+                    ? existing.service.durationMins +
+                        Math.max(existing.service.bufferMins, 10)
+                    : 40;
+            const newEnd = new Date(newStart.getTime() + totalDuration * 60_000);
+            const clinicDate = new Date(newStart.getTime() + 6 * 60 * 60 * 1000)
+                .toISOString()
+                .slice(0, 10);
+            const dayStart = new Date(`${clinicDate}T00:00:00+06:00`);
+            const dayOfWeek = new Date(`${clinicDate}T00:00:00Z`).getUTCDay();
+            const [schedules, leaves] = await Promise.all([
+                tx.dentistSchedule.findMany({
+                    where: {
+                        dentistId: existing.dentistId,
+                        branchId: existing.branchId,
+                        dayOfWeek,
+                        isActive: true,
+                    },
+                    include: { breaks: true },
+                }),
+                tx.dentistLeave.findMany({
+                    where: {
+                        dentistId: existing.dentistId,
+                        startAt: { lt: newEnd },
+                        endAt: { gt: newStart },
+                    },
+                }),
+            ]);
+            const startMinute = Math.floor((newStart.getTime() - dayStart.getTime()) / 60_000);
+            const endMinute = startMinute + totalDuration;
+            const validSchedule = schedules.find((schedule) => {
+                if (startMinute < schedule.startMinute ||
+                    endMinute > schedule.endMinute ||
+                    (startMinute - schedule.startMinute) %
+                        SLOT_INTERVAL_MINS !==
+                        0) {
+                    return false;
+                }
+                return !schedule.breaks.some((b) => startMinute < b.endMinute &&
+                    endMinute > b.startMinute);
+            });
+            if (!validSchedule) {
+                throw new Error("CONFLICT:Selected time is outside the dentist's schedule or overlaps a break.");
+            }
+            if (leaves.some((leave) => overlaps(newStart, newEnd, leave.startAt, leave.endAt))) {
+                throw new Error("CONFLICT:The dentist is unavailable at the selected time.");
+            }
+            const now = new Date();
+            const activeBookingWhere = {
+                OR: [
+                    { status: { not: "PendingLock" } },
+                    {
+                        status: "PendingLock",
+                        lockExpiresAt: { gt: now },
+                    },
+                ],
+            };
+            const [dentistConflicts, chairs] = await Promise.all([
+                tx.appointment.findMany({
+                    where: {
+                        id: { not: existing.id },
+                        dentistId: existing.dentistId,
+                        AND: [
+                            { appointmentDate: { lt: newEnd } },
+                            {
+                                OR: [
+                                    {
+                                        appointmentEnd: {
+                                            gt: newStart,
+                                        },
+                                    },
+                                    {
+                                        appointmentEnd: null,
+                                        appointmentDate: {
+                                            gt: new Date(newStart.getTime() -
+                                                30 * 60_000),
+                                        },
+                                    },
+                                ],
+                            },
+                        ],
+                        status: {
+                            in: ACTIVE_APPOINTMENT_STATUSES,
+                        },
+                        ...activeBookingWhere,
+                    },
+                    select: { id: true },
+                }),
+                tx.clinicChair.findMany({
+                    where: {
+                        branchId: existing.branchId,
+                        isActive: true,
+                    },
+                    orderBy: { name: "asc" },
+                }),
+            ]);
+            if (dentistConflicts.length > 0) {
+                throw new Error("CONFLICT:This dentist's time slot is already booked.");
+            }
+            const chairConflicts = await tx.appointment.findMany({
+                where: {
+                    id: { not: existing.id },
+                    branchId: existing.branchId,
+                    chairId: { not: null },
+                    AND: [
+                        { appointmentDate: { lt: newEnd } },
+                        {
+                            OR: [
+                                { appointmentEnd: { gt: newStart } },
+                                {
+                                    appointmentEnd: null,
+                                    appointmentDate: {
+                                        gt: new Date(newStart.getTime() -
+                                            30 * 60_000),
+                                    },
+                                },
+                            ],
+                        },
+                    ],
+                    status: {
+                        in: ACTIVE_APPOINTMENT_STATUSES,
+                    },
+                    ...activeBookingWhere,
+                },
+                select: { chairId: true },
+            });
+            const busyChairIds = new Set(chairConflicts.map((c) => c.chairId));
+            const availableChair = chairs.find((c) => !busyChairIds.has(c.id));
+            if (!availableChair) {
+                throw new Error("CONFLICT:No chair is available for the selected time slot.");
+            }
+            return tx.appointment.update({
+                where: { id: existing.id },
+                data: {
+                    appointmentDate: newStart,
+                    appointmentEnd: newEnd,
+                    chairId: availableChair.id,
+                },
+                include: {
+                    dentist: {
+                        select: {
+                            id: true,
+                            name: true,
+                            avatar: true,
+                            specialty: true,
+                        },
+                    },
+                    branch: {
+                        select: { id: true, name: true, address: true },
+                    },
+                    chair: {
+                        select: { id: true, name: true, code: true },
+                    },
+                    appointmentServices: true,
+                },
+            });
+        }, { isolationLevel: "Serializable" });
+        await (0, audit_1.default)({
+            req,
+            action: `PATIENT_APPOINTMENT_RESCHEDULE:${updated.id}`,
+            userId: profile.id,
+        });
+        return res.status(200).json({
+            success: true,
+            message: "Appointment rescheduled successfully.",
+            data: updated,
+        });
+    }
+    catch (error) {
+        console.error("PATIENT RESCHEDULE ERROR:", error);
+        const raw = error instanceof Error
+            ? error.message
+            : "Failed to reschedule appointment.";
+        if (raw.startsWith("NOT_FOUND:")) {
+            return res.status(404).json({
+                success: false,
+                message: raw.replace("NOT_FOUND:", ""),
+            });
+        }
+        if (raw.startsWith("CONFLICT:")) {
+            return res.status(409).json({
+                success: false,
+                message: raw.replace("CONFLICT:", ""),
+            });
+        }
+        return res.status(400).json({
+            success: false,
+            message: raw.replace(/^POLICY:/, ""),
+        });
+    }
+});
+// POST /appointments/:id/cancel - Patient Self-Service (12h Policy)
+router.post("/:id/cancel", auth_1.default, async (req, res) => {
+    try {
+        const userRole = res.locals.userRole;
+        const profile = res.locals.profile;
+        const id = Array.isArray(req.params.id)
+            ? req.params.id[0]
+            : req.params.id;
+        const reason = typeof req.body?.reason === "string"
+            ? req.body.reason.trim()
+            : "";
+        if (userRole !== "Patient" || !profile?.id) {
+            return res.status(403).json({
+                success: false,
+                message: "Only patients can cancel their appointments.",
+            });
+        }
+        const existing = await prisma_1.default.appointment.findUnique({
+            where: { id },
+        });
+        if (!existing || existing.patientId !== profile.id) {
+            return res.status(404).json({
+                success: false,
+                message: "Appointment not found.",
+            });
+        }
+        if (!["Pending", "Confirmed"].includes(existing.status)) {
+            return res.status(400).json({
+                success: false,
+                message: "Only upcoming pending or confirmed appointments can be cancelled.",
+            });
+        }
+        if (existing.appointmentDate.getTime() - Date.now() <
+            TWELVE_HOURS_MS) {
+            return res.status(400).json({
+                success: false,
+                message: "Online cancellation is only allowed up to 12 hours before the appointment. Please contact reception for assistance.",
+            });
+        }
+        const updated = await prisma_1.default.appointment.update({
+            where: { id: existing.id },
+            data: {
+                status: "Cancelled",
+                lockExpiresAt: null,
+                ...(reason
+                    ? {
+                        reason: existing.reason
+                            ? `${existing.reason} [Cancelled: ${reason}]`
+                            : `Cancelled: ${reason}`,
+                    }
+                    : {}),
+            },
+        });
+        await (0, audit_1.default)({
+            req,
+            action: `PATIENT_APPOINTMENT_CANCEL:${updated.id}`,
+            userId: profile.id,
+        });
+        return res.status(200).json({
+            success: true,
+            message: "Appointment cancelled successfully.",
+            data: updated,
+        });
+    }
+    catch (error) {
+        console.error("PATIENT CANCEL ERROR:", error);
+        return res.status(500).json({
+            success: false,
+            message: "Failed to cancel appointment.",
+        });
+    }
+});
 /**
  * GET - Active Services for Public Booking
  * GET /appointments/services
@@ -555,11 +1463,13 @@ router.get("/availability", async (req, res) => {
             typeof date !== "string" ||
             !isValidDateString(date) ||
             serviceIds.length === 0) {
+            // await releaseExpiredBookingLocks();
             return res.status(400).json({
                 success: false,
                 message: "Branch, dentist, valid date and at least one service are required.",
             });
         }
+        await releaseExpiredBookingLocks();
         const branch = await prisma_1.default.branch.findFirst({
             where: {
                 id: branchId,
@@ -587,6 +1497,12 @@ router.get("/availability", async (req, res) => {
                 },
             },
         });
+        const dentist = await prisma_1.default.user.findUnique({
+            where: { id: dentistId },
+            select: {
+                specialty: true,
+            },
+        });
         if (!dentistAssignment) {
             return res.status(404).json({
                 success: false,
@@ -603,6 +1519,7 @@ router.get("/availability", async (req, res) => {
             select: {
                 id: true,
                 name: true,
+                category: true,
                 durationMins: true,
                 bufferMins: true,
                 basePrice: true,
@@ -612,6 +1529,17 @@ router.get("/availability", async (req, res) => {
             return res.status(400).json({
                 success: false,
                 message: "One or more selected services are invalid.",
+            });
+        }
+        const requiredCategories = [
+            ...new Set(services.map((service) => service.category.trim().toLowerCase())),
+        ];
+        if (requiredCategories.length > 1 ||
+            (requiredCategories.length === 1 &&
+                dentist?.specialty?.trim().toLowerCase() !== requiredCategories[0])) {
+            return res.status(400).json({
+                success: false,
+                message: "This dentist is not qualified for the selected treatment.",
             });
         }
         // Procedure duration + sanitization buffer.
@@ -650,16 +1578,12 @@ router.get("/availability", async (req, res) => {
                 },
             });
         }
-        const [leaves, chairs, appointments] = await Promise.all([
+        const [leaves, chairs, dentistAppointments, chairAppointments] = await Promise.all([
             prisma_1.default.dentistLeave.findMany({
                 where: {
                     dentistId,
-                    startAt: {
-                        lt: dayEnd,
-                    },
-                    endAt: {
-                        gt: dayStart,
-                    },
+                    startAt: { lt: dayEnd },
+                    endAt: { gt: dayStart },
                 },
                 select: {
                     startAt: true,
@@ -677,10 +1601,32 @@ router.get("/availability", async (req, res) => {
                     code: true,
                 },
             }),
+            // Selected dentist's appointments.
             prisma_1.default.appointment.findMany({
                 where: {
                     dentistId,
                     branchId,
+                    appointmentDate: {
+                        gte: dayStart,
+                        lt: dayEnd,
+                    },
+                    status: {
+                        in: ACTIVE_APPOINTMENT_STATUSES,
+                    },
+                },
+                select: {
+                    id: true,
+                    appointmentDate: true,
+                    appointmentEnd: true,
+                    status: true,
+                    lockExpiresAt: true,
+                },
+            }),
+            // All appointments occupying chairs in this branch.
+            prisma_1.default.appointment.findMany({
+                where: {
+                    branchId,
+                    chairId: { not: null },
                     appointmentDate: {
                         gte: dayStart,
                         lt: dayEnd,
@@ -700,14 +1646,14 @@ router.get("/availability", async (req, res) => {
             }),
         ]);
         const now = new Date();
-        const validAppointments = appointments.filter((appointment) => {
-            if (appointment.status === "PendingLock" &&
-                appointment.lockExpiresAt &&
-                appointment.lockExpiresAt <= now) {
-                return false;
-            }
-            return true;
-        });
+        const isValidAppointment = (appointment) => {
+            if (appointment.status !== "PendingLock")
+                return true;
+            return Boolean(appointment.lockExpiresAt &&
+                appointment.lockExpiresAt > now);
+        };
+        const validAppointments = dentistAppointments.filter(isValidAppointment);
+        const validChairAppointments = chairAppointments.filter(isValidAppointment);
         console.log("========== BOOKING AVAILABILITY DEBUG ==========");
         console.log("Date:", date);
         console.log("Day of Week:", dayOfWeek);
@@ -723,7 +1669,8 @@ router.get("/availability", async (req, res) => {
         })));
         console.log("Active Chairs:", chairs);
         console.log("Dentist Leaves:", leaves);
-        console.log("Appointments:", validAppointments);
+        console.log("Dentist Appointments:", validAppointments);
+        console.log("Chair Appointments:", validChairAppointments);
         console.log("Required Duration:", totalDuration);
         const slots = [];
         if (chairs.length > 0) {
@@ -758,7 +1705,7 @@ router.get("/availability", async (req, res) => {
                     if (dentistBusy)
                         continue;
                     // Check chair availability.
-                    const busyChairIds = new Set(validAppointments
+                    const busyChairIds = new Set(validChairAppointments
                         .filter((appointment) => {
                         if (!appointment.chairId)
                             return false;
@@ -819,13 +1766,58 @@ router.get("/availability", async (req, res) => {
 });
 /**
  * GET - Active Dentists for Public Booking
- * GET /appointments/doctors?branchId=...
+ * GET /appointments/doctors?branchId=...&serviceIds=id1,id2
  */
 router.get("/doctors", async (req, res) => {
     try {
         const branchId = typeof req.query.branchId === "string"
             ? req.query.branchId
             : undefined;
+        const serviceIds = typeof req.query.serviceIds === "string"
+            ? [...new Set(req.query.serviceIds.split(",").filter(Boolean))]
+            : [];
+        let requiredCategory;
+        if (serviceIds.length > 0) {
+            const services = await prisma_1.default.dentalService.findMany({
+                where: {
+                    id: { in: serviceIds },
+                    isActive: true,
+                },
+                select: {
+                    id: true,
+                    category: true,
+                },
+            });
+            if (services.length !== serviceIds.length) {
+                return res.status(400).json({
+                    success: false,
+                    message: "One or more selected services are invalid.",
+                });
+            }
+            const categories = [
+                ...new Set(services.map((service) => service.category.trim().toLowerCase())),
+            ];
+            if (categories.length > 1) {
+                return res.status(200).json({
+                    success: true,
+                    message: "Selected treatments require different specialties.",
+                    data: [],
+                });
+            }
+            requiredCategory = categories[0];
+        }
+        const dentistWhere = {
+            role: "Dentist",
+            isActive: true,
+            ...(requiredCategory
+                ? {
+                    specialty: {
+                        equals: requiredCategory,
+                        mode: "insensitive",
+                    },
+                }
+                : {}),
+        };
         if (branchId) {
             const branch = await prisma_1.default.branch.findFirst({
                 where: {
@@ -845,10 +1837,7 @@ router.get("/doctors", async (req, res) => {
             const assignments = await prisma_1.default.dentistBranch.findMany({
                 where: {
                     branchId,
-                    dentist: {
-                        role: "Dentist",
-                        isActive: true,
-                    },
+                    dentist: dentistWhere,
                 },
                 select: {
                     dentist: {
@@ -858,7 +1847,13 @@ router.get("/doctors", async (req, res) => {
                             avatar: true,
                             email: true,
                             phone: true,
+                            specialty: true,
                         },
+                    },
+                },
+                orderBy: {
+                    dentist: {
+                        name: "asc",
                     },
                 },
             });
@@ -869,16 +1864,14 @@ router.get("/doctors", async (req, res) => {
             });
         }
         const doctors = await prisma_1.default.user.findMany({
-            where: {
-                role: "Dentist",
-                isActive: true,
-            },
+            where: dentistWhere,
             select: {
                 id: true,
                 name: true,
                 avatar: true,
                 email: true,
                 phone: true,
+                specialty: true,
             },
             orderBy: {
                 name: "asc",
@@ -1189,9 +2182,16 @@ router.get("/calendar/schedule", auth_1.default, async (req, res) => {
                 leaves: doctorLeaves,
             };
         });
-        const workingSchedules = schedules.filter((schedule) => !leaves.some((leave) => leave.dentistId === schedule.dentistId &&
-            leave.startAt < end &&
-            leave.endAt > start));
+        // const workingSchedules = schedules.filter(
+        //     (schedule) =>
+        //         !leaves.some(
+        //             (leave) =>
+        //                 leave.dentistId === schedule.dentistId &&
+        //                 leave.startAt < end &&
+        //                 leave.endAt > start
+        //         )
+        // );
+        const workingSchedules = schedules;
         const startMinute = workingSchedules.length > 0
             ? Math.min(...workingSchedules.map((item) => item.startMinute))
             : null;
@@ -1246,6 +2246,7 @@ router.get("/calendar", auth_1.default, async (req, res) => {
                 message: "Invalid calendar date range.",
             });
         }
+        await releaseExpiredBookingLocks();
         const appointments = await prisma_1.default.appointment.findMany({
             where: {
                 appointmentDate: {

@@ -74,7 +74,13 @@ export const ModelName = {
   TreatmentPlan: 'TreatmentPlan',
   TreatmentPlanItem: 'TreatmentPlanItem',
   PaymentTransaction: 'PaymentTransaction',
-  ClinicalNote: 'ClinicalNote'
+  ClinicalNote: 'ClinicalNote',
+  DentalMedicine: 'DentalMedicine',
+  Prescription: 'Prescription',
+  PrescriptionItem: 'PrescriptionItem',
+  PostOpInstruction: 'PostOpInstruction',
+  TreatmentPlanPayment: 'TreatmentPlanPayment',
+  PostOpTemplate: 'PostOpTemplate'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -454,6 +460,7 @@ export const TreatmentPlanScalarFieldEnum = {
   totalCost: 'totalCost',
   depositAmount: 'depositAmount',
   consentedAt: 'consentedAt',
+  appointmentId: 'appointmentId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -516,6 +523,115 @@ export const ClinicalNoteScalarFieldEnum = {
 } as const
 
 export type ClinicalNoteScalarFieldEnum = (typeof ClinicalNoteScalarFieldEnum)[keyof typeof ClinicalNoteScalarFieldEnum]
+
+
+export const DentalMedicineScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  genericName: 'genericName',
+  category: 'category',
+  strength: 'strength',
+  dosageForm: 'dosageForm',
+  defaultDosage: 'defaultDosage',
+  defaultFrequency: 'defaultFrequency',
+  defaultDuration: 'defaultDuration',
+  instructions: 'instructions',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DentalMedicineScalarFieldEnum = (typeof DentalMedicineScalarFieldEnum)[keyof typeof DentalMedicineScalarFieldEnum]
+
+
+export const PrescriptionScalarFieldEnum = {
+  id: 'id',
+  patientId: 'patientId',
+  dentistId: 'dentistId',
+  appointmentId: 'appointmentId',
+  title: 'title',
+  diagnosis: 'diagnosis',
+  notes: 'notes',
+  status: 'status',
+  dentistName: 'dentistName',
+  dentistLicenseNo: 'dentistLicenseNo',
+  signatureUrl: 'signatureUrl',
+  pdfStorageKey: 'pdfStorageKey',
+  issuedAt: 'issuedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PrescriptionScalarFieldEnum = (typeof PrescriptionScalarFieldEnum)[keyof typeof PrescriptionScalarFieldEnum]
+
+
+export const PrescriptionItemScalarFieldEnum = {
+  id: 'id',
+  prescriptionId: 'prescriptionId',
+  medicineId: 'medicineId',
+  medicineName: 'medicineName',
+  strength: 'strength',
+  dosage: 'dosage',
+  frequency: 'frequency',
+  duration: 'duration',
+  quantity: 'quantity',
+  instructions: 'instructions',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PrescriptionItemScalarFieldEnum = (typeof PrescriptionItemScalarFieldEnum)[keyof typeof PrescriptionItemScalarFieldEnum]
+
+
+export const PostOpInstructionScalarFieldEnum = {
+  id: 'id',
+  patientId: 'patientId',
+  dentistId: 'dentistId',
+  treatmentPlanItemId: 'treatmentPlanItemId',
+  title: 'title',
+  procedure: 'procedure',
+  content: 'content',
+  status: 'status',
+  publishedAt: 'publishedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PostOpInstructionScalarFieldEnum = (typeof PostOpInstructionScalarFieldEnum)[keyof typeof PostOpInstructionScalarFieldEnum]
+
+
+export const TreatmentPlanPaymentScalarFieldEnum = {
+  id: 'id',
+  treatmentPlanId: 'treatmentPlanId',
+  gateway: 'gateway',
+  tranId: 'tranId',
+  valId: 'valId',
+  bankTranId: 'bankTranId',
+  sessionKey: 'sessionKey',
+  amount: 'amount',
+  currency: 'currency',
+  status: 'status',
+  rawPayload: 'rawPayload',
+  verifiedAt: 'verifiedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TreatmentPlanPaymentScalarFieldEnum = (typeof TreatmentPlanPaymentScalarFieldEnum)[keyof typeof TreatmentPlanPaymentScalarFieldEnum]
+
+
+export const PostOpTemplateScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  procedure: 'procedure',
+  content: 'content',
+  category: 'category',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PostOpTemplateScalarFieldEnum = (typeof PostOpTemplateScalarFieldEnum)[keyof typeof PostOpTemplateScalarFieldEnum]
 
 
 export const SortOrder = {

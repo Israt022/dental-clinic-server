@@ -420,7 +420,13 @@ export const ModelName = {
   TreatmentPlan: 'TreatmentPlan',
   TreatmentPlanItem: 'TreatmentPlanItem',
   PaymentTransaction: 'PaymentTransaction',
-  ClinicalNote: 'ClinicalNote'
+  ClinicalNote: 'ClinicalNote',
+  DentalMedicine: 'DentalMedicine',
+  Prescription: 'Prescription',
+  PrescriptionItem: 'PrescriptionItem',
+  PostOpInstruction: 'PostOpInstruction',
+  TreatmentPlanPayment: 'TreatmentPlanPayment',
+  PostOpTemplate: 'PostOpTemplate'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -436,7 +442,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "medicalIntake" | "appointment" | "appointmentService" | "branch" | "dentistBranch" | "dentistSchedule" | "dentistScheduleBreak" | "dentistLeave" | "clinicChair" | "otpVerification" | "phoneOtpSession" | "auditLog" | "blogPost" | "heroBanner" | "faqItem" | "dentalService" | "dentalRecord" | "toothCondition" | "toothConditionHistory" | "treatmentPlan" | "treatmentPlanItem" | "paymentTransaction" | "clinicalNote"
+    modelProps: "user" | "medicalIntake" | "appointment" | "appointmentService" | "branch" | "dentistBranch" | "dentistSchedule" | "dentistScheduleBreak" | "dentistLeave" | "clinicChair" | "otpVerification" | "phoneOtpSession" | "auditLog" | "blogPost" | "heroBanner" | "faqItem" | "dentalService" | "dentalRecord" | "toothCondition" | "toothConditionHistory" | "treatmentPlan" | "treatmentPlanItem" | "paymentTransaction" | "clinicalNote" | "dentalMedicine" | "prescription" | "prescriptionItem" | "postOpInstruction" | "treatmentPlanPayment" | "postOpTemplate"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2216,6 +2222,450 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    DentalMedicine: {
+      payload: Prisma.$DentalMedicinePayload<ExtArgs>
+      fields: Prisma.DentalMedicineFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.DentalMedicineFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentalMedicinePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.DentalMedicineFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentalMedicinePayload>
+        }
+        findFirst: {
+          args: Prisma.DentalMedicineFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentalMedicinePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.DentalMedicineFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentalMedicinePayload>
+        }
+        findMany: {
+          args: Prisma.DentalMedicineFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentalMedicinePayload>[]
+        }
+        create: {
+          args: Prisma.DentalMedicineCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentalMedicinePayload>
+        }
+        createMany: {
+          args: Prisma.DentalMedicineCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.DentalMedicineCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentalMedicinePayload>[]
+        }
+        delete: {
+          args: Prisma.DentalMedicineDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentalMedicinePayload>
+        }
+        update: {
+          args: Prisma.DentalMedicineUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentalMedicinePayload>
+        }
+        deleteMany: {
+          args: Prisma.DentalMedicineDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.DentalMedicineUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.DentalMedicineUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentalMedicinePayload>[]
+        }
+        upsert: {
+          args: Prisma.DentalMedicineUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DentalMedicinePayload>
+        }
+        aggregate: {
+          args: Prisma.DentalMedicineAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDentalMedicine>
+        }
+        groupBy: {
+          args: Prisma.DentalMedicineGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DentalMedicineGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.DentalMedicineCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DentalMedicineCountAggregateOutputType> | number
+        }
+      }
+    }
+    Prescription: {
+      payload: Prisma.$PrescriptionPayload<ExtArgs>
+      fields: Prisma.PrescriptionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PrescriptionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PrescriptionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PrescriptionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PrescriptionPayload>
+        }
+        findFirst: {
+          args: Prisma.PrescriptionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PrescriptionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PrescriptionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PrescriptionPayload>
+        }
+        findMany: {
+          args: Prisma.PrescriptionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PrescriptionPayload>[]
+        }
+        create: {
+          args: Prisma.PrescriptionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PrescriptionPayload>
+        }
+        createMany: {
+          args: Prisma.PrescriptionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PrescriptionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PrescriptionPayload>[]
+        }
+        delete: {
+          args: Prisma.PrescriptionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PrescriptionPayload>
+        }
+        update: {
+          args: Prisma.PrescriptionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PrescriptionPayload>
+        }
+        deleteMany: {
+          args: Prisma.PrescriptionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PrescriptionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PrescriptionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PrescriptionPayload>[]
+        }
+        upsert: {
+          args: Prisma.PrescriptionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PrescriptionPayload>
+        }
+        aggregate: {
+          args: Prisma.PrescriptionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePrescription>
+        }
+        groupBy: {
+          args: Prisma.PrescriptionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PrescriptionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PrescriptionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PrescriptionCountAggregateOutputType> | number
+        }
+      }
+    }
+    PrescriptionItem: {
+      payload: Prisma.$PrescriptionItemPayload<ExtArgs>
+      fields: Prisma.PrescriptionItemFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PrescriptionItemFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PrescriptionItemPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PrescriptionItemFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PrescriptionItemPayload>
+        }
+        findFirst: {
+          args: Prisma.PrescriptionItemFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PrescriptionItemPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PrescriptionItemFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PrescriptionItemPayload>
+        }
+        findMany: {
+          args: Prisma.PrescriptionItemFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PrescriptionItemPayload>[]
+        }
+        create: {
+          args: Prisma.PrescriptionItemCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PrescriptionItemPayload>
+        }
+        createMany: {
+          args: Prisma.PrescriptionItemCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PrescriptionItemCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PrescriptionItemPayload>[]
+        }
+        delete: {
+          args: Prisma.PrescriptionItemDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PrescriptionItemPayload>
+        }
+        update: {
+          args: Prisma.PrescriptionItemUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PrescriptionItemPayload>
+        }
+        deleteMany: {
+          args: Prisma.PrescriptionItemDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PrescriptionItemUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PrescriptionItemUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PrescriptionItemPayload>[]
+        }
+        upsert: {
+          args: Prisma.PrescriptionItemUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PrescriptionItemPayload>
+        }
+        aggregate: {
+          args: Prisma.PrescriptionItemAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePrescriptionItem>
+        }
+        groupBy: {
+          args: Prisma.PrescriptionItemGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PrescriptionItemGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PrescriptionItemCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PrescriptionItemCountAggregateOutputType> | number
+        }
+      }
+    }
+    PostOpInstruction: {
+      payload: Prisma.$PostOpInstructionPayload<ExtArgs>
+      fields: Prisma.PostOpInstructionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PostOpInstructionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PostOpInstructionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PostOpInstructionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PostOpInstructionPayload>
+        }
+        findFirst: {
+          args: Prisma.PostOpInstructionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PostOpInstructionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PostOpInstructionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PostOpInstructionPayload>
+        }
+        findMany: {
+          args: Prisma.PostOpInstructionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PostOpInstructionPayload>[]
+        }
+        create: {
+          args: Prisma.PostOpInstructionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PostOpInstructionPayload>
+        }
+        createMany: {
+          args: Prisma.PostOpInstructionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PostOpInstructionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PostOpInstructionPayload>[]
+        }
+        delete: {
+          args: Prisma.PostOpInstructionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PostOpInstructionPayload>
+        }
+        update: {
+          args: Prisma.PostOpInstructionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PostOpInstructionPayload>
+        }
+        deleteMany: {
+          args: Prisma.PostOpInstructionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PostOpInstructionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PostOpInstructionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PostOpInstructionPayload>[]
+        }
+        upsert: {
+          args: Prisma.PostOpInstructionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PostOpInstructionPayload>
+        }
+        aggregate: {
+          args: Prisma.PostOpInstructionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePostOpInstruction>
+        }
+        groupBy: {
+          args: Prisma.PostOpInstructionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PostOpInstructionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PostOpInstructionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PostOpInstructionCountAggregateOutputType> | number
+        }
+      }
+    }
+    TreatmentPlanPayment: {
+      payload: Prisma.$TreatmentPlanPaymentPayload<ExtArgs>
+      fields: Prisma.TreatmentPlanPaymentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TreatmentPlanPaymentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentPlanPaymentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TreatmentPlanPaymentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentPlanPaymentPayload>
+        }
+        findFirst: {
+          args: Prisma.TreatmentPlanPaymentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentPlanPaymentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TreatmentPlanPaymentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentPlanPaymentPayload>
+        }
+        findMany: {
+          args: Prisma.TreatmentPlanPaymentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentPlanPaymentPayload>[]
+        }
+        create: {
+          args: Prisma.TreatmentPlanPaymentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentPlanPaymentPayload>
+        }
+        createMany: {
+          args: Prisma.TreatmentPlanPaymentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TreatmentPlanPaymentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentPlanPaymentPayload>[]
+        }
+        delete: {
+          args: Prisma.TreatmentPlanPaymentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentPlanPaymentPayload>
+        }
+        update: {
+          args: Prisma.TreatmentPlanPaymentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentPlanPaymentPayload>
+        }
+        deleteMany: {
+          args: Prisma.TreatmentPlanPaymentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TreatmentPlanPaymentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TreatmentPlanPaymentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentPlanPaymentPayload>[]
+        }
+        upsert: {
+          args: Prisma.TreatmentPlanPaymentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentPlanPaymentPayload>
+        }
+        aggregate: {
+          args: Prisma.TreatmentPlanPaymentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTreatmentPlanPayment>
+        }
+        groupBy: {
+          args: Prisma.TreatmentPlanPaymentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TreatmentPlanPaymentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TreatmentPlanPaymentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TreatmentPlanPaymentCountAggregateOutputType> | number
+        }
+      }
+    }
+    PostOpTemplate: {
+      payload: Prisma.$PostOpTemplatePayload<ExtArgs>
+      fields: Prisma.PostOpTemplateFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PostOpTemplateFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PostOpTemplatePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PostOpTemplateFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PostOpTemplatePayload>
+        }
+        findFirst: {
+          args: Prisma.PostOpTemplateFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PostOpTemplatePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PostOpTemplateFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PostOpTemplatePayload>
+        }
+        findMany: {
+          args: Prisma.PostOpTemplateFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PostOpTemplatePayload>[]
+        }
+        create: {
+          args: Prisma.PostOpTemplateCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PostOpTemplatePayload>
+        }
+        createMany: {
+          args: Prisma.PostOpTemplateCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PostOpTemplateCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PostOpTemplatePayload>[]
+        }
+        delete: {
+          args: Prisma.PostOpTemplateDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PostOpTemplatePayload>
+        }
+        update: {
+          args: Prisma.PostOpTemplateUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PostOpTemplatePayload>
+        }
+        deleteMany: {
+          args: Prisma.PostOpTemplateDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PostOpTemplateUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PostOpTemplateUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PostOpTemplatePayload>[]
+        }
+        upsert: {
+          args: Prisma.PostOpTemplateUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PostOpTemplatePayload>
+        }
+        aggregate: {
+          args: Prisma.PostOpTemplateAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePostOpTemplate>
+        }
+        groupBy: {
+          args: Prisma.PostOpTemplateGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PostOpTemplateGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PostOpTemplateCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PostOpTemplateCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -2616,6 +3066,7 @@ export const TreatmentPlanScalarFieldEnum = {
   totalCost: 'totalCost',
   depositAmount: 'depositAmount',
   consentedAt: 'consentedAt',
+  appointmentId: 'appointmentId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -2678,6 +3129,115 @@ export const ClinicalNoteScalarFieldEnum = {
 } as const
 
 export type ClinicalNoteScalarFieldEnum = (typeof ClinicalNoteScalarFieldEnum)[keyof typeof ClinicalNoteScalarFieldEnum]
+
+
+export const DentalMedicineScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  genericName: 'genericName',
+  category: 'category',
+  strength: 'strength',
+  dosageForm: 'dosageForm',
+  defaultDosage: 'defaultDosage',
+  defaultFrequency: 'defaultFrequency',
+  defaultDuration: 'defaultDuration',
+  instructions: 'instructions',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DentalMedicineScalarFieldEnum = (typeof DentalMedicineScalarFieldEnum)[keyof typeof DentalMedicineScalarFieldEnum]
+
+
+export const PrescriptionScalarFieldEnum = {
+  id: 'id',
+  patientId: 'patientId',
+  dentistId: 'dentistId',
+  appointmentId: 'appointmentId',
+  title: 'title',
+  diagnosis: 'diagnosis',
+  notes: 'notes',
+  status: 'status',
+  dentistName: 'dentistName',
+  dentistLicenseNo: 'dentistLicenseNo',
+  signatureUrl: 'signatureUrl',
+  pdfStorageKey: 'pdfStorageKey',
+  issuedAt: 'issuedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PrescriptionScalarFieldEnum = (typeof PrescriptionScalarFieldEnum)[keyof typeof PrescriptionScalarFieldEnum]
+
+
+export const PrescriptionItemScalarFieldEnum = {
+  id: 'id',
+  prescriptionId: 'prescriptionId',
+  medicineId: 'medicineId',
+  medicineName: 'medicineName',
+  strength: 'strength',
+  dosage: 'dosage',
+  frequency: 'frequency',
+  duration: 'duration',
+  quantity: 'quantity',
+  instructions: 'instructions',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PrescriptionItemScalarFieldEnum = (typeof PrescriptionItemScalarFieldEnum)[keyof typeof PrescriptionItemScalarFieldEnum]
+
+
+export const PostOpInstructionScalarFieldEnum = {
+  id: 'id',
+  patientId: 'patientId',
+  dentistId: 'dentistId',
+  treatmentPlanItemId: 'treatmentPlanItemId',
+  title: 'title',
+  procedure: 'procedure',
+  content: 'content',
+  status: 'status',
+  publishedAt: 'publishedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PostOpInstructionScalarFieldEnum = (typeof PostOpInstructionScalarFieldEnum)[keyof typeof PostOpInstructionScalarFieldEnum]
+
+
+export const TreatmentPlanPaymentScalarFieldEnum = {
+  id: 'id',
+  treatmentPlanId: 'treatmentPlanId',
+  gateway: 'gateway',
+  tranId: 'tranId',
+  valId: 'valId',
+  bankTranId: 'bankTranId',
+  sessionKey: 'sessionKey',
+  amount: 'amount',
+  currency: 'currency',
+  status: 'status',
+  rawPayload: 'rawPayload',
+  verifiedAt: 'verifiedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TreatmentPlanPaymentScalarFieldEnum = (typeof TreatmentPlanPaymentScalarFieldEnum)[keyof typeof TreatmentPlanPaymentScalarFieldEnum]
+
+
+export const PostOpTemplateScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  procedure: 'procedure',
+  content: 'content',
+  category: 'category',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PostOpTemplateScalarFieldEnum = (typeof PostOpTemplateScalarFieldEnum)[keyof typeof PostOpTemplateScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -2966,6 +3526,34 @@ export type ListEnumTreatmentPlanItemStatusFieldRefInput<$PrismaModel> = FieldRe
 
 
 /**
+ * Reference to a field of type 'PrescriptionStatus'
+ */
+export type EnumPrescriptionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PrescriptionStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'PrescriptionStatus[]'
+ */
+export type ListEnumPrescriptionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PrescriptionStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'PostOpInstructionStatus'
+ */
+export type EnumPostOpInstructionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PostOpInstructionStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'PostOpInstructionStatus[]'
+ */
+export type ListEnumPostOpInstructionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PostOpInstructionStatus[]'>
+    
+
+
+/**
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -3153,6 +3741,12 @@ export type GlobalOmitConfig = {
   treatmentPlanItem?: Prisma.TreatmentPlanItemOmit
   paymentTransaction?: Prisma.PaymentTransactionOmit
   clinicalNote?: Prisma.ClinicalNoteOmit
+  dentalMedicine?: Prisma.DentalMedicineOmit
+  prescription?: Prisma.PrescriptionOmit
+  prescriptionItem?: Prisma.PrescriptionItemOmit
+  postOpInstruction?: Prisma.PostOpInstructionOmit
+  treatmentPlanPayment?: Prisma.TreatmentPlanPaymentOmit
+  postOpTemplate?: Prisma.PostOpTemplateOmit
 }
 
 /* Types for Logging */

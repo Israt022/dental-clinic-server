@@ -137,3 +137,33 @@ export type PaymentTransaction = Prisma.PaymentTransactionModel
  * 
  */
 export type ClinicalNote = Prisma.ClinicalNoteModel
+/**
+ * Model DentalMedicine
+ * 
+ */
+export type DentalMedicine = Prisma.DentalMedicineModel
+/**
+ * Model Prescription
+ * 
+ */
+export type Prescription = Prisma.PrescriptionModel
+/**
+ * Model PrescriptionItem
+ * 
+ */
+export type PrescriptionItem = Prisma.PrescriptionItemModel
+/**
+ * Model PostOpInstruction
+ * 
+ */
+export type PostOpInstruction = Prisma.PostOpInstructionModel
+/**
+ * Model TreatmentPlanPayment
+ * 
+ */
+export type TreatmentPlanPayment = Prisma.TreatmentPlanPaymentModel
+/**
+ * Model PostOpTemplate
+ * 
+ */
+export type PostOpTemplate = Prisma.PostOpTemplateModel

@@ -402,6 +402,10 @@ export type UserWhereInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryListRelationFilter
   patientTreatmentPlans?: Prisma.TreatmentPlanListRelationFilter
   dentistTreatmentPlans?: Prisma.TreatmentPlanListRelationFilter
+  patientPrescriptions?: Prisma.PrescriptionListRelationFilter
+  dentistPrescriptions?: Prisma.PrescriptionListRelationFilter
+  patientPostOpInstructions?: Prisma.PostOpInstructionListRelationFilter
+  dentistPostOpInstructions?: Prisma.PostOpInstructionListRelationFilter
   patientClinicalNotes?: Prisma.ClinicalNoteListRelationFilter
   dentistClinicalNotes?: Prisma.ClinicalNoteListRelationFilter
 }
@@ -448,6 +452,10 @@ export type UserOrderByWithRelationInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryOrderByRelationAggregateInput
   patientTreatmentPlans?: Prisma.TreatmentPlanOrderByRelationAggregateInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanOrderByRelationAggregateInput
+  patientPrescriptions?: Prisma.PrescriptionOrderByRelationAggregateInput
+  dentistPrescriptions?: Prisma.PrescriptionOrderByRelationAggregateInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionOrderByRelationAggregateInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionOrderByRelationAggregateInput
   patientClinicalNotes?: Prisma.ClinicalNoteOrderByRelationAggregateInput
   dentistClinicalNotes?: Prisma.ClinicalNoteOrderByRelationAggregateInput
 }
@@ -497,6 +505,10 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   toothConditionHistory?: Prisma.ToothConditionHistoryListRelationFilter
   patientTreatmentPlans?: Prisma.TreatmentPlanListRelationFilter
   dentistTreatmentPlans?: Prisma.TreatmentPlanListRelationFilter
+  patientPrescriptions?: Prisma.PrescriptionListRelationFilter
+  dentistPrescriptions?: Prisma.PrescriptionListRelationFilter
+  patientPostOpInstructions?: Prisma.PostOpInstructionListRelationFilter
+  dentistPostOpInstructions?: Prisma.PostOpInstructionListRelationFilter
   patientClinicalNotes?: Prisma.ClinicalNoteListRelationFilter
   dentistClinicalNotes?: Prisma.ClinicalNoteListRelationFilter
 }, "id" | "email" | "phone">
@@ -611,6 +623,10 @@ export type UserCreateInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryCreateNestedManyWithoutDentistInput
   patientTreatmentPlans?: Prisma.TreatmentPlanCreateNestedManyWithoutPatientInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanCreateNestedManyWithoutDentistInput
+  patientPrescriptions?: Prisma.PrescriptionCreateNestedManyWithoutPatientInput
+  dentistPrescriptions?: Prisma.PrescriptionCreateNestedManyWithoutDentistInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionCreateNestedManyWithoutPatientInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionCreateNestedManyWithoutDentistInput
   patientClinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutPatientInput
   dentistClinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutDentistInput
 }
@@ -657,6 +673,10 @@ export type UserUncheckedCreateInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryUncheckedCreateNestedManyWithoutDentistInput
   patientTreatmentPlans?: Prisma.TreatmentPlanUncheckedCreateNestedManyWithoutPatientInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanUncheckedCreateNestedManyWithoutDentistInput
+  patientPrescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutPatientInput
+  dentistPrescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutDentistInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUncheckedCreateNestedManyWithoutPatientInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUncheckedCreateNestedManyWithoutDentistInput
   patientClinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutPatientInput
   dentistClinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutDentistInput
 }
@@ -703,6 +723,10 @@ export type UserUpdateInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryUpdateManyWithoutDentistNestedInput
   patientTreatmentPlans?: Prisma.TreatmentPlanUpdateManyWithoutPatientNestedInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanUpdateManyWithoutDentistNestedInput
+  patientPrescriptions?: Prisma.PrescriptionUpdateManyWithoutPatientNestedInput
+  dentistPrescriptions?: Prisma.PrescriptionUpdateManyWithoutDentistNestedInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUpdateManyWithoutPatientNestedInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUpdateManyWithoutDentistNestedInput
   patientClinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutPatientNestedInput
   dentistClinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutDentistNestedInput
 }
@@ -749,6 +773,10 @@ export type UserUncheckedUpdateInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryUncheckedUpdateManyWithoutDentistNestedInput
   patientTreatmentPlans?: Prisma.TreatmentPlanUncheckedUpdateManyWithoutPatientNestedInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanUncheckedUpdateManyWithoutDentistNestedInput
+  patientPrescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutPatientNestedInput
+  dentistPrescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutDentistNestedInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUncheckedUpdateManyWithoutPatientNestedInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUncheckedUpdateManyWithoutDentistNestedInput
   patientClinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutPatientNestedInput
   dentistClinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutDentistNestedInput
 }
@@ -1232,6 +1260,62 @@ export type UserUpdateOneRequiredWithoutDentistClinicalNotesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutDentistClinicalNotesInput, Prisma.UserUpdateWithoutDentistClinicalNotesInput>, Prisma.UserUncheckedUpdateWithoutDentistClinicalNotesInput>
 }
 
+export type UserCreateNestedOneWithoutPatientPrescriptionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPatientPrescriptionsInput, Prisma.UserUncheckedCreateWithoutPatientPrescriptionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPatientPrescriptionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutDentistPrescriptionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDentistPrescriptionsInput, Prisma.UserUncheckedCreateWithoutDentistPrescriptionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDentistPrescriptionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutPatientPrescriptionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPatientPrescriptionsInput, Prisma.UserUncheckedCreateWithoutPatientPrescriptionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPatientPrescriptionsInput
+  upsert?: Prisma.UserUpsertWithoutPatientPrescriptionsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPatientPrescriptionsInput, Prisma.UserUpdateWithoutPatientPrescriptionsInput>, Prisma.UserUncheckedUpdateWithoutPatientPrescriptionsInput>
+}
+
+export type UserUpdateOneRequiredWithoutDentistPrescriptionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDentistPrescriptionsInput, Prisma.UserUncheckedCreateWithoutDentistPrescriptionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDentistPrescriptionsInput
+  upsert?: Prisma.UserUpsertWithoutDentistPrescriptionsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutDentistPrescriptionsInput, Prisma.UserUpdateWithoutDentistPrescriptionsInput>, Prisma.UserUncheckedUpdateWithoutDentistPrescriptionsInput>
+}
+
+export type UserCreateNestedOneWithoutPatientPostOpInstructionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPatientPostOpInstructionsInput, Prisma.UserUncheckedCreateWithoutPatientPostOpInstructionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPatientPostOpInstructionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutDentistPostOpInstructionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDentistPostOpInstructionsInput, Prisma.UserUncheckedCreateWithoutDentistPostOpInstructionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDentistPostOpInstructionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutPatientPostOpInstructionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPatientPostOpInstructionsInput, Prisma.UserUncheckedCreateWithoutPatientPostOpInstructionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPatientPostOpInstructionsInput
+  upsert?: Prisma.UserUpsertWithoutPatientPostOpInstructionsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPatientPostOpInstructionsInput, Prisma.UserUpdateWithoutPatientPostOpInstructionsInput>, Prisma.UserUncheckedUpdateWithoutPatientPostOpInstructionsInput>
+}
+
+export type UserUpdateOneRequiredWithoutDentistPostOpInstructionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDentistPostOpInstructionsInput, Prisma.UserUncheckedCreateWithoutDentistPostOpInstructionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDentistPostOpInstructionsInput
+  upsert?: Prisma.UserUpsertWithoutDentistPostOpInstructionsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutDentistPostOpInstructionsInput, Prisma.UserUpdateWithoutDentistPostOpInstructionsInput>, Prisma.UserUncheckedUpdateWithoutDentistPostOpInstructionsInput>
+}
+
 export type UserCreateWithoutMedicalIntakeInput = {
   id: string
   name: string
@@ -1273,6 +1357,10 @@ export type UserCreateWithoutMedicalIntakeInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryCreateNestedManyWithoutDentistInput
   patientTreatmentPlans?: Prisma.TreatmentPlanCreateNestedManyWithoutPatientInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanCreateNestedManyWithoutDentistInput
+  patientPrescriptions?: Prisma.PrescriptionCreateNestedManyWithoutPatientInput
+  dentistPrescriptions?: Prisma.PrescriptionCreateNestedManyWithoutDentistInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionCreateNestedManyWithoutPatientInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionCreateNestedManyWithoutDentistInput
   patientClinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutPatientInput
   dentistClinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutDentistInput
 }
@@ -1318,6 +1406,10 @@ export type UserUncheckedCreateWithoutMedicalIntakeInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryUncheckedCreateNestedManyWithoutDentistInput
   patientTreatmentPlans?: Prisma.TreatmentPlanUncheckedCreateNestedManyWithoutPatientInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanUncheckedCreateNestedManyWithoutDentistInput
+  patientPrescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutPatientInput
+  dentistPrescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutDentistInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUncheckedCreateNestedManyWithoutPatientInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUncheckedCreateNestedManyWithoutDentistInput
   patientClinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutPatientInput
   dentistClinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutDentistInput
 }
@@ -1379,6 +1471,10 @@ export type UserUpdateWithoutMedicalIntakeInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryUpdateManyWithoutDentistNestedInput
   patientTreatmentPlans?: Prisma.TreatmentPlanUpdateManyWithoutPatientNestedInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanUpdateManyWithoutDentistNestedInput
+  patientPrescriptions?: Prisma.PrescriptionUpdateManyWithoutPatientNestedInput
+  dentistPrescriptions?: Prisma.PrescriptionUpdateManyWithoutDentistNestedInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUpdateManyWithoutPatientNestedInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUpdateManyWithoutDentistNestedInput
   patientClinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutPatientNestedInput
   dentistClinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutDentistNestedInput
 }
@@ -1424,6 +1520,10 @@ export type UserUncheckedUpdateWithoutMedicalIntakeInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryUncheckedUpdateManyWithoutDentistNestedInput
   patientTreatmentPlans?: Prisma.TreatmentPlanUncheckedUpdateManyWithoutPatientNestedInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanUncheckedUpdateManyWithoutDentistNestedInput
+  patientPrescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutPatientNestedInput
+  dentistPrescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutDentistNestedInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUncheckedUpdateManyWithoutPatientNestedInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUncheckedUpdateManyWithoutDentistNestedInput
   patientClinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutPatientNestedInput
   dentistClinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutDentistNestedInput
 }
@@ -1469,6 +1569,10 @@ export type UserCreateWithoutPatientAppointmentsInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryCreateNestedManyWithoutDentistInput
   patientTreatmentPlans?: Prisma.TreatmentPlanCreateNestedManyWithoutPatientInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanCreateNestedManyWithoutDentistInput
+  patientPrescriptions?: Prisma.PrescriptionCreateNestedManyWithoutPatientInput
+  dentistPrescriptions?: Prisma.PrescriptionCreateNestedManyWithoutDentistInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionCreateNestedManyWithoutPatientInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionCreateNestedManyWithoutDentistInput
   patientClinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutPatientInput
   dentistClinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutDentistInput
 }
@@ -1514,6 +1618,10 @@ export type UserUncheckedCreateWithoutPatientAppointmentsInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryUncheckedCreateNestedManyWithoutDentistInput
   patientTreatmentPlans?: Prisma.TreatmentPlanUncheckedCreateNestedManyWithoutPatientInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanUncheckedCreateNestedManyWithoutDentistInput
+  patientPrescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutPatientInput
+  dentistPrescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutDentistInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUncheckedCreateNestedManyWithoutPatientInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUncheckedCreateNestedManyWithoutDentistInput
   patientClinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutPatientInput
   dentistClinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutDentistInput
 }
@@ -1564,6 +1672,10 @@ export type UserCreateWithoutDentistAppointmentsInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryCreateNestedManyWithoutDentistInput
   patientTreatmentPlans?: Prisma.TreatmentPlanCreateNestedManyWithoutPatientInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanCreateNestedManyWithoutDentistInput
+  patientPrescriptions?: Prisma.PrescriptionCreateNestedManyWithoutPatientInput
+  dentistPrescriptions?: Prisma.PrescriptionCreateNestedManyWithoutDentistInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionCreateNestedManyWithoutPatientInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionCreateNestedManyWithoutDentistInput
   patientClinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutPatientInput
   dentistClinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutDentistInput
 }
@@ -1609,6 +1721,10 @@ export type UserUncheckedCreateWithoutDentistAppointmentsInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryUncheckedCreateNestedManyWithoutDentistInput
   patientTreatmentPlans?: Prisma.TreatmentPlanUncheckedCreateNestedManyWithoutPatientInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanUncheckedCreateNestedManyWithoutDentistInput
+  patientPrescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutPatientInput
+  dentistPrescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutDentistInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUncheckedCreateNestedManyWithoutPatientInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUncheckedCreateNestedManyWithoutDentistInput
   patientClinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutPatientInput
   dentistClinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutDentistInput
 }
@@ -1670,6 +1786,10 @@ export type UserUpdateWithoutPatientAppointmentsInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryUpdateManyWithoutDentistNestedInput
   patientTreatmentPlans?: Prisma.TreatmentPlanUpdateManyWithoutPatientNestedInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanUpdateManyWithoutDentistNestedInput
+  patientPrescriptions?: Prisma.PrescriptionUpdateManyWithoutPatientNestedInput
+  dentistPrescriptions?: Prisma.PrescriptionUpdateManyWithoutDentistNestedInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUpdateManyWithoutPatientNestedInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUpdateManyWithoutDentistNestedInput
   patientClinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutPatientNestedInput
   dentistClinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutDentistNestedInput
 }
@@ -1715,6 +1835,10 @@ export type UserUncheckedUpdateWithoutPatientAppointmentsInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryUncheckedUpdateManyWithoutDentistNestedInput
   patientTreatmentPlans?: Prisma.TreatmentPlanUncheckedUpdateManyWithoutPatientNestedInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanUncheckedUpdateManyWithoutDentistNestedInput
+  patientPrescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutPatientNestedInput
+  dentistPrescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutDentistNestedInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUncheckedUpdateManyWithoutPatientNestedInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUncheckedUpdateManyWithoutDentistNestedInput
   patientClinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutPatientNestedInput
   dentistClinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutDentistNestedInput
 }
@@ -1771,6 +1895,10 @@ export type UserUpdateWithoutDentistAppointmentsInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryUpdateManyWithoutDentistNestedInput
   patientTreatmentPlans?: Prisma.TreatmentPlanUpdateManyWithoutPatientNestedInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanUpdateManyWithoutDentistNestedInput
+  patientPrescriptions?: Prisma.PrescriptionUpdateManyWithoutPatientNestedInput
+  dentistPrescriptions?: Prisma.PrescriptionUpdateManyWithoutDentistNestedInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUpdateManyWithoutPatientNestedInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUpdateManyWithoutDentistNestedInput
   patientClinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutPatientNestedInput
   dentistClinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutDentistNestedInput
 }
@@ -1816,6 +1944,10 @@ export type UserUncheckedUpdateWithoutDentistAppointmentsInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryUncheckedUpdateManyWithoutDentistNestedInput
   patientTreatmentPlans?: Prisma.TreatmentPlanUncheckedUpdateManyWithoutPatientNestedInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanUncheckedUpdateManyWithoutDentistNestedInput
+  patientPrescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutPatientNestedInput
+  dentistPrescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutDentistNestedInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUncheckedUpdateManyWithoutPatientNestedInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUncheckedUpdateManyWithoutDentistNestedInput
   patientClinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutPatientNestedInput
   dentistClinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutDentistNestedInput
 }
@@ -1861,6 +1993,10 @@ export type UserCreateWithoutDentistBranchesInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryCreateNestedManyWithoutDentistInput
   patientTreatmentPlans?: Prisma.TreatmentPlanCreateNestedManyWithoutPatientInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanCreateNestedManyWithoutDentistInput
+  patientPrescriptions?: Prisma.PrescriptionCreateNestedManyWithoutPatientInput
+  dentistPrescriptions?: Prisma.PrescriptionCreateNestedManyWithoutDentistInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionCreateNestedManyWithoutPatientInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionCreateNestedManyWithoutDentistInput
   patientClinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutPatientInput
   dentistClinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutDentistInput
 }
@@ -1906,6 +2042,10 @@ export type UserUncheckedCreateWithoutDentistBranchesInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryUncheckedCreateNestedManyWithoutDentistInput
   patientTreatmentPlans?: Prisma.TreatmentPlanUncheckedCreateNestedManyWithoutPatientInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanUncheckedCreateNestedManyWithoutDentistInput
+  patientPrescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutPatientInput
+  dentistPrescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutDentistInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUncheckedCreateNestedManyWithoutPatientInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUncheckedCreateNestedManyWithoutDentistInput
   patientClinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutPatientInput
   dentistClinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutDentistInput
 }
@@ -1967,6 +2107,10 @@ export type UserUpdateWithoutDentistBranchesInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryUpdateManyWithoutDentistNestedInput
   patientTreatmentPlans?: Prisma.TreatmentPlanUpdateManyWithoutPatientNestedInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanUpdateManyWithoutDentistNestedInput
+  patientPrescriptions?: Prisma.PrescriptionUpdateManyWithoutPatientNestedInput
+  dentistPrescriptions?: Prisma.PrescriptionUpdateManyWithoutDentistNestedInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUpdateManyWithoutPatientNestedInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUpdateManyWithoutDentistNestedInput
   patientClinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutPatientNestedInput
   dentistClinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutDentistNestedInput
 }
@@ -2012,6 +2156,10 @@ export type UserUncheckedUpdateWithoutDentistBranchesInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryUncheckedUpdateManyWithoutDentistNestedInput
   patientTreatmentPlans?: Prisma.TreatmentPlanUncheckedUpdateManyWithoutPatientNestedInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanUncheckedUpdateManyWithoutDentistNestedInput
+  patientPrescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutPatientNestedInput
+  dentistPrescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutDentistNestedInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUncheckedUpdateManyWithoutPatientNestedInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUncheckedUpdateManyWithoutDentistNestedInput
   patientClinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutPatientNestedInput
   dentistClinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutDentistNestedInput
 }
@@ -2057,6 +2205,10 @@ export type UserCreateWithoutDentistSchedulesInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryCreateNestedManyWithoutDentistInput
   patientTreatmentPlans?: Prisma.TreatmentPlanCreateNestedManyWithoutPatientInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanCreateNestedManyWithoutDentistInput
+  patientPrescriptions?: Prisma.PrescriptionCreateNestedManyWithoutPatientInput
+  dentistPrescriptions?: Prisma.PrescriptionCreateNestedManyWithoutDentistInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionCreateNestedManyWithoutPatientInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionCreateNestedManyWithoutDentistInput
   patientClinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutPatientInput
   dentistClinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutDentistInput
 }
@@ -2102,6 +2254,10 @@ export type UserUncheckedCreateWithoutDentistSchedulesInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryUncheckedCreateNestedManyWithoutDentistInput
   patientTreatmentPlans?: Prisma.TreatmentPlanUncheckedCreateNestedManyWithoutPatientInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanUncheckedCreateNestedManyWithoutDentistInput
+  patientPrescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutPatientInput
+  dentistPrescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutDentistInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUncheckedCreateNestedManyWithoutPatientInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUncheckedCreateNestedManyWithoutDentistInput
   patientClinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutPatientInput
   dentistClinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutDentistInput
 }
@@ -2163,6 +2319,10 @@ export type UserUpdateWithoutDentistSchedulesInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryUpdateManyWithoutDentistNestedInput
   patientTreatmentPlans?: Prisma.TreatmentPlanUpdateManyWithoutPatientNestedInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanUpdateManyWithoutDentistNestedInput
+  patientPrescriptions?: Prisma.PrescriptionUpdateManyWithoutPatientNestedInput
+  dentistPrescriptions?: Prisma.PrescriptionUpdateManyWithoutDentistNestedInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUpdateManyWithoutPatientNestedInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUpdateManyWithoutDentistNestedInput
   patientClinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutPatientNestedInput
   dentistClinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutDentistNestedInput
 }
@@ -2208,6 +2368,10 @@ export type UserUncheckedUpdateWithoutDentistSchedulesInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryUncheckedUpdateManyWithoutDentistNestedInput
   patientTreatmentPlans?: Prisma.TreatmentPlanUncheckedUpdateManyWithoutPatientNestedInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanUncheckedUpdateManyWithoutDentistNestedInput
+  patientPrescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutPatientNestedInput
+  dentistPrescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutDentistNestedInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUncheckedUpdateManyWithoutPatientNestedInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUncheckedUpdateManyWithoutDentistNestedInput
   patientClinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutPatientNestedInput
   dentistClinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutDentistNestedInput
 }
@@ -2253,6 +2417,10 @@ export type UserCreateWithoutDentistLeavesInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryCreateNestedManyWithoutDentistInput
   patientTreatmentPlans?: Prisma.TreatmentPlanCreateNestedManyWithoutPatientInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanCreateNestedManyWithoutDentistInput
+  patientPrescriptions?: Prisma.PrescriptionCreateNestedManyWithoutPatientInput
+  dentistPrescriptions?: Prisma.PrescriptionCreateNestedManyWithoutDentistInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionCreateNestedManyWithoutPatientInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionCreateNestedManyWithoutDentistInput
   patientClinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutPatientInput
   dentistClinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutDentistInput
 }
@@ -2298,6 +2466,10 @@ export type UserUncheckedCreateWithoutDentistLeavesInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryUncheckedCreateNestedManyWithoutDentistInput
   patientTreatmentPlans?: Prisma.TreatmentPlanUncheckedCreateNestedManyWithoutPatientInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanUncheckedCreateNestedManyWithoutDentistInput
+  patientPrescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutPatientInput
+  dentistPrescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutDentistInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUncheckedCreateNestedManyWithoutPatientInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUncheckedCreateNestedManyWithoutDentistInput
   patientClinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutPatientInput
   dentistClinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutDentistInput
 }
@@ -2359,6 +2531,10 @@ export type UserUpdateWithoutDentistLeavesInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryUpdateManyWithoutDentistNestedInput
   patientTreatmentPlans?: Prisma.TreatmentPlanUpdateManyWithoutPatientNestedInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanUpdateManyWithoutDentistNestedInput
+  patientPrescriptions?: Prisma.PrescriptionUpdateManyWithoutPatientNestedInput
+  dentistPrescriptions?: Prisma.PrescriptionUpdateManyWithoutDentistNestedInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUpdateManyWithoutPatientNestedInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUpdateManyWithoutDentistNestedInput
   patientClinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutPatientNestedInput
   dentistClinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutDentistNestedInput
 }
@@ -2404,6 +2580,10 @@ export type UserUncheckedUpdateWithoutDentistLeavesInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryUncheckedUpdateManyWithoutDentistNestedInput
   patientTreatmentPlans?: Prisma.TreatmentPlanUncheckedUpdateManyWithoutPatientNestedInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanUncheckedUpdateManyWithoutDentistNestedInput
+  patientPrescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutPatientNestedInput
+  dentistPrescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutDentistNestedInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUncheckedUpdateManyWithoutPatientNestedInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUncheckedUpdateManyWithoutDentistNestedInput
   patientClinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutPatientNestedInput
   dentistClinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutDentistNestedInput
 }
@@ -2449,6 +2629,10 @@ export type UserCreateWithoutBlogPostsInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryCreateNestedManyWithoutDentistInput
   patientTreatmentPlans?: Prisma.TreatmentPlanCreateNestedManyWithoutPatientInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanCreateNestedManyWithoutDentistInput
+  patientPrescriptions?: Prisma.PrescriptionCreateNestedManyWithoutPatientInput
+  dentistPrescriptions?: Prisma.PrescriptionCreateNestedManyWithoutDentistInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionCreateNestedManyWithoutPatientInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionCreateNestedManyWithoutDentistInput
   patientClinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutPatientInput
   dentistClinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutDentistInput
 }
@@ -2494,6 +2678,10 @@ export type UserUncheckedCreateWithoutBlogPostsInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryUncheckedCreateNestedManyWithoutDentistInput
   patientTreatmentPlans?: Prisma.TreatmentPlanUncheckedCreateNestedManyWithoutPatientInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanUncheckedCreateNestedManyWithoutDentistInput
+  patientPrescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutPatientInput
+  dentistPrescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutDentistInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUncheckedCreateNestedManyWithoutPatientInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUncheckedCreateNestedManyWithoutDentistInput
   patientClinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutPatientInput
   dentistClinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutDentistInput
 }
@@ -2555,6 +2743,10 @@ export type UserUpdateWithoutBlogPostsInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryUpdateManyWithoutDentistNestedInput
   patientTreatmentPlans?: Prisma.TreatmentPlanUpdateManyWithoutPatientNestedInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanUpdateManyWithoutDentistNestedInput
+  patientPrescriptions?: Prisma.PrescriptionUpdateManyWithoutPatientNestedInput
+  dentistPrescriptions?: Prisma.PrescriptionUpdateManyWithoutDentistNestedInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUpdateManyWithoutPatientNestedInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUpdateManyWithoutDentistNestedInput
   patientClinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutPatientNestedInput
   dentistClinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutDentistNestedInput
 }
@@ -2600,6 +2792,10 @@ export type UserUncheckedUpdateWithoutBlogPostsInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryUncheckedUpdateManyWithoutDentistNestedInput
   patientTreatmentPlans?: Prisma.TreatmentPlanUncheckedUpdateManyWithoutPatientNestedInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanUncheckedUpdateManyWithoutDentistNestedInput
+  patientPrescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutPatientNestedInput
+  dentistPrescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutDentistNestedInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUncheckedUpdateManyWithoutPatientNestedInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUncheckedUpdateManyWithoutDentistNestedInput
   patientClinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutPatientNestedInput
   dentistClinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutDentistNestedInput
 }
@@ -2645,6 +2841,10 @@ export type UserCreateWithoutPatientDentalRecordsInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryCreateNestedManyWithoutDentistInput
   patientTreatmentPlans?: Prisma.TreatmentPlanCreateNestedManyWithoutPatientInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanCreateNestedManyWithoutDentistInput
+  patientPrescriptions?: Prisma.PrescriptionCreateNestedManyWithoutPatientInput
+  dentistPrescriptions?: Prisma.PrescriptionCreateNestedManyWithoutDentistInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionCreateNestedManyWithoutPatientInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionCreateNestedManyWithoutDentistInput
   patientClinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutPatientInput
   dentistClinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutDentistInput
 }
@@ -2690,6 +2890,10 @@ export type UserUncheckedCreateWithoutPatientDentalRecordsInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryUncheckedCreateNestedManyWithoutDentistInput
   patientTreatmentPlans?: Prisma.TreatmentPlanUncheckedCreateNestedManyWithoutPatientInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanUncheckedCreateNestedManyWithoutDentistInput
+  patientPrescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutPatientInput
+  dentistPrescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutDentistInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUncheckedCreateNestedManyWithoutPatientInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUncheckedCreateNestedManyWithoutDentistInput
   patientClinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutPatientInput
   dentistClinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutDentistInput
 }
@@ -2740,6 +2944,10 @@ export type UserCreateWithoutUploadedDentalRecordsInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryCreateNestedManyWithoutDentistInput
   patientTreatmentPlans?: Prisma.TreatmentPlanCreateNestedManyWithoutPatientInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanCreateNestedManyWithoutDentistInput
+  patientPrescriptions?: Prisma.PrescriptionCreateNestedManyWithoutPatientInput
+  dentistPrescriptions?: Prisma.PrescriptionCreateNestedManyWithoutDentistInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionCreateNestedManyWithoutPatientInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionCreateNestedManyWithoutDentistInput
   patientClinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutPatientInput
   dentistClinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutDentistInput
 }
@@ -2785,6 +2993,10 @@ export type UserUncheckedCreateWithoutUploadedDentalRecordsInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryUncheckedCreateNestedManyWithoutDentistInput
   patientTreatmentPlans?: Prisma.TreatmentPlanUncheckedCreateNestedManyWithoutPatientInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanUncheckedCreateNestedManyWithoutDentistInput
+  patientPrescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutPatientInput
+  dentistPrescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutDentistInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUncheckedCreateNestedManyWithoutPatientInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUncheckedCreateNestedManyWithoutDentistInput
   patientClinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutPatientInput
   dentistClinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutDentistInput
 }
@@ -2846,6 +3058,10 @@ export type UserUpdateWithoutPatientDentalRecordsInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryUpdateManyWithoutDentistNestedInput
   patientTreatmentPlans?: Prisma.TreatmentPlanUpdateManyWithoutPatientNestedInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanUpdateManyWithoutDentistNestedInput
+  patientPrescriptions?: Prisma.PrescriptionUpdateManyWithoutPatientNestedInput
+  dentistPrescriptions?: Prisma.PrescriptionUpdateManyWithoutDentistNestedInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUpdateManyWithoutPatientNestedInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUpdateManyWithoutDentistNestedInput
   patientClinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutPatientNestedInput
   dentistClinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutDentistNestedInput
 }
@@ -2891,6 +3107,10 @@ export type UserUncheckedUpdateWithoutPatientDentalRecordsInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryUncheckedUpdateManyWithoutDentistNestedInput
   patientTreatmentPlans?: Prisma.TreatmentPlanUncheckedUpdateManyWithoutPatientNestedInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanUncheckedUpdateManyWithoutDentistNestedInput
+  patientPrescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutPatientNestedInput
+  dentistPrescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutDentistNestedInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUncheckedUpdateManyWithoutPatientNestedInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUncheckedUpdateManyWithoutDentistNestedInput
   patientClinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutPatientNestedInput
   dentistClinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutDentistNestedInput
 }
@@ -2947,6 +3167,10 @@ export type UserUpdateWithoutUploadedDentalRecordsInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryUpdateManyWithoutDentistNestedInput
   patientTreatmentPlans?: Prisma.TreatmentPlanUpdateManyWithoutPatientNestedInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanUpdateManyWithoutDentistNestedInput
+  patientPrescriptions?: Prisma.PrescriptionUpdateManyWithoutPatientNestedInput
+  dentistPrescriptions?: Prisma.PrescriptionUpdateManyWithoutDentistNestedInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUpdateManyWithoutPatientNestedInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUpdateManyWithoutDentistNestedInput
   patientClinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutPatientNestedInput
   dentistClinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutDentistNestedInput
 }
@@ -2992,6 +3216,10 @@ export type UserUncheckedUpdateWithoutUploadedDentalRecordsInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryUncheckedUpdateManyWithoutDentistNestedInput
   patientTreatmentPlans?: Prisma.TreatmentPlanUncheckedUpdateManyWithoutPatientNestedInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanUncheckedUpdateManyWithoutDentistNestedInput
+  patientPrescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutPatientNestedInput
+  dentistPrescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutDentistNestedInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUncheckedUpdateManyWithoutPatientNestedInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUncheckedUpdateManyWithoutDentistNestedInput
   patientClinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutPatientNestedInput
   dentistClinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutDentistNestedInput
 }
@@ -3037,6 +3265,10 @@ export type UserCreateWithoutPatientToothConditionsInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryCreateNestedManyWithoutDentistInput
   patientTreatmentPlans?: Prisma.TreatmentPlanCreateNestedManyWithoutPatientInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanCreateNestedManyWithoutDentistInput
+  patientPrescriptions?: Prisma.PrescriptionCreateNestedManyWithoutPatientInput
+  dentistPrescriptions?: Prisma.PrescriptionCreateNestedManyWithoutDentistInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionCreateNestedManyWithoutPatientInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionCreateNestedManyWithoutDentistInput
   patientClinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutPatientInput
   dentistClinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutDentistInput
 }
@@ -3082,6 +3314,10 @@ export type UserUncheckedCreateWithoutPatientToothConditionsInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryUncheckedCreateNestedManyWithoutDentistInput
   patientTreatmentPlans?: Prisma.TreatmentPlanUncheckedCreateNestedManyWithoutPatientInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanUncheckedCreateNestedManyWithoutDentistInput
+  patientPrescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutPatientInput
+  dentistPrescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutDentistInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUncheckedCreateNestedManyWithoutPatientInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUncheckedCreateNestedManyWithoutDentistInput
   patientClinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutPatientInput
   dentistClinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutDentistInput
 }
@@ -3132,6 +3368,10 @@ export type UserCreateWithoutDentistToothConditionsInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryCreateNestedManyWithoutDentistInput
   patientTreatmentPlans?: Prisma.TreatmentPlanCreateNestedManyWithoutPatientInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanCreateNestedManyWithoutDentistInput
+  patientPrescriptions?: Prisma.PrescriptionCreateNestedManyWithoutPatientInput
+  dentistPrescriptions?: Prisma.PrescriptionCreateNestedManyWithoutDentistInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionCreateNestedManyWithoutPatientInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionCreateNestedManyWithoutDentistInput
   patientClinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutPatientInput
   dentistClinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutDentistInput
 }
@@ -3177,6 +3417,10 @@ export type UserUncheckedCreateWithoutDentistToothConditionsInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryUncheckedCreateNestedManyWithoutDentistInput
   patientTreatmentPlans?: Prisma.TreatmentPlanUncheckedCreateNestedManyWithoutPatientInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanUncheckedCreateNestedManyWithoutDentistInput
+  patientPrescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutPatientInput
+  dentistPrescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutDentistInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUncheckedCreateNestedManyWithoutPatientInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUncheckedCreateNestedManyWithoutDentistInput
   patientClinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutPatientInput
   dentistClinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutDentistInput
 }
@@ -3238,6 +3482,10 @@ export type UserUpdateWithoutPatientToothConditionsInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryUpdateManyWithoutDentistNestedInput
   patientTreatmentPlans?: Prisma.TreatmentPlanUpdateManyWithoutPatientNestedInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanUpdateManyWithoutDentistNestedInput
+  patientPrescriptions?: Prisma.PrescriptionUpdateManyWithoutPatientNestedInput
+  dentistPrescriptions?: Prisma.PrescriptionUpdateManyWithoutDentistNestedInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUpdateManyWithoutPatientNestedInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUpdateManyWithoutDentistNestedInput
   patientClinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutPatientNestedInput
   dentistClinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutDentistNestedInput
 }
@@ -3283,6 +3531,10 @@ export type UserUncheckedUpdateWithoutPatientToothConditionsInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryUncheckedUpdateManyWithoutDentistNestedInput
   patientTreatmentPlans?: Prisma.TreatmentPlanUncheckedUpdateManyWithoutPatientNestedInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanUncheckedUpdateManyWithoutDentistNestedInput
+  patientPrescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutPatientNestedInput
+  dentistPrescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutDentistNestedInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUncheckedUpdateManyWithoutPatientNestedInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUncheckedUpdateManyWithoutDentistNestedInput
   patientClinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutPatientNestedInput
   dentistClinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutDentistNestedInput
 }
@@ -3339,6 +3591,10 @@ export type UserUpdateWithoutDentistToothConditionsInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryUpdateManyWithoutDentistNestedInput
   patientTreatmentPlans?: Prisma.TreatmentPlanUpdateManyWithoutPatientNestedInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanUpdateManyWithoutDentistNestedInput
+  patientPrescriptions?: Prisma.PrescriptionUpdateManyWithoutPatientNestedInput
+  dentistPrescriptions?: Prisma.PrescriptionUpdateManyWithoutDentistNestedInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUpdateManyWithoutPatientNestedInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUpdateManyWithoutDentistNestedInput
   patientClinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutPatientNestedInput
   dentistClinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutDentistNestedInput
 }
@@ -3384,6 +3640,10 @@ export type UserUncheckedUpdateWithoutDentistToothConditionsInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryUncheckedUpdateManyWithoutDentistNestedInput
   patientTreatmentPlans?: Prisma.TreatmentPlanUncheckedUpdateManyWithoutPatientNestedInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanUncheckedUpdateManyWithoutDentistNestedInput
+  patientPrescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutPatientNestedInput
+  dentistPrescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutDentistNestedInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUncheckedUpdateManyWithoutPatientNestedInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUncheckedUpdateManyWithoutDentistNestedInput
   patientClinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutPatientNestedInput
   dentistClinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutDentistNestedInput
 }
@@ -3429,6 +3689,10 @@ export type UserCreateWithoutToothConditionHistoryInput = {
   dentistToothConditions?: Prisma.ToothConditionCreateNestedManyWithoutDentistInput
   patientTreatmentPlans?: Prisma.TreatmentPlanCreateNestedManyWithoutPatientInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanCreateNestedManyWithoutDentistInput
+  patientPrescriptions?: Prisma.PrescriptionCreateNestedManyWithoutPatientInput
+  dentistPrescriptions?: Prisma.PrescriptionCreateNestedManyWithoutDentistInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionCreateNestedManyWithoutPatientInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionCreateNestedManyWithoutDentistInput
   patientClinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutPatientInput
   dentistClinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutDentistInput
 }
@@ -3474,6 +3738,10 @@ export type UserUncheckedCreateWithoutToothConditionHistoryInput = {
   dentistToothConditions?: Prisma.ToothConditionUncheckedCreateNestedManyWithoutDentistInput
   patientTreatmentPlans?: Prisma.TreatmentPlanUncheckedCreateNestedManyWithoutPatientInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanUncheckedCreateNestedManyWithoutDentistInput
+  patientPrescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutPatientInput
+  dentistPrescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutDentistInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUncheckedCreateNestedManyWithoutPatientInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUncheckedCreateNestedManyWithoutDentistInput
   patientClinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutPatientInput
   dentistClinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutDentistInput
 }
@@ -3535,6 +3803,10 @@ export type UserUpdateWithoutToothConditionHistoryInput = {
   dentistToothConditions?: Prisma.ToothConditionUpdateManyWithoutDentistNestedInput
   patientTreatmentPlans?: Prisma.TreatmentPlanUpdateManyWithoutPatientNestedInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanUpdateManyWithoutDentistNestedInput
+  patientPrescriptions?: Prisma.PrescriptionUpdateManyWithoutPatientNestedInput
+  dentistPrescriptions?: Prisma.PrescriptionUpdateManyWithoutDentistNestedInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUpdateManyWithoutPatientNestedInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUpdateManyWithoutDentistNestedInput
   patientClinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutPatientNestedInput
   dentistClinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutDentistNestedInput
 }
@@ -3580,6 +3852,10 @@ export type UserUncheckedUpdateWithoutToothConditionHistoryInput = {
   dentistToothConditions?: Prisma.ToothConditionUncheckedUpdateManyWithoutDentistNestedInput
   patientTreatmentPlans?: Prisma.TreatmentPlanUncheckedUpdateManyWithoutPatientNestedInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanUncheckedUpdateManyWithoutDentistNestedInput
+  patientPrescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutPatientNestedInput
+  dentistPrescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutDentistNestedInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUncheckedUpdateManyWithoutPatientNestedInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUncheckedUpdateManyWithoutDentistNestedInput
   patientClinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutPatientNestedInput
   dentistClinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutDentistNestedInput
 }
@@ -3625,6 +3901,10 @@ export type UserCreateWithoutPatientTreatmentPlansInput = {
   dentistToothConditions?: Prisma.ToothConditionCreateNestedManyWithoutDentistInput
   toothConditionHistory?: Prisma.ToothConditionHistoryCreateNestedManyWithoutDentistInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanCreateNestedManyWithoutDentistInput
+  patientPrescriptions?: Prisma.PrescriptionCreateNestedManyWithoutPatientInput
+  dentistPrescriptions?: Prisma.PrescriptionCreateNestedManyWithoutDentistInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionCreateNestedManyWithoutPatientInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionCreateNestedManyWithoutDentistInput
   patientClinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutPatientInput
   dentistClinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutDentistInput
 }
@@ -3670,6 +3950,10 @@ export type UserUncheckedCreateWithoutPatientTreatmentPlansInput = {
   dentistToothConditions?: Prisma.ToothConditionUncheckedCreateNestedManyWithoutDentistInput
   toothConditionHistory?: Prisma.ToothConditionHistoryUncheckedCreateNestedManyWithoutDentistInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanUncheckedCreateNestedManyWithoutDentistInput
+  patientPrescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutPatientInput
+  dentistPrescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutDentistInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUncheckedCreateNestedManyWithoutPatientInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUncheckedCreateNestedManyWithoutDentistInput
   patientClinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutPatientInput
   dentistClinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutDentistInput
 }
@@ -3720,6 +4004,10 @@ export type UserCreateWithoutDentistTreatmentPlansInput = {
   dentistToothConditions?: Prisma.ToothConditionCreateNestedManyWithoutDentistInput
   toothConditionHistory?: Prisma.ToothConditionHistoryCreateNestedManyWithoutDentistInput
   patientTreatmentPlans?: Prisma.TreatmentPlanCreateNestedManyWithoutPatientInput
+  patientPrescriptions?: Prisma.PrescriptionCreateNestedManyWithoutPatientInput
+  dentistPrescriptions?: Prisma.PrescriptionCreateNestedManyWithoutDentistInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionCreateNestedManyWithoutPatientInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionCreateNestedManyWithoutDentistInput
   patientClinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutPatientInput
   dentistClinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutDentistInput
 }
@@ -3765,6 +4053,10 @@ export type UserUncheckedCreateWithoutDentistTreatmentPlansInput = {
   dentistToothConditions?: Prisma.ToothConditionUncheckedCreateNestedManyWithoutDentistInput
   toothConditionHistory?: Prisma.ToothConditionHistoryUncheckedCreateNestedManyWithoutDentistInput
   patientTreatmentPlans?: Prisma.TreatmentPlanUncheckedCreateNestedManyWithoutPatientInput
+  patientPrescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutPatientInput
+  dentistPrescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutDentistInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUncheckedCreateNestedManyWithoutPatientInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUncheckedCreateNestedManyWithoutDentistInput
   patientClinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutPatientInput
   dentistClinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutDentistInput
 }
@@ -3826,6 +4118,10 @@ export type UserUpdateWithoutPatientTreatmentPlansInput = {
   dentistToothConditions?: Prisma.ToothConditionUpdateManyWithoutDentistNestedInput
   toothConditionHistory?: Prisma.ToothConditionHistoryUpdateManyWithoutDentistNestedInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanUpdateManyWithoutDentistNestedInput
+  patientPrescriptions?: Prisma.PrescriptionUpdateManyWithoutPatientNestedInput
+  dentistPrescriptions?: Prisma.PrescriptionUpdateManyWithoutDentistNestedInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUpdateManyWithoutPatientNestedInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUpdateManyWithoutDentistNestedInput
   patientClinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutPatientNestedInput
   dentistClinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutDentistNestedInput
 }
@@ -3871,6 +4167,10 @@ export type UserUncheckedUpdateWithoutPatientTreatmentPlansInput = {
   dentistToothConditions?: Prisma.ToothConditionUncheckedUpdateManyWithoutDentistNestedInput
   toothConditionHistory?: Prisma.ToothConditionHistoryUncheckedUpdateManyWithoutDentistNestedInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanUncheckedUpdateManyWithoutDentistNestedInput
+  patientPrescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutPatientNestedInput
+  dentistPrescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutDentistNestedInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUncheckedUpdateManyWithoutPatientNestedInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUncheckedUpdateManyWithoutDentistNestedInput
   patientClinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutPatientNestedInput
   dentistClinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutDentistNestedInput
 }
@@ -3927,6 +4227,10 @@ export type UserUpdateWithoutDentistTreatmentPlansInput = {
   dentistToothConditions?: Prisma.ToothConditionUpdateManyWithoutDentistNestedInput
   toothConditionHistory?: Prisma.ToothConditionHistoryUpdateManyWithoutDentistNestedInput
   patientTreatmentPlans?: Prisma.TreatmentPlanUpdateManyWithoutPatientNestedInput
+  patientPrescriptions?: Prisma.PrescriptionUpdateManyWithoutPatientNestedInput
+  dentistPrescriptions?: Prisma.PrescriptionUpdateManyWithoutDentistNestedInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUpdateManyWithoutPatientNestedInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUpdateManyWithoutDentistNestedInput
   patientClinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutPatientNestedInput
   dentistClinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutDentistNestedInput
 }
@@ -3972,6 +4276,10 @@ export type UserUncheckedUpdateWithoutDentistTreatmentPlansInput = {
   dentistToothConditions?: Prisma.ToothConditionUncheckedUpdateManyWithoutDentistNestedInput
   toothConditionHistory?: Prisma.ToothConditionHistoryUncheckedUpdateManyWithoutDentistNestedInput
   patientTreatmentPlans?: Prisma.TreatmentPlanUncheckedUpdateManyWithoutPatientNestedInput
+  patientPrescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutPatientNestedInput
+  dentistPrescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutDentistNestedInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUncheckedUpdateManyWithoutPatientNestedInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUncheckedUpdateManyWithoutDentistNestedInput
   patientClinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutPatientNestedInput
   dentistClinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutDentistNestedInput
 }
@@ -4018,6 +4326,10 @@ export type UserCreateWithoutPatientClinicalNotesInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryCreateNestedManyWithoutDentistInput
   patientTreatmentPlans?: Prisma.TreatmentPlanCreateNestedManyWithoutPatientInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanCreateNestedManyWithoutDentistInput
+  patientPrescriptions?: Prisma.PrescriptionCreateNestedManyWithoutPatientInput
+  dentistPrescriptions?: Prisma.PrescriptionCreateNestedManyWithoutDentistInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionCreateNestedManyWithoutPatientInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionCreateNestedManyWithoutDentistInput
   dentistClinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutDentistInput
 }
 
@@ -4063,6 +4375,10 @@ export type UserUncheckedCreateWithoutPatientClinicalNotesInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryUncheckedCreateNestedManyWithoutDentistInput
   patientTreatmentPlans?: Prisma.TreatmentPlanUncheckedCreateNestedManyWithoutPatientInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanUncheckedCreateNestedManyWithoutDentistInput
+  patientPrescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutPatientInput
+  dentistPrescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutDentistInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUncheckedCreateNestedManyWithoutPatientInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUncheckedCreateNestedManyWithoutDentistInput
   dentistClinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutDentistInput
 }
 
@@ -4113,6 +4429,10 @@ export type UserCreateWithoutDentistClinicalNotesInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryCreateNestedManyWithoutDentistInput
   patientTreatmentPlans?: Prisma.TreatmentPlanCreateNestedManyWithoutPatientInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanCreateNestedManyWithoutDentistInput
+  patientPrescriptions?: Prisma.PrescriptionCreateNestedManyWithoutPatientInput
+  dentistPrescriptions?: Prisma.PrescriptionCreateNestedManyWithoutDentistInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionCreateNestedManyWithoutPatientInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionCreateNestedManyWithoutDentistInput
   patientClinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutPatientInput
 }
 
@@ -4158,6 +4478,10 @@ export type UserUncheckedCreateWithoutDentistClinicalNotesInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryUncheckedCreateNestedManyWithoutDentistInput
   patientTreatmentPlans?: Prisma.TreatmentPlanUncheckedCreateNestedManyWithoutPatientInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanUncheckedCreateNestedManyWithoutDentistInput
+  patientPrescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutPatientInput
+  dentistPrescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutDentistInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUncheckedCreateNestedManyWithoutPatientInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUncheckedCreateNestedManyWithoutDentistInput
   patientClinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutPatientInput
 }
 
@@ -4219,6 +4543,10 @@ export type UserUpdateWithoutPatientClinicalNotesInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryUpdateManyWithoutDentistNestedInput
   patientTreatmentPlans?: Prisma.TreatmentPlanUpdateManyWithoutPatientNestedInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanUpdateManyWithoutDentistNestedInput
+  patientPrescriptions?: Prisma.PrescriptionUpdateManyWithoutPatientNestedInput
+  dentistPrescriptions?: Prisma.PrescriptionUpdateManyWithoutDentistNestedInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUpdateManyWithoutPatientNestedInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUpdateManyWithoutDentistNestedInput
   dentistClinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutDentistNestedInput
 }
 
@@ -4264,6 +4592,10 @@ export type UserUncheckedUpdateWithoutPatientClinicalNotesInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryUncheckedUpdateManyWithoutDentistNestedInput
   patientTreatmentPlans?: Prisma.TreatmentPlanUncheckedUpdateManyWithoutPatientNestedInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanUncheckedUpdateManyWithoutDentistNestedInput
+  patientPrescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutPatientNestedInput
+  dentistPrescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutDentistNestedInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUncheckedUpdateManyWithoutPatientNestedInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUncheckedUpdateManyWithoutDentistNestedInput
   dentistClinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutDentistNestedInput
 }
 
@@ -4320,6 +4652,10 @@ export type UserUpdateWithoutDentistClinicalNotesInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryUpdateManyWithoutDentistNestedInput
   patientTreatmentPlans?: Prisma.TreatmentPlanUpdateManyWithoutPatientNestedInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanUpdateManyWithoutDentistNestedInput
+  patientPrescriptions?: Prisma.PrescriptionUpdateManyWithoutPatientNestedInput
+  dentistPrescriptions?: Prisma.PrescriptionUpdateManyWithoutDentistNestedInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUpdateManyWithoutPatientNestedInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUpdateManyWithoutDentistNestedInput
   patientClinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutPatientNestedInput
 }
 
@@ -4365,7 +4701,859 @@ export type UserUncheckedUpdateWithoutDentistClinicalNotesInput = {
   toothConditionHistory?: Prisma.ToothConditionHistoryUncheckedUpdateManyWithoutDentistNestedInput
   patientTreatmentPlans?: Prisma.TreatmentPlanUncheckedUpdateManyWithoutPatientNestedInput
   dentistTreatmentPlans?: Prisma.TreatmentPlanUncheckedUpdateManyWithoutDentistNestedInput
+  patientPrescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutPatientNestedInput
+  dentistPrescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutDentistNestedInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUncheckedUpdateManyWithoutPatientNestedInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUncheckedUpdateManyWithoutDentistNestedInput
   patientClinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutPatientNestedInput
+}
+
+export type UserCreateWithoutPatientPrescriptionsInput = {
+  id: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  avatar?: string | null
+  credentials?: string | null
+  specialty?: string | null
+  licenseNo?: string | null
+  yearsExperience?: number | null
+  bio?: string | null
+  languages?: Prisma.UserCreatelanguagesInput | string[]
+  isPublic?: boolean
+  role?: $Enums.UserRole
+  isActive?: boolean
+  dateOfBirth?: Date | string | null
+  gender?: $Enums.Gender | null
+  bloodGroup?: string | null
+  address?: string | null
+  emergencyContactName?: string | null
+  emergencyContactPhone?: string | null
+  insuranceProvider?: string | null
+  insurancePolicyId?: string | null
+  reminderSms?: boolean
+  reminderWhatsapp?: boolean
+  reminderEmail?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  patientAppointments?: Prisma.AppointmentCreateNestedManyWithoutPatientInput
+  dentistAppointments?: Prisma.AppointmentCreateNestedManyWithoutDentistInput
+  blogPosts?: Prisma.BlogPostCreateNestedManyWithoutAuthorInput
+  medicalIntake?: Prisma.MedicalIntakeCreateNestedOneWithoutUserInput
+  patientDentalRecords?: Prisma.DentalRecordCreateNestedManyWithoutPatientInput
+  uploadedDentalRecords?: Prisma.DentalRecordCreateNestedManyWithoutUploadedByInput
+  dentistBranches?: Prisma.DentistBranchCreateNestedManyWithoutDentistInput
+  dentistSchedules?: Prisma.DentistScheduleCreateNestedManyWithoutDentistInput
+  dentistLeaves?: Prisma.DentistLeaveCreateNestedManyWithoutDentistInput
+  patientToothConditions?: Prisma.ToothConditionCreateNestedManyWithoutPatientInput
+  dentistToothConditions?: Prisma.ToothConditionCreateNestedManyWithoutDentistInput
+  toothConditionHistory?: Prisma.ToothConditionHistoryCreateNestedManyWithoutDentistInput
+  patientTreatmentPlans?: Prisma.TreatmentPlanCreateNestedManyWithoutPatientInput
+  dentistTreatmentPlans?: Prisma.TreatmentPlanCreateNestedManyWithoutDentistInput
+  dentistPrescriptions?: Prisma.PrescriptionCreateNestedManyWithoutDentistInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionCreateNestedManyWithoutPatientInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionCreateNestedManyWithoutDentistInput
+  patientClinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutPatientInput
+  dentistClinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutDentistInput
+}
+
+export type UserUncheckedCreateWithoutPatientPrescriptionsInput = {
+  id: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  avatar?: string | null
+  credentials?: string | null
+  specialty?: string | null
+  licenseNo?: string | null
+  yearsExperience?: number | null
+  bio?: string | null
+  languages?: Prisma.UserCreatelanguagesInput | string[]
+  isPublic?: boolean
+  role?: $Enums.UserRole
+  isActive?: boolean
+  dateOfBirth?: Date | string | null
+  gender?: $Enums.Gender | null
+  bloodGroup?: string | null
+  address?: string | null
+  emergencyContactName?: string | null
+  emergencyContactPhone?: string | null
+  insuranceProvider?: string | null
+  insurancePolicyId?: string | null
+  reminderSms?: boolean
+  reminderWhatsapp?: boolean
+  reminderEmail?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  patientAppointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutPatientInput
+  dentistAppointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutDentistInput
+  blogPosts?: Prisma.BlogPostUncheckedCreateNestedManyWithoutAuthorInput
+  medicalIntake?: Prisma.MedicalIntakeUncheckedCreateNestedOneWithoutUserInput
+  patientDentalRecords?: Prisma.DentalRecordUncheckedCreateNestedManyWithoutPatientInput
+  uploadedDentalRecords?: Prisma.DentalRecordUncheckedCreateNestedManyWithoutUploadedByInput
+  dentistBranches?: Prisma.DentistBranchUncheckedCreateNestedManyWithoutDentistInput
+  dentistSchedules?: Prisma.DentistScheduleUncheckedCreateNestedManyWithoutDentistInput
+  dentistLeaves?: Prisma.DentistLeaveUncheckedCreateNestedManyWithoutDentistInput
+  patientToothConditions?: Prisma.ToothConditionUncheckedCreateNestedManyWithoutPatientInput
+  dentistToothConditions?: Prisma.ToothConditionUncheckedCreateNestedManyWithoutDentistInput
+  toothConditionHistory?: Prisma.ToothConditionHistoryUncheckedCreateNestedManyWithoutDentistInput
+  patientTreatmentPlans?: Prisma.TreatmentPlanUncheckedCreateNestedManyWithoutPatientInput
+  dentistTreatmentPlans?: Prisma.TreatmentPlanUncheckedCreateNestedManyWithoutDentistInput
+  dentistPrescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutDentistInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUncheckedCreateNestedManyWithoutPatientInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUncheckedCreateNestedManyWithoutDentistInput
+  patientClinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutPatientInput
+  dentistClinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutDentistInput
+}
+
+export type UserCreateOrConnectWithoutPatientPrescriptionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutPatientPrescriptionsInput, Prisma.UserUncheckedCreateWithoutPatientPrescriptionsInput>
+}
+
+export type UserCreateWithoutDentistPrescriptionsInput = {
+  id: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  avatar?: string | null
+  credentials?: string | null
+  specialty?: string | null
+  licenseNo?: string | null
+  yearsExperience?: number | null
+  bio?: string | null
+  languages?: Prisma.UserCreatelanguagesInput | string[]
+  isPublic?: boolean
+  role?: $Enums.UserRole
+  isActive?: boolean
+  dateOfBirth?: Date | string | null
+  gender?: $Enums.Gender | null
+  bloodGroup?: string | null
+  address?: string | null
+  emergencyContactName?: string | null
+  emergencyContactPhone?: string | null
+  insuranceProvider?: string | null
+  insurancePolicyId?: string | null
+  reminderSms?: boolean
+  reminderWhatsapp?: boolean
+  reminderEmail?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  patientAppointments?: Prisma.AppointmentCreateNestedManyWithoutPatientInput
+  dentistAppointments?: Prisma.AppointmentCreateNestedManyWithoutDentistInput
+  blogPosts?: Prisma.BlogPostCreateNestedManyWithoutAuthorInput
+  medicalIntake?: Prisma.MedicalIntakeCreateNestedOneWithoutUserInput
+  patientDentalRecords?: Prisma.DentalRecordCreateNestedManyWithoutPatientInput
+  uploadedDentalRecords?: Prisma.DentalRecordCreateNestedManyWithoutUploadedByInput
+  dentistBranches?: Prisma.DentistBranchCreateNestedManyWithoutDentistInput
+  dentistSchedules?: Prisma.DentistScheduleCreateNestedManyWithoutDentistInput
+  dentistLeaves?: Prisma.DentistLeaveCreateNestedManyWithoutDentistInput
+  patientToothConditions?: Prisma.ToothConditionCreateNestedManyWithoutPatientInput
+  dentistToothConditions?: Prisma.ToothConditionCreateNestedManyWithoutDentistInput
+  toothConditionHistory?: Prisma.ToothConditionHistoryCreateNestedManyWithoutDentistInput
+  patientTreatmentPlans?: Prisma.TreatmentPlanCreateNestedManyWithoutPatientInput
+  dentistTreatmentPlans?: Prisma.TreatmentPlanCreateNestedManyWithoutDentistInput
+  patientPrescriptions?: Prisma.PrescriptionCreateNestedManyWithoutPatientInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionCreateNestedManyWithoutPatientInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionCreateNestedManyWithoutDentistInput
+  patientClinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutPatientInput
+  dentistClinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutDentistInput
+}
+
+export type UserUncheckedCreateWithoutDentistPrescriptionsInput = {
+  id: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  avatar?: string | null
+  credentials?: string | null
+  specialty?: string | null
+  licenseNo?: string | null
+  yearsExperience?: number | null
+  bio?: string | null
+  languages?: Prisma.UserCreatelanguagesInput | string[]
+  isPublic?: boolean
+  role?: $Enums.UserRole
+  isActive?: boolean
+  dateOfBirth?: Date | string | null
+  gender?: $Enums.Gender | null
+  bloodGroup?: string | null
+  address?: string | null
+  emergencyContactName?: string | null
+  emergencyContactPhone?: string | null
+  insuranceProvider?: string | null
+  insurancePolicyId?: string | null
+  reminderSms?: boolean
+  reminderWhatsapp?: boolean
+  reminderEmail?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  patientAppointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutPatientInput
+  dentistAppointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutDentistInput
+  blogPosts?: Prisma.BlogPostUncheckedCreateNestedManyWithoutAuthorInput
+  medicalIntake?: Prisma.MedicalIntakeUncheckedCreateNestedOneWithoutUserInput
+  patientDentalRecords?: Prisma.DentalRecordUncheckedCreateNestedManyWithoutPatientInput
+  uploadedDentalRecords?: Prisma.DentalRecordUncheckedCreateNestedManyWithoutUploadedByInput
+  dentistBranches?: Prisma.DentistBranchUncheckedCreateNestedManyWithoutDentistInput
+  dentistSchedules?: Prisma.DentistScheduleUncheckedCreateNestedManyWithoutDentistInput
+  dentistLeaves?: Prisma.DentistLeaveUncheckedCreateNestedManyWithoutDentistInput
+  patientToothConditions?: Prisma.ToothConditionUncheckedCreateNestedManyWithoutPatientInput
+  dentistToothConditions?: Prisma.ToothConditionUncheckedCreateNestedManyWithoutDentistInput
+  toothConditionHistory?: Prisma.ToothConditionHistoryUncheckedCreateNestedManyWithoutDentistInput
+  patientTreatmentPlans?: Prisma.TreatmentPlanUncheckedCreateNestedManyWithoutPatientInput
+  dentistTreatmentPlans?: Prisma.TreatmentPlanUncheckedCreateNestedManyWithoutDentistInput
+  patientPrescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutPatientInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUncheckedCreateNestedManyWithoutPatientInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUncheckedCreateNestedManyWithoutDentistInput
+  patientClinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutPatientInput
+  dentistClinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutDentistInput
+}
+
+export type UserCreateOrConnectWithoutDentistPrescriptionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutDentistPrescriptionsInput, Prisma.UserUncheckedCreateWithoutDentistPrescriptionsInput>
+}
+
+export type UserUpsertWithoutPatientPrescriptionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutPatientPrescriptionsInput, Prisma.UserUncheckedUpdateWithoutPatientPrescriptionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutPatientPrescriptionsInput, Prisma.UserUncheckedCreateWithoutPatientPrescriptionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutPatientPrescriptionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutPatientPrescriptionsInput, Prisma.UserUncheckedUpdateWithoutPatientPrescriptionsInput>
+}
+
+export type UserUpdateWithoutPatientPrescriptionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credentials?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licenseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearsExperience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  languages?: Prisma.UserUpdatelanguagesInput | string[]
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  gender?: Prisma.NullableEnumGenderFieldUpdateOperationsInput | $Enums.Gender | null
+  bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emergencyContactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emergencyContactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  insuranceProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  insurancePolicyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reminderSms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderWhatsapp?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  patientAppointments?: Prisma.AppointmentUpdateManyWithoutPatientNestedInput
+  dentistAppointments?: Prisma.AppointmentUpdateManyWithoutDentistNestedInput
+  blogPosts?: Prisma.BlogPostUpdateManyWithoutAuthorNestedInput
+  medicalIntake?: Prisma.MedicalIntakeUpdateOneWithoutUserNestedInput
+  patientDentalRecords?: Prisma.DentalRecordUpdateManyWithoutPatientNestedInput
+  uploadedDentalRecords?: Prisma.DentalRecordUpdateManyWithoutUploadedByNestedInput
+  dentistBranches?: Prisma.DentistBranchUpdateManyWithoutDentistNestedInput
+  dentistSchedules?: Prisma.DentistScheduleUpdateManyWithoutDentistNestedInput
+  dentistLeaves?: Prisma.DentistLeaveUpdateManyWithoutDentistNestedInput
+  patientToothConditions?: Prisma.ToothConditionUpdateManyWithoutPatientNestedInput
+  dentistToothConditions?: Prisma.ToothConditionUpdateManyWithoutDentistNestedInput
+  toothConditionHistory?: Prisma.ToothConditionHistoryUpdateManyWithoutDentistNestedInput
+  patientTreatmentPlans?: Prisma.TreatmentPlanUpdateManyWithoutPatientNestedInput
+  dentistTreatmentPlans?: Prisma.TreatmentPlanUpdateManyWithoutDentistNestedInput
+  dentistPrescriptions?: Prisma.PrescriptionUpdateManyWithoutDentistNestedInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUpdateManyWithoutPatientNestedInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUpdateManyWithoutDentistNestedInput
+  patientClinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutPatientNestedInput
+  dentistClinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutDentistNestedInput
+}
+
+export type UserUncheckedUpdateWithoutPatientPrescriptionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credentials?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licenseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearsExperience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  languages?: Prisma.UserUpdatelanguagesInput | string[]
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  gender?: Prisma.NullableEnumGenderFieldUpdateOperationsInput | $Enums.Gender | null
+  bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emergencyContactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emergencyContactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  insuranceProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  insurancePolicyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reminderSms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderWhatsapp?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  patientAppointments?: Prisma.AppointmentUncheckedUpdateManyWithoutPatientNestedInput
+  dentistAppointments?: Prisma.AppointmentUncheckedUpdateManyWithoutDentistNestedInput
+  blogPosts?: Prisma.BlogPostUncheckedUpdateManyWithoutAuthorNestedInput
+  medicalIntake?: Prisma.MedicalIntakeUncheckedUpdateOneWithoutUserNestedInput
+  patientDentalRecords?: Prisma.DentalRecordUncheckedUpdateManyWithoutPatientNestedInput
+  uploadedDentalRecords?: Prisma.DentalRecordUncheckedUpdateManyWithoutUploadedByNestedInput
+  dentistBranches?: Prisma.DentistBranchUncheckedUpdateManyWithoutDentistNestedInput
+  dentistSchedules?: Prisma.DentistScheduleUncheckedUpdateManyWithoutDentistNestedInput
+  dentistLeaves?: Prisma.DentistLeaveUncheckedUpdateManyWithoutDentistNestedInput
+  patientToothConditions?: Prisma.ToothConditionUncheckedUpdateManyWithoutPatientNestedInput
+  dentistToothConditions?: Prisma.ToothConditionUncheckedUpdateManyWithoutDentistNestedInput
+  toothConditionHistory?: Prisma.ToothConditionHistoryUncheckedUpdateManyWithoutDentistNestedInput
+  patientTreatmentPlans?: Prisma.TreatmentPlanUncheckedUpdateManyWithoutPatientNestedInput
+  dentistTreatmentPlans?: Prisma.TreatmentPlanUncheckedUpdateManyWithoutDentistNestedInput
+  dentistPrescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutDentistNestedInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUncheckedUpdateManyWithoutPatientNestedInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUncheckedUpdateManyWithoutDentistNestedInput
+  patientClinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutPatientNestedInput
+  dentistClinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutDentistNestedInput
+}
+
+export type UserUpsertWithoutDentistPrescriptionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutDentistPrescriptionsInput, Prisma.UserUncheckedUpdateWithoutDentistPrescriptionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutDentistPrescriptionsInput, Prisma.UserUncheckedCreateWithoutDentistPrescriptionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutDentistPrescriptionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutDentistPrescriptionsInput, Prisma.UserUncheckedUpdateWithoutDentistPrescriptionsInput>
+}
+
+export type UserUpdateWithoutDentistPrescriptionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credentials?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licenseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearsExperience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  languages?: Prisma.UserUpdatelanguagesInput | string[]
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  gender?: Prisma.NullableEnumGenderFieldUpdateOperationsInput | $Enums.Gender | null
+  bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emergencyContactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emergencyContactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  insuranceProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  insurancePolicyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reminderSms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderWhatsapp?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  patientAppointments?: Prisma.AppointmentUpdateManyWithoutPatientNestedInput
+  dentistAppointments?: Prisma.AppointmentUpdateManyWithoutDentistNestedInput
+  blogPosts?: Prisma.BlogPostUpdateManyWithoutAuthorNestedInput
+  medicalIntake?: Prisma.MedicalIntakeUpdateOneWithoutUserNestedInput
+  patientDentalRecords?: Prisma.DentalRecordUpdateManyWithoutPatientNestedInput
+  uploadedDentalRecords?: Prisma.DentalRecordUpdateManyWithoutUploadedByNestedInput
+  dentistBranches?: Prisma.DentistBranchUpdateManyWithoutDentistNestedInput
+  dentistSchedules?: Prisma.DentistScheduleUpdateManyWithoutDentistNestedInput
+  dentistLeaves?: Prisma.DentistLeaveUpdateManyWithoutDentistNestedInput
+  patientToothConditions?: Prisma.ToothConditionUpdateManyWithoutPatientNestedInput
+  dentistToothConditions?: Prisma.ToothConditionUpdateManyWithoutDentistNestedInput
+  toothConditionHistory?: Prisma.ToothConditionHistoryUpdateManyWithoutDentistNestedInput
+  patientTreatmentPlans?: Prisma.TreatmentPlanUpdateManyWithoutPatientNestedInput
+  dentistTreatmentPlans?: Prisma.TreatmentPlanUpdateManyWithoutDentistNestedInput
+  patientPrescriptions?: Prisma.PrescriptionUpdateManyWithoutPatientNestedInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUpdateManyWithoutPatientNestedInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUpdateManyWithoutDentistNestedInput
+  patientClinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutPatientNestedInput
+  dentistClinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutDentistNestedInput
+}
+
+export type UserUncheckedUpdateWithoutDentistPrescriptionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credentials?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licenseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearsExperience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  languages?: Prisma.UserUpdatelanguagesInput | string[]
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  gender?: Prisma.NullableEnumGenderFieldUpdateOperationsInput | $Enums.Gender | null
+  bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emergencyContactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emergencyContactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  insuranceProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  insurancePolicyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reminderSms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderWhatsapp?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  patientAppointments?: Prisma.AppointmentUncheckedUpdateManyWithoutPatientNestedInput
+  dentistAppointments?: Prisma.AppointmentUncheckedUpdateManyWithoutDentistNestedInput
+  blogPosts?: Prisma.BlogPostUncheckedUpdateManyWithoutAuthorNestedInput
+  medicalIntake?: Prisma.MedicalIntakeUncheckedUpdateOneWithoutUserNestedInput
+  patientDentalRecords?: Prisma.DentalRecordUncheckedUpdateManyWithoutPatientNestedInput
+  uploadedDentalRecords?: Prisma.DentalRecordUncheckedUpdateManyWithoutUploadedByNestedInput
+  dentistBranches?: Prisma.DentistBranchUncheckedUpdateManyWithoutDentistNestedInput
+  dentistSchedules?: Prisma.DentistScheduleUncheckedUpdateManyWithoutDentistNestedInput
+  dentistLeaves?: Prisma.DentistLeaveUncheckedUpdateManyWithoutDentistNestedInput
+  patientToothConditions?: Prisma.ToothConditionUncheckedUpdateManyWithoutPatientNestedInput
+  dentistToothConditions?: Prisma.ToothConditionUncheckedUpdateManyWithoutDentistNestedInput
+  toothConditionHistory?: Prisma.ToothConditionHistoryUncheckedUpdateManyWithoutDentistNestedInput
+  patientTreatmentPlans?: Prisma.TreatmentPlanUncheckedUpdateManyWithoutPatientNestedInput
+  dentistTreatmentPlans?: Prisma.TreatmentPlanUncheckedUpdateManyWithoutDentistNestedInput
+  patientPrescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutPatientNestedInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUncheckedUpdateManyWithoutPatientNestedInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUncheckedUpdateManyWithoutDentistNestedInput
+  patientClinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutPatientNestedInput
+  dentistClinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutDentistNestedInput
+}
+
+export type UserCreateWithoutPatientPostOpInstructionsInput = {
+  id: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  avatar?: string | null
+  credentials?: string | null
+  specialty?: string | null
+  licenseNo?: string | null
+  yearsExperience?: number | null
+  bio?: string | null
+  languages?: Prisma.UserCreatelanguagesInput | string[]
+  isPublic?: boolean
+  role?: $Enums.UserRole
+  isActive?: boolean
+  dateOfBirth?: Date | string | null
+  gender?: $Enums.Gender | null
+  bloodGroup?: string | null
+  address?: string | null
+  emergencyContactName?: string | null
+  emergencyContactPhone?: string | null
+  insuranceProvider?: string | null
+  insurancePolicyId?: string | null
+  reminderSms?: boolean
+  reminderWhatsapp?: boolean
+  reminderEmail?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  patientAppointments?: Prisma.AppointmentCreateNestedManyWithoutPatientInput
+  dentistAppointments?: Prisma.AppointmentCreateNestedManyWithoutDentistInput
+  blogPosts?: Prisma.BlogPostCreateNestedManyWithoutAuthorInput
+  medicalIntake?: Prisma.MedicalIntakeCreateNestedOneWithoutUserInput
+  patientDentalRecords?: Prisma.DentalRecordCreateNestedManyWithoutPatientInput
+  uploadedDentalRecords?: Prisma.DentalRecordCreateNestedManyWithoutUploadedByInput
+  dentistBranches?: Prisma.DentistBranchCreateNestedManyWithoutDentistInput
+  dentistSchedules?: Prisma.DentistScheduleCreateNestedManyWithoutDentistInput
+  dentistLeaves?: Prisma.DentistLeaveCreateNestedManyWithoutDentistInput
+  patientToothConditions?: Prisma.ToothConditionCreateNestedManyWithoutPatientInput
+  dentistToothConditions?: Prisma.ToothConditionCreateNestedManyWithoutDentistInput
+  toothConditionHistory?: Prisma.ToothConditionHistoryCreateNestedManyWithoutDentistInput
+  patientTreatmentPlans?: Prisma.TreatmentPlanCreateNestedManyWithoutPatientInput
+  dentistTreatmentPlans?: Prisma.TreatmentPlanCreateNestedManyWithoutDentistInput
+  patientPrescriptions?: Prisma.PrescriptionCreateNestedManyWithoutPatientInput
+  dentistPrescriptions?: Prisma.PrescriptionCreateNestedManyWithoutDentistInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionCreateNestedManyWithoutDentistInput
+  patientClinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutPatientInput
+  dentistClinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutDentistInput
+}
+
+export type UserUncheckedCreateWithoutPatientPostOpInstructionsInput = {
+  id: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  avatar?: string | null
+  credentials?: string | null
+  specialty?: string | null
+  licenseNo?: string | null
+  yearsExperience?: number | null
+  bio?: string | null
+  languages?: Prisma.UserCreatelanguagesInput | string[]
+  isPublic?: boolean
+  role?: $Enums.UserRole
+  isActive?: boolean
+  dateOfBirth?: Date | string | null
+  gender?: $Enums.Gender | null
+  bloodGroup?: string | null
+  address?: string | null
+  emergencyContactName?: string | null
+  emergencyContactPhone?: string | null
+  insuranceProvider?: string | null
+  insurancePolicyId?: string | null
+  reminderSms?: boolean
+  reminderWhatsapp?: boolean
+  reminderEmail?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  patientAppointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutPatientInput
+  dentistAppointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutDentistInput
+  blogPosts?: Prisma.BlogPostUncheckedCreateNestedManyWithoutAuthorInput
+  medicalIntake?: Prisma.MedicalIntakeUncheckedCreateNestedOneWithoutUserInput
+  patientDentalRecords?: Prisma.DentalRecordUncheckedCreateNestedManyWithoutPatientInput
+  uploadedDentalRecords?: Prisma.DentalRecordUncheckedCreateNestedManyWithoutUploadedByInput
+  dentistBranches?: Prisma.DentistBranchUncheckedCreateNestedManyWithoutDentistInput
+  dentistSchedules?: Prisma.DentistScheduleUncheckedCreateNestedManyWithoutDentistInput
+  dentistLeaves?: Prisma.DentistLeaveUncheckedCreateNestedManyWithoutDentistInput
+  patientToothConditions?: Prisma.ToothConditionUncheckedCreateNestedManyWithoutPatientInput
+  dentistToothConditions?: Prisma.ToothConditionUncheckedCreateNestedManyWithoutDentistInput
+  toothConditionHistory?: Prisma.ToothConditionHistoryUncheckedCreateNestedManyWithoutDentistInput
+  patientTreatmentPlans?: Prisma.TreatmentPlanUncheckedCreateNestedManyWithoutPatientInput
+  dentistTreatmentPlans?: Prisma.TreatmentPlanUncheckedCreateNestedManyWithoutDentistInput
+  patientPrescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutPatientInput
+  dentistPrescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutDentistInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUncheckedCreateNestedManyWithoutDentistInput
+  patientClinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutPatientInput
+  dentistClinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutDentistInput
+}
+
+export type UserCreateOrConnectWithoutPatientPostOpInstructionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutPatientPostOpInstructionsInput, Prisma.UserUncheckedCreateWithoutPatientPostOpInstructionsInput>
+}
+
+export type UserCreateWithoutDentistPostOpInstructionsInput = {
+  id: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  avatar?: string | null
+  credentials?: string | null
+  specialty?: string | null
+  licenseNo?: string | null
+  yearsExperience?: number | null
+  bio?: string | null
+  languages?: Prisma.UserCreatelanguagesInput | string[]
+  isPublic?: boolean
+  role?: $Enums.UserRole
+  isActive?: boolean
+  dateOfBirth?: Date | string | null
+  gender?: $Enums.Gender | null
+  bloodGroup?: string | null
+  address?: string | null
+  emergencyContactName?: string | null
+  emergencyContactPhone?: string | null
+  insuranceProvider?: string | null
+  insurancePolicyId?: string | null
+  reminderSms?: boolean
+  reminderWhatsapp?: boolean
+  reminderEmail?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  patientAppointments?: Prisma.AppointmentCreateNestedManyWithoutPatientInput
+  dentistAppointments?: Prisma.AppointmentCreateNestedManyWithoutDentistInput
+  blogPosts?: Prisma.BlogPostCreateNestedManyWithoutAuthorInput
+  medicalIntake?: Prisma.MedicalIntakeCreateNestedOneWithoutUserInput
+  patientDentalRecords?: Prisma.DentalRecordCreateNestedManyWithoutPatientInput
+  uploadedDentalRecords?: Prisma.DentalRecordCreateNestedManyWithoutUploadedByInput
+  dentistBranches?: Prisma.DentistBranchCreateNestedManyWithoutDentistInput
+  dentistSchedules?: Prisma.DentistScheduleCreateNestedManyWithoutDentistInput
+  dentistLeaves?: Prisma.DentistLeaveCreateNestedManyWithoutDentistInput
+  patientToothConditions?: Prisma.ToothConditionCreateNestedManyWithoutPatientInput
+  dentistToothConditions?: Prisma.ToothConditionCreateNestedManyWithoutDentistInput
+  toothConditionHistory?: Prisma.ToothConditionHistoryCreateNestedManyWithoutDentistInput
+  patientTreatmentPlans?: Prisma.TreatmentPlanCreateNestedManyWithoutPatientInput
+  dentistTreatmentPlans?: Prisma.TreatmentPlanCreateNestedManyWithoutDentistInput
+  patientPrescriptions?: Prisma.PrescriptionCreateNestedManyWithoutPatientInput
+  dentistPrescriptions?: Prisma.PrescriptionCreateNestedManyWithoutDentistInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionCreateNestedManyWithoutPatientInput
+  patientClinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutPatientInput
+  dentistClinicalNotes?: Prisma.ClinicalNoteCreateNestedManyWithoutDentistInput
+}
+
+export type UserUncheckedCreateWithoutDentistPostOpInstructionsInput = {
+  id: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  avatar?: string | null
+  credentials?: string | null
+  specialty?: string | null
+  licenseNo?: string | null
+  yearsExperience?: number | null
+  bio?: string | null
+  languages?: Prisma.UserCreatelanguagesInput | string[]
+  isPublic?: boolean
+  role?: $Enums.UserRole
+  isActive?: boolean
+  dateOfBirth?: Date | string | null
+  gender?: $Enums.Gender | null
+  bloodGroup?: string | null
+  address?: string | null
+  emergencyContactName?: string | null
+  emergencyContactPhone?: string | null
+  insuranceProvider?: string | null
+  insurancePolicyId?: string | null
+  reminderSms?: boolean
+  reminderWhatsapp?: boolean
+  reminderEmail?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  patientAppointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutPatientInput
+  dentistAppointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutDentistInput
+  blogPosts?: Prisma.BlogPostUncheckedCreateNestedManyWithoutAuthorInput
+  medicalIntake?: Prisma.MedicalIntakeUncheckedCreateNestedOneWithoutUserInput
+  patientDentalRecords?: Prisma.DentalRecordUncheckedCreateNestedManyWithoutPatientInput
+  uploadedDentalRecords?: Prisma.DentalRecordUncheckedCreateNestedManyWithoutUploadedByInput
+  dentistBranches?: Prisma.DentistBranchUncheckedCreateNestedManyWithoutDentistInput
+  dentistSchedules?: Prisma.DentistScheduleUncheckedCreateNestedManyWithoutDentistInput
+  dentistLeaves?: Prisma.DentistLeaveUncheckedCreateNestedManyWithoutDentistInput
+  patientToothConditions?: Prisma.ToothConditionUncheckedCreateNestedManyWithoutPatientInput
+  dentistToothConditions?: Prisma.ToothConditionUncheckedCreateNestedManyWithoutDentistInput
+  toothConditionHistory?: Prisma.ToothConditionHistoryUncheckedCreateNestedManyWithoutDentistInput
+  patientTreatmentPlans?: Prisma.TreatmentPlanUncheckedCreateNestedManyWithoutPatientInput
+  dentistTreatmentPlans?: Prisma.TreatmentPlanUncheckedCreateNestedManyWithoutDentistInput
+  patientPrescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutPatientInput
+  dentistPrescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutDentistInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUncheckedCreateNestedManyWithoutPatientInput
+  patientClinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutPatientInput
+  dentistClinicalNotes?: Prisma.ClinicalNoteUncheckedCreateNestedManyWithoutDentistInput
+}
+
+export type UserCreateOrConnectWithoutDentistPostOpInstructionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutDentistPostOpInstructionsInput, Prisma.UserUncheckedCreateWithoutDentistPostOpInstructionsInput>
+}
+
+export type UserUpsertWithoutPatientPostOpInstructionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutPatientPostOpInstructionsInput, Prisma.UserUncheckedUpdateWithoutPatientPostOpInstructionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutPatientPostOpInstructionsInput, Prisma.UserUncheckedCreateWithoutPatientPostOpInstructionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutPatientPostOpInstructionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutPatientPostOpInstructionsInput, Prisma.UserUncheckedUpdateWithoutPatientPostOpInstructionsInput>
+}
+
+export type UserUpdateWithoutPatientPostOpInstructionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credentials?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licenseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearsExperience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  languages?: Prisma.UserUpdatelanguagesInput | string[]
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  gender?: Prisma.NullableEnumGenderFieldUpdateOperationsInput | $Enums.Gender | null
+  bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emergencyContactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emergencyContactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  insuranceProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  insurancePolicyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reminderSms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderWhatsapp?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  patientAppointments?: Prisma.AppointmentUpdateManyWithoutPatientNestedInput
+  dentistAppointments?: Prisma.AppointmentUpdateManyWithoutDentistNestedInput
+  blogPosts?: Prisma.BlogPostUpdateManyWithoutAuthorNestedInput
+  medicalIntake?: Prisma.MedicalIntakeUpdateOneWithoutUserNestedInput
+  patientDentalRecords?: Prisma.DentalRecordUpdateManyWithoutPatientNestedInput
+  uploadedDentalRecords?: Prisma.DentalRecordUpdateManyWithoutUploadedByNestedInput
+  dentistBranches?: Prisma.DentistBranchUpdateManyWithoutDentistNestedInput
+  dentistSchedules?: Prisma.DentistScheduleUpdateManyWithoutDentistNestedInput
+  dentistLeaves?: Prisma.DentistLeaveUpdateManyWithoutDentistNestedInput
+  patientToothConditions?: Prisma.ToothConditionUpdateManyWithoutPatientNestedInput
+  dentistToothConditions?: Prisma.ToothConditionUpdateManyWithoutDentistNestedInput
+  toothConditionHistory?: Prisma.ToothConditionHistoryUpdateManyWithoutDentistNestedInput
+  patientTreatmentPlans?: Prisma.TreatmentPlanUpdateManyWithoutPatientNestedInput
+  dentistTreatmentPlans?: Prisma.TreatmentPlanUpdateManyWithoutDentistNestedInput
+  patientPrescriptions?: Prisma.PrescriptionUpdateManyWithoutPatientNestedInput
+  dentistPrescriptions?: Prisma.PrescriptionUpdateManyWithoutDentistNestedInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUpdateManyWithoutDentistNestedInput
+  patientClinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutPatientNestedInput
+  dentistClinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutDentistNestedInput
+}
+
+export type UserUncheckedUpdateWithoutPatientPostOpInstructionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credentials?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licenseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearsExperience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  languages?: Prisma.UserUpdatelanguagesInput | string[]
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  gender?: Prisma.NullableEnumGenderFieldUpdateOperationsInput | $Enums.Gender | null
+  bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emergencyContactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emergencyContactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  insuranceProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  insurancePolicyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reminderSms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderWhatsapp?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  patientAppointments?: Prisma.AppointmentUncheckedUpdateManyWithoutPatientNestedInput
+  dentistAppointments?: Prisma.AppointmentUncheckedUpdateManyWithoutDentistNestedInput
+  blogPosts?: Prisma.BlogPostUncheckedUpdateManyWithoutAuthorNestedInput
+  medicalIntake?: Prisma.MedicalIntakeUncheckedUpdateOneWithoutUserNestedInput
+  patientDentalRecords?: Prisma.DentalRecordUncheckedUpdateManyWithoutPatientNestedInput
+  uploadedDentalRecords?: Prisma.DentalRecordUncheckedUpdateManyWithoutUploadedByNestedInput
+  dentistBranches?: Prisma.DentistBranchUncheckedUpdateManyWithoutDentistNestedInput
+  dentistSchedules?: Prisma.DentistScheduleUncheckedUpdateManyWithoutDentistNestedInput
+  dentistLeaves?: Prisma.DentistLeaveUncheckedUpdateManyWithoutDentistNestedInput
+  patientToothConditions?: Prisma.ToothConditionUncheckedUpdateManyWithoutPatientNestedInput
+  dentistToothConditions?: Prisma.ToothConditionUncheckedUpdateManyWithoutDentistNestedInput
+  toothConditionHistory?: Prisma.ToothConditionHistoryUncheckedUpdateManyWithoutDentistNestedInput
+  patientTreatmentPlans?: Prisma.TreatmentPlanUncheckedUpdateManyWithoutPatientNestedInput
+  dentistTreatmentPlans?: Prisma.TreatmentPlanUncheckedUpdateManyWithoutDentistNestedInput
+  patientPrescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutPatientNestedInput
+  dentistPrescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutDentistNestedInput
+  dentistPostOpInstructions?: Prisma.PostOpInstructionUncheckedUpdateManyWithoutDentistNestedInput
+  patientClinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutPatientNestedInput
+  dentistClinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutDentistNestedInput
+}
+
+export type UserUpsertWithoutDentistPostOpInstructionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutDentistPostOpInstructionsInput, Prisma.UserUncheckedUpdateWithoutDentistPostOpInstructionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutDentistPostOpInstructionsInput, Prisma.UserUncheckedCreateWithoutDentistPostOpInstructionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutDentistPostOpInstructionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutDentistPostOpInstructionsInput, Prisma.UserUncheckedUpdateWithoutDentistPostOpInstructionsInput>
+}
+
+export type UserUpdateWithoutDentistPostOpInstructionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credentials?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licenseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearsExperience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  languages?: Prisma.UserUpdatelanguagesInput | string[]
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  gender?: Prisma.NullableEnumGenderFieldUpdateOperationsInput | $Enums.Gender | null
+  bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emergencyContactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emergencyContactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  insuranceProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  insurancePolicyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reminderSms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderWhatsapp?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  patientAppointments?: Prisma.AppointmentUpdateManyWithoutPatientNestedInput
+  dentistAppointments?: Prisma.AppointmentUpdateManyWithoutDentistNestedInput
+  blogPosts?: Prisma.BlogPostUpdateManyWithoutAuthorNestedInput
+  medicalIntake?: Prisma.MedicalIntakeUpdateOneWithoutUserNestedInput
+  patientDentalRecords?: Prisma.DentalRecordUpdateManyWithoutPatientNestedInput
+  uploadedDentalRecords?: Prisma.DentalRecordUpdateManyWithoutUploadedByNestedInput
+  dentistBranches?: Prisma.DentistBranchUpdateManyWithoutDentistNestedInput
+  dentistSchedules?: Prisma.DentistScheduleUpdateManyWithoutDentistNestedInput
+  dentistLeaves?: Prisma.DentistLeaveUpdateManyWithoutDentistNestedInput
+  patientToothConditions?: Prisma.ToothConditionUpdateManyWithoutPatientNestedInput
+  dentistToothConditions?: Prisma.ToothConditionUpdateManyWithoutDentistNestedInput
+  toothConditionHistory?: Prisma.ToothConditionHistoryUpdateManyWithoutDentistNestedInput
+  patientTreatmentPlans?: Prisma.TreatmentPlanUpdateManyWithoutPatientNestedInput
+  dentistTreatmentPlans?: Prisma.TreatmentPlanUpdateManyWithoutDentistNestedInput
+  patientPrescriptions?: Prisma.PrescriptionUpdateManyWithoutPatientNestedInput
+  dentistPrescriptions?: Prisma.PrescriptionUpdateManyWithoutDentistNestedInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUpdateManyWithoutPatientNestedInput
+  patientClinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutPatientNestedInput
+  dentistClinicalNotes?: Prisma.ClinicalNoteUpdateManyWithoutDentistNestedInput
+}
+
+export type UserUncheckedUpdateWithoutDentistPostOpInstructionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credentials?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licenseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearsExperience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  languages?: Prisma.UserUpdatelanguagesInput | string[]
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  gender?: Prisma.NullableEnumGenderFieldUpdateOperationsInput | $Enums.Gender | null
+  bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emergencyContactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emergencyContactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  insuranceProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  insurancePolicyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reminderSms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderWhatsapp?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  patientAppointments?: Prisma.AppointmentUncheckedUpdateManyWithoutPatientNestedInput
+  dentistAppointments?: Prisma.AppointmentUncheckedUpdateManyWithoutDentistNestedInput
+  blogPosts?: Prisma.BlogPostUncheckedUpdateManyWithoutAuthorNestedInput
+  medicalIntake?: Prisma.MedicalIntakeUncheckedUpdateOneWithoutUserNestedInput
+  patientDentalRecords?: Prisma.DentalRecordUncheckedUpdateManyWithoutPatientNestedInput
+  uploadedDentalRecords?: Prisma.DentalRecordUncheckedUpdateManyWithoutUploadedByNestedInput
+  dentistBranches?: Prisma.DentistBranchUncheckedUpdateManyWithoutDentistNestedInput
+  dentistSchedules?: Prisma.DentistScheduleUncheckedUpdateManyWithoutDentistNestedInput
+  dentistLeaves?: Prisma.DentistLeaveUncheckedUpdateManyWithoutDentistNestedInput
+  patientToothConditions?: Prisma.ToothConditionUncheckedUpdateManyWithoutPatientNestedInput
+  dentistToothConditions?: Prisma.ToothConditionUncheckedUpdateManyWithoutDentistNestedInput
+  toothConditionHistory?: Prisma.ToothConditionHistoryUncheckedUpdateManyWithoutDentistNestedInput
+  patientTreatmentPlans?: Prisma.TreatmentPlanUncheckedUpdateManyWithoutPatientNestedInput
+  dentistTreatmentPlans?: Prisma.TreatmentPlanUncheckedUpdateManyWithoutDentistNestedInput
+  patientPrescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutPatientNestedInput
+  dentistPrescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutDentistNestedInput
+  patientPostOpInstructions?: Prisma.PostOpInstructionUncheckedUpdateManyWithoutPatientNestedInput
+  patientClinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutPatientNestedInput
+  dentistClinicalNotes?: Prisma.ClinicalNoteUncheckedUpdateManyWithoutDentistNestedInput
 }
 
 
@@ -4387,6 +5575,10 @@ export type UserCountOutputType = {
   toothConditionHistory: number
   patientTreatmentPlans: number
   dentistTreatmentPlans: number
+  patientPrescriptions: number
+  dentistPrescriptions: number
+  patientPostOpInstructions: number
+  dentistPostOpInstructions: number
   patientClinicalNotes: number
   dentistClinicalNotes: number
 }
@@ -4405,6 +5597,10 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   toothConditionHistory?: boolean | UserCountOutputTypeCountToothConditionHistoryArgs
   patientTreatmentPlans?: boolean | UserCountOutputTypeCountPatientTreatmentPlansArgs
   dentistTreatmentPlans?: boolean | UserCountOutputTypeCountDentistTreatmentPlansArgs
+  patientPrescriptions?: boolean | UserCountOutputTypeCountPatientPrescriptionsArgs
+  dentistPrescriptions?: boolean | UserCountOutputTypeCountDentistPrescriptionsArgs
+  patientPostOpInstructions?: boolean | UserCountOutputTypeCountPatientPostOpInstructionsArgs
+  dentistPostOpInstructions?: boolean | UserCountOutputTypeCountDentistPostOpInstructionsArgs
   patientClinicalNotes?: boolean | UserCountOutputTypeCountPatientClinicalNotesArgs
   dentistClinicalNotes?: boolean | UserCountOutputTypeCountDentistClinicalNotesArgs
 }
@@ -4513,6 +5709,34 @@ export type UserCountOutputTypeCountDentistTreatmentPlansArgs<ExtArgs extends ru
 /**
  * UserCountOutputType without action
  */
+export type UserCountOutputTypeCountPatientPrescriptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PrescriptionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountDentistPrescriptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PrescriptionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountPatientPostOpInstructionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PostOpInstructionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountDentistPostOpInstructionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PostOpInstructionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
 export type UserCountOutputTypeCountPatientClinicalNotesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ClinicalNoteWhereInput
 }
@@ -4567,6 +5791,10 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   toothConditionHistory?: boolean | Prisma.User$toothConditionHistoryArgs<ExtArgs>
   patientTreatmentPlans?: boolean | Prisma.User$patientTreatmentPlansArgs<ExtArgs>
   dentistTreatmentPlans?: boolean | Prisma.User$dentistTreatmentPlansArgs<ExtArgs>
+  patientPrescriptions?: boolean | Prisma.User$patientPrescriptionsArgs<ExtArgs>
+  dentistPrescriptions?: boolean | Prisma.User$dentistPrescriptionsArgs<ExtArgs>
+  patientPostOpInstructions?: boolean | Prisma.User$patientPostOpInstructionsArgs<ExtArgs>
+  dentistPostOpInstructions?: boolean | Prisma.User$dentistPostOpInstructionsArgs<ExtArgs>
   patientClinicalNotes?: boolean | Prisma.User$patientClinicalNotesArgs<ExtArgs>
   dentistClinicalNotes?: boolean | Prisma.User$dentistClinicalNotesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
@@ -4678,6 +5906,10 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   toothConditionHistory?: boolean | Prisma.User$toothConditionHistoryArgs<ExtArgs>
   patientTreatmentPlans?: boolean | Prisma.User$patientTreatmentPlansArgs<ExtArgs>
   dentistTreatmentPlans?: boolean | Prisma.User$dentistTreatmentPlansArgs<ExtArgs>
+  patientPrescriptions?: boolean | Prisma.User$patientPrescriptionsArgs<ExtArgs>
+  dentistPrescriptions?: boolean | Prisma.User$dentistPrescriptionsArgs<ExtArgs>
+  patientPostOpInstructions?: boolean | Prisma.User$patientPostOpInstructionsArgs<ExtArgs>
+  dentistPostOpInstructions?: boolean | Prisma.User$dentistPostOpInstructionsArgs<ExtArgs>
   patientClinicalNotes?: boolean | Prisma.User$patientClinicalNotesArgs<ExtArgs>
   dentistClinicalNotes?: boolean | Prisma.User$dentistClinicalNotesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
@@ -4702,6 +5934,10 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     toothConditionHistory: Prisma.$ToothConditionHistoryPayload<ExtArgs>[]
     patientTreatmentPlans: Prisma.$TreatmentPlanPayload<ExtArgs>[]
     dentistTreatmentPlans: Prisma.$TreatmentPlanPayload<ExtArgs>[]
+    patientPrescriptions: Prisma.$PrescriptionPayload<ExtArgs>[]
+    dentistPrescriptions: Prisma.$PrescriptionPayload<ExtArgs>[]
+    patientPostOpInstructions: Prisma.$PostOpInstructionPayload<ExtArgs>[]
+    dentistPostOpInstructions: Prisma.$PostOpInstructionPayload<ExtArgs>[]
     patientClinicalNotes: Prisma.$ClinicalNotePayload<ExtArgs>[]
     dentistClinicalNotes: Prisma.$ClinicalNotePayload<ExtArgs>[]
   }
@@ -5141,6 +6377,10 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   toothConditionHistory<T extends Prisma.User$toothConditionHistoryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$toothConditionHistoryArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ToothConditionHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   patientTreatmentPlans<T extends Prisma.User$patientTreatmentPlansArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$patientTreatmentPlansArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TreatmentPlanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   dentistTreatmentPlans<T extends Prisma.User$dentistTreatmentPlansArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$dentistTreatmentPlansArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TreatmentPlanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  patientPrescriptions<T extends Prisma.User$patientPrescriptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$patientPrescriptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PrescriptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  dentistPrescriptions<T extends Prisma.User$dentistPrescriptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$dentistPrescriptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PrescriptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  patientPostOpInstructions<T extends Prisma.User$patientPostOpInstructionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$patientPostOpInstructionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PostOpInstructionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  dentistPostOpInstructions<T extends Prisma.User$dentistPostOpInstructionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$dentistPostOpInstructionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PostOpInstructionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   patientClinicalNotes<T extends Prisma.User$patientClinicalNotesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$patientClinicalNotesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClinicalNotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   dentistClinicalNotes<T extends Prisma.User$dentistClinicalNotesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$dentistClinicalNotesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClinicalNotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -5920,6 +7160,102 @@ export type User$dentistTreatmentPlansArgs<ExtArgs extends runtime.Types.Extensi
   take?: number
   skip?: number
   distinct?: Prisma.TreatmentPlanScalarFieldEnum | Prisma.TreatmentPlanScalarFieldEnum[]
+}
+
+/**
+ * User.patientPrescriptions
+ */
+export type User$patientPrescriptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Prescription
+   */
+  select?: Prisma.PrescriptionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Prescription
+   */
+  omit?: Prisma.PrescriptionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PrescriptionInclude<ExtArgs> | null
+  where?: Prisma.PrescriptionWhereInput
+  orderBy?: Prisma.PrescriptionOrderByWithRelationInput | Prisma.PrescriptionOrderByWithRelationInput[]
+  cursor?: Prisma.PrescriptionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PrescriptionScalarFieldEnum | Prisma.PrescriptionScalarFieldEnum[]
+}
+
+/**
+ * User.dentistPrescriptions
+ */
+export type User$dentistPrescriptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Prescription
+   */
+  select?: Prisma.PrescriptionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Prescription
+   */
+  omit?: Prisma.PrescriptionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PrescriptionInclude<ExtArgs> | null
+  where?: Prisma.PrescriptionWhereInput
+  orderBy?: Prisma.PrescriptionOrderByWithRelationInput | Prisma.PrescriptionOrderByWithRelationInput[]
+  cursor?: Prisma.PrescriptionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PrescriptionScalarFieldEnum | Prisma.PrescriptionScalarFieldEnum[]
+}
+
+/**
+ * User.patientPostOpInstructions
+ */
+export type User$patientPostOpInstructionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PostOpInstruction
+   */
+  select?: Prisma.PostOpInstructionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PostOpInstruction
+   */
+  omit?: Prisma.PostOpInstructionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PostOpInstructionInclude<ExtArgs> | null
+  where?: Prisma.PostOpInstructionWhereInput
+  orderBy?: Prisma.PostOpInstructionOrderByWithRelationInput | Prisma.PostOpInstructionOrderByWithRelationInput[]
+  cursor?: Prisma.PostOpInstructionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PostOpInstructionScalarFieldEnum | Prisma.PostOpInstructionScalarFieldEnum[]
+}
+
+/**
+ * User.dentistPostOpInstructions
+ */
+export type User$dentistPostOpInstructionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PostOpInstruction
+   */
+  select?: Prisma.PostOpInstructionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PostOpInstruction
+   */
+  omit?: Prisma.PostOpInstructionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PostOpInstructionInclude<ExtArgs> | null
+  where?: Prisma.PostOpInstructionWhereInput
+  orderBy?: Prisma.PostOpInstructionOrderByWithRelationInput | Prisma.PostOpInstructionOrderByWithRelationInput[]
+  cursor?: Prisma.PostOpInstructionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PostOpInstructionScalarFieldEnum | Prisma.PostOpInstructionScalarFieldEnum[]
 }
 
 /**

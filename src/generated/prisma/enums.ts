@@ -126,3 +126,21 @@ export const TreatmentPlanItemStatus = {
 } as const
 
 export type TreatmentPlanItemStatus = (typeof TreatmentPlanItemStatus)[keyof typeof TreatmentPlanItemStatus]
+
+
+export const PrescriptionStatus = {
+  Draft: 'Draft',
+  Issued: 'Issued',
+  Cancelled: 'Cancelled'
+} as const
+
+export type PrescriptionStatus = (typeof PrescriptionStatus)[keyof typeof PrescriptionStatus]
+
+
+export const PostOpInstructionStatus = {
+  Draft: 'Draft',
+  Published: 'Published',
+  Archived: 'Archived'
+} as const
+
+export type PostOpInstructionStatus = (typeof PostOpInstructionStatus)[keyof typeof PostOpInstructionStatus]

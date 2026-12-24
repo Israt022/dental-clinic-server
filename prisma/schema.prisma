@@ -66,6 +66,12 @@ model User {
   patientTreatmentPlans TreatmentPlan[] @relation("PatientTreatmentPlans")
   dentistTreatmentPlans TreatmentPlan[] @relation("DentistTreatmentPlans")
 
+  patientPrescriptions Prescription[] @relation("PatientPrescriptions")
+  dentistPrescriptions Prescription[] @relation("DentistPrescriptions")
+
+  patientPostOpInstructions PostOpInstruction[] @relation("PatientPostOpInstructions")
+  dentistPostOpInstructions PostOpInstruction[] @relation("DentistPostOpInstructions")
+
   patientClinicalNotes ClinicalNote[] @relation("PatientClinicalNotes")
   dentistClinicalNotes ClinicalNote[] @relation("DentistClinicalNotes")
 
@@ -147,6 +153,9 @@ model Appointment {
 
   clinicalRecords DentalRecord[]
   clinicalNotes   ClinicalNote[]
+
+  treatmentPlans TreatmentPlan[]
+  prescriptions  Prescription[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -618,14 +627,20 @@ model TreatmentPlan {
 
   consentedAt DateTime?
 
+  payments TreatmentPlanPayment[]
+
   patient User @relation("PatientTreatmentPlans", fields: [patientId], references: [id], onDelete: Cascade)
   dentist User @relation("DentistTreatmentPlans", fields: [dentistId], references: [id], onDelete: Restrict)
 
   items TreatmentPlanItem[]
 
+  appointmentId String?
+  appointment   Appointment? @relation(fields: [appointmentId], references: [id], onDelete: SetNull)
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  @@index([appointmentId])
   @@index([patientId, status])
   @@index([dentistId])
   @@map("treatment_plans")
@@ -651,8 +666,9 @@ model TreatmentPlanItem {
   treatmentPlan TreatmentPlan  @relation(fields: [treatmentPlanId], references: [id], onDelete: Cascade)
   service       DentalService? @relation(fields: [serviceId], references: [id], onDelete: SetNull)
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+  postOpInstructions PostOpInstruction[]
 
   @@index([treatmentPlanId, visitNumber])
   @@index([serviceId])
@@ -710,4 +726,165 @@ model ClinicalNote {
   @@index([dentistId])
   @@index([appointmentId])
   @@map("clinical_notes")
+}
+
+enum PrescriptionStatus {
+  Draft
+  Issued
+  Cancelled
+}
+
+enum PostOpInstructionStatus {
+  Draft
+  Published
+  Archived
+}
+
+model DentalMedicine {
+  id               String  @id @default(uuid())
+  name             String
+  genericName      String?
+  category         String
+  strength         String?
+  dosageForm       String?
+  defaultDosage    String?
+  defaultFrequency String?
+  defaultDuration  String?
+  instructions     String? @db.Text
+  isActive         Boolean @default(true)
+
+  prescriptionItems PrescriptionItem[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([name, isActive])
+  @@index([category, isActive])
+  @@map("dental_medicines")
+}
+
+model Prescription {
+  id            String  @id @default(uuid())
+  patientId     String
+  dentistId     String
+  appointmentId String?
+
+  title     String?
+  diagnosis String?            @db.Text
+  notes     String?            @db.Text
+  status    PrescriptionStatus @default(Draft)
+
+  // Dentist identity snapshot at issue time
+  dentistName      String
+  dentistLicenseNo String?
+  signatureUrl     String?
+
+  pdfStorageKey String?
+
+  issuedAt DateTime?
+
+  patient User @relation("PatientPrescriptions", fields: [patientId], references: [id], onDelete: Cascade)
+  dentist User @relation("DentistPrescriptions", fields: [dentistId], references: [id], onDelete: Restrict)
+
+  appointment Appointment? @relation(fields: [appointmentId], references: [id], onDelete: SetNull)
+
+  items PrescriptionItem[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([patientId, createdAt])
+  @@index([dentistId, createdAt])
+  @@index([appointmentId])
+  @@index([status])
+  @@map("prescriptions")
+}
+
+model PrescriptionItem {
+  id             String  @id @default(uuid())
+  prescriptionId String
+  medicineId     String?
+
+  medicineName String
+  strength     String?
+  dosage       String
+  frequency    String
+  duration     String
+  quantity     String?
+  instructions String? @db.Text
+
+  prescription Prescription    @relation(fields: [prescriptionId], references: [id], onDelete: Cascade)
+  medicine     DentalMedicine? @relation(fields: [medicineId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([prescriptionId])
+  @@index([medicineId])
+  @@map("prescription_items")
+}
+
+model PostOpInstruction {
+  id                  String  @id @default(uuid())
+  patientId           String
+  dentistId           String
+  treatmentPlanItemId String?
+
+  title     String
+  procedure String
+  content   String @db.Text
+
+  status      PostOpInstructionStatus @default(Draft)
+  publishedAt DateTime?
+
+  patient User @relation("PatientPostOpInstructions", fields: [patientId], references: [id], onDelete: Cascade)
+  dentist User @relation("DentistPostOpInstructions", fields: [dentistId], references: [id], onDelete: Restrict)
+
+  treatmentPlanItem TreatmentPlanItem? @relation(fields: [treatmentPlanItemId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([patientId, status])
+  @@index([dentistId])
+  @@index([treatmentPlanItemId])
+  @@map("post_op_instructions")
+}
+
+model TreatmentPlanPayment {
+  id              String        @id @default(uuid())
+  treatmentPlanId String
+  gateway         String        @default("SSLCommerz")
+  tranId          String        @unique
+  valId           String?       @unique
+  bankTranId      String?
+  sessionKey      String?
+  amount          Decimal       @db.Decimal(10, 2)
+  currency        String        @default("BDT")
+  status          PaymentStatus @default(Pending)
+  rawPayload      Json?
+  verifiedAt      DateTime?
+
+  treatmentPlan TreatmentPlan @relation(fields: [treatmentPlanId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([treatmentPlanId, status])
+  @@map("treatment_plan_payments")
+}
+
+model PostOpTemplate {
+  id          String   @id @default(uuid())
+  title       String
+  procedure   String
+  content     String   @db.Text
+  category    String?
+  isActive    Boolean  @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([isActive, category])
+  @@map("post_op_templates")
 }

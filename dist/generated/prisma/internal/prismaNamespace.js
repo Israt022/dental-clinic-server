@@ -48,7 +48,8 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.defineExtension = exports.JsonNullValueFilter = exports.NullsOrder = exports.QueryMode = exports.NullableJsonNullValueInput = exports.JsonNullValueInput = exports.SortOrder = exports.ClinicalNoteScalarFieldEnum = exports.PaymentTransactionScalarFieldEnum = exports.TreatmentPlanItemScalarFieldEnum = exports.TreatmentPlanScalarFieldEnum = exports.ToothConditionHistoryScalarFieldEnum = exports.ToothConditionScalarFieldEnum = exports.DentalRecordScalarFieldEnum = exports.DentalServiceScalarFieldEnum = exports.FaqItemScalarFieldEnum = exports.HeroBannerScalarFieldEnum = exports.BlogPostScalarFieldEnum = exports.AuditLogScalarFieldEnum = exports.PhoneOtpSessionScalarFieldEnum = exports.OtpVerificationScalarFieldEnum = exports.ClinicChairScalarFieldEnum = exports.DentistLeaveScalarFieldEnum = exports.DentistScheduleBreakScalarFieldEnum = exports.DentistScheduleScalarFieldEnum = exports.DentistBranchScalarFieldEnum = exports.BranchScalarFieldEnum = exports.AppointmentServiceScalarFieldEnum = exports.AppointmentScalarFieldEnum = exports.MedicalIntakeScalarFieldEnum = exports.UserScalarFieldEnum = exports.TransactionIsolationLevel = exports.ModelName = exports.AnyNull = exports.JsonNull = exports.DbNull = exports.NullTypes = exports.prismaVersion = exports.getExtensionContext = exports.Decimal = exports.Sql = exports.raw = exports.join = exports.empty = exports.sql = exports.PrismaClientValidationError = exports.PrismaClientInitializationError = exports.PrismaClientRustPanicError = exports.PrismaClientUnknownRequestError = exports.PrismaClientKnownRequestError = void 0;
+exports.SortOrder = exports.PostOpTemplateScalarFieldEnum = exports.TreatmentPlanPaymentScalarFieldEnum = exports.PostOpInstructionScalarFieldEnum = exports.PrescriptionItemScalarFieldEnum = exports.PrescriptionScalarFieldEnum = exports.DentalMedicineScalarFieldEnum = exports.ClinicalNoteScalarFieldEnum = exports.PaymentTransactionScalarFieldEnum = exports.TreatmentPlanItemScalarFieldEnum = exports.TreatmentPlanScalarFieldEnum = exports.ToothConditionHistoryScalarFieldEnum = exports.ToothConditionScalarFieldEnum = exports.DentalRecordScalarFieldEnum = exports.DentalServiceScalarFieldEnum = exports.FaqItemScalarFieldEnum = exports.HeroBannerScalarFieldEnum = exports.BlogPostScalarFieldEnum = exports.AuditLogScalarFieldEnum = exports.PhoneOtpSessionScalarFieldEnum = exports.OtpVerificationScalarFieldEnum = exports.ClinicChairScalarFieldEnum = exports.DentistLeaveScalarFieldEnum = exports.DentistScheduleBreakScalarFieldEnum = exports.DentistScheduleScalarFieldEnum = exports.DentistBranchScalarFieldEnum = exports.BranchScalarFieldEnum = exports.AppointmentServiceScalarFieldEnum = exports.AppointmentScalarFieldEnum = exports.MedicalIntakeScalarFieldEnum = exports.UserScalarFieldEnum = exports.TransactionIsolationLevel = exports.ModelName = exports.AnyNull = exports.JsonNull = exports.DbNull = exports.NullTypes = exports.prismaVersion = exports.getExtensionContext = exports.Decimal = exports.Sql = exports.raw = exports.join = exports.empty = exports.sql = exports.PrismaClientValidationError = exports.PrismaClientInitializationError = exports.PrismaClientRustPanicError = exports.PrismaClientUnknownRequestError = exports.PrismaClientKnownRequestError = void 0;
+exports.defineExtension = exports.JsonNullValueFilter = exports.NullsOrder = exports.QueryMode = exports.NullableJsonNullValueInput = exports.JsonNullValueInput = void 0;
 const runtime = __importStar(require("@prisma/client/runtime/client"));
 /**
  * Prisma Errors
@@ -126,7 +127,13 @@ exports.ModelName = {
     TreatmentPlan: 'TreatmentPlan',
     TreatmentPlanItem: 'TreatmentPlanItem',
     PaymentTransaction: 'PaymentTransaction',
-    ClinicalNote: 'ClinicalNote'
+    ClinicalNote: 'ClinicalNote',
+    DentalMedicine: 'DentalMedicine',
+    Prescription: 'Prescription',
+    PrescriptionItem: 'PrescriptionItem',
+    PostOpInstruction: 'PostOpInstruction',
+    TreatmentPlanPayment: 'TreatmentPlanPayment',
+    PostOpTemplate: 'PostOpTemplate'
 };
 /**
  * Enums
@@ -418,6 +425,7 @@ exports.TreatmentPlanScalarFieldEnum = {
     totalCost: 'totalCost',
     depositAmount: 'depositAmount',
     consentedAt: 'consentedAt',
+    appointmentId: 'appointmentId',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
 };
@@ -463,6 +471,91 @@ exports.ClinicalNoteScalarFieldEnum = {
     objective: 'objective',
     assessment: 'assessment',
     plan: 'plan',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+};
+exports.DentalMedicineScalarFieldEnum = {
+    id: 'id',
+    name: 'name',
+    genericName: 'genericName',
+    category: 'category',
+    strength: 'strength',
+    dosageForm: 'dosageForm',
+    defaultDosage: 'defaultDosage',
+    defaultFrequency: 'defaultFrequency',
+    defaultDuration: 'defaultDuration',
+    instructions: 'instructions',
+    isActive: 'isActive',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+};
+exports.PrescriptionScalarFieldEnum = {
+    id: 'id',
+    patientId: 'patientId',
+    dentistId: 'dentistId',
+    appointmentId: 'appointmentId',
+    title: 'title',
+    diagnosis: 'diagnosis',
+    notes: 'notes',
+    status: 'status',
+    dentistName: 'dentistName',
+    dentistLicenseNo: 'dentistLicenseNo',
+    signatureUrl: 'signatureUrl',
+    pdfStorageKey: 'pdfStorageKey',
+    issuedAt: 'issuedAt',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+};
+exports.PrescriptionItemScalarFieldEnum = {
+    id: 'id',
+    prescriptionId: 'prescriptionId',
+    medicineId: 'medicineId',
+    medicineName: 'medicineName',
+    strength: 'strength',
+    dosage: 'dosage',
+    frequency: 'frequency',
+    duration: 'duration',
+    quantity: 'quantity',
+    instructions: 'instructions',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+};
+exports.PostOpInstructionScalarFieldEnum = {
+    id: 'id',
+    patientId: 'patientId',
+    dentistId: 'dentistId',
+    treatmentPlanItemId: 'treatmentPlanItemId',
+    title: 'title',
+    procedure: 'procedure',
+    content: 'content',
+    status: 'status',
+    publishedAt: 'publishedAt',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+};
+exports.TreatmentPlanPaymentScalarFieldEnum = {
+    id: 'id',
+    treatmentPlanId: 'treatmentPlanId',
+    gateway: 'gateway',
+    tranId: 'tranId',
+    valId: 'valId',
+    bankTranId: 'bankTranId',
+    sessionKey: 'sessionKey',
+    amount: 'amount',
+    currency: 'currency',
+    status: 'status',
+    rawPayload: 'rawPayload',
+    verifiedAt: 'verifiedAt',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+};
+exports.PostOpTemplateScalarFieldEnum = {
+    id: 'id',
+    title: 'title',
+    procedure: 'procedure',
+    content: 'content',
+    category: 'category',
+    isActive: 'isActive',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
 };

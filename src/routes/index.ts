@@ -11,6 +11,8 @@ import patientRecordsRouter from "../services/patientRecords";
 import doctorProfileRouter from "../services/doctorProfile";
 import doctorClinicalRouter from "../services/doctorClinical";
 import cmsClinicRouter from "../services/cmsClinic";
+import doctorTreatmentRouter from "../services/doctorTreatment";
+import doctorTreatmentExtrasRouter from "../services/doctorTreatmentExtras";
 
 const router = Router();
 
@@ -26,5 +28,7 @@ router.use("/patient", patientProfileRouter);
 router.use("/patient-records", patientRecordsRouter);
 router.use("/doctor", doctorProfileRouter);
 router.use("/doctor/clinical", doctorClinicalRouter);
+router.use("/doctor", doctorTreatmentRouter);
+router.use("/", doctorTreatmentExtrasRouter);
 
 export default router;

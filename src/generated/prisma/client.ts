@@ -189,3 +189,8 @@ export type TreatmentPlanPayment = Prisma.TreatmentPlanPaymentModel
  * 
  */
 export type PostOpTemplate = Prisma.PostOpTemplateModel
+/**
+ * Model ReceptionAlert
+ * 
+ */
+export type ReceptionAlert = Prisma.ReceptionAlertModel

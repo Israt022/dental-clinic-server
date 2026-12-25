@@ -888,3 +888,19 @@ model PostOpTemplate {
   @@index([isActive, category])
   @@map("post_op_templates")
 }
+
+model ReceptionAlert {
+  id             String    @id @default(cuid())
+  branchId       String?
+  dentistId      String
+  type           String
+  title          String
+  message        String
+  appointmentIds Json
+  isRead         Boolean   @default(false)
+  readAt         DateTime?
+  createdAt      DateTime  @default(now())
+
+  @@index([branchId, isRead, createdAt])
+  @@index([dentistId, createdAt])
+}

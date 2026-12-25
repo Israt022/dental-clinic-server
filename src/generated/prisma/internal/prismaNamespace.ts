@@ -426,7 +426,8 @@ export const ModelName = {
   PrescriptionItem: 'PrescriptionItem',
   PostOpInstruction: 'PostOpInstruction',
   TreatmentPlanPayment: 'TreatmentPlanPayment',
-  PostOpTemplate: 'PostOpTemplate'
+  PostOpTemplate: 'PostOpTemplate',
+  ReceptionAlert: 'ReceptionAlert'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -442,7 +443,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "medicalIntake" | "appointment" | "appointmentService" | "branch" | "dentistBranch" | "dentistSchedule" | "dentistScheduleBreak" | "dentistLeave" | "clinicChair" | "otpVerification" | "phoneOtpSession" | "auditLog" | "blogPost" | "heroBanner" | "faqItem" | "dentalService" | "dentalRecord" | "toothCondition" | "toothConditionHistory" | "treatmentPlan" | "treatmentPlanItem" | "paymentTransaction" | "clinicalNote" | "dentalMedicine" | "prescription" | "prescriptionItem" | "postOpInstruction" | "treatmentPlanPayment" | "postOpTemplate"
+    modelProps: "user" | "medicalIntake" | "appointment" | "appointmentService" | "branch" | "dentistBranch" | "dentistSchedule" | "dentistScheduleBreak" | "dentistLeave" | "clinicChair" | "otpVerification" | "phoneOtpSession" | "auditLog" | "blogPost" | "heroBanner" | "faqItem" | "dentalService" | "dentalRecord" | "toothCondition" | "toothConditionHistory" | "treatmentPlan" | "treatmentPlanItem" | "paymentTransaction" | "clinicalNote" | "dentalMedicine" | "prescription" | "prescriptionItem" | "postOpInstruction" | "treatmentPlanPayment" | "postOpTemplate" | "receptionAlert"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2666,6 +2667,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ReceptionAlert: {
+      payload: Prisma.$ReceptionAlertPayload<ExtArgs>
+      fields: Prisma.ReceptionAlertFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ReceptionAlertFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReceptionAlertPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ReceptionAlertFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReceptionAlertPayload>
+        }
+        findFirst: {
+          args: Prisma.ReceptionAlertFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReceptionAlertPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ReceptionAlertFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReceptionAlertPayload>
+        }
+        findMany: {
+          args: Prisma.ReceptionAlertFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReceptionAlertPayload>[]
+        }
+        create: {
+          args: Prisma.ReceptionAlertCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReceptionAlertPayload>
+        }
+        createMany: {
+          args: Prisma.ReceptionAlertCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ReceptionAlertCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReceptionAlertPayload>[]
+        }
+        delete: {
+          args: Prisma.ReceptionAlertDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReceptionAlertPayload>
+        }
+        update: {
+          args: Prisma.ReceptionAlertUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReceptionAlertPayload>
+        }
+        deleteMany: {
+          args: Prisma.ReceptionAlertDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ReceptionAlertUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ReceptionAlertUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReceptionAlertPayload>[]
+        }
+        upsert: {
+          args: Prisma.ReceptionAlertUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReceptionAlertPayload>
+        }
+        aggregate: {
+          args: Prisma.ReceptionAlertAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateReceptionAlert>
+        }
+        groupBy: {
+          args: Prisma.ReceptionAlertGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ReceptionAlertGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ReceptionAlertCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ReceptionAlertCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -3240,6 +3315,22 @@ export const PostOpTemplateScalarFieldEnum = {
 export type PostOpTemplateScalarFieldEnum = (typeof PostOpTemplateScalarFieldEnum)[keyof typeof PostOpTemplateScalarFieldEnum]
 
 
+export const ReceptionAlertScalarFieldEnum = {
+  id: 'id',
+  branchId: 'branchId',
+  dentistId: 'dentistId',
+  type: 'type',
+  title: 'title',
+  message: 'message',
+  appointmentIds: 'appointmentIds',
+  isRead: 'isRead',
+  readAt: 'readAt',
+  createdAt: 'createdAt'
+} as const
+
+export type ReceptionAlertScalarFieldEnum = (typeof ReceptionAlertScalarFieldEnum)[keyof typeof ReceptionAlertScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -3747,6 +3838,7 @@ export type GlobalOmitConfig = {
   postOpInstruction?: Prisma.PostOpInstructionOmit
   treatmentPlanPayment?: Prisma.TreatmentPlanPaymentOmit
   postOpTemplate?: Prisma.PostOpTemplateOmit
+  receptionAlert?: Prisma.ReceptionAlertOmit
 }
 
 /* Types for Logging */

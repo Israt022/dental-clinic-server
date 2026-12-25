@@ -21,6 +21,7 @@ const doctorTreatmentExtras_1 = __importDefault(require("../services/doctorTreat
 const doctorAvailability_1 = __importDefault(require("../services/doctorAvailability"));
 const doctorCases_1 = __importDefault(require("../services/doctorCases"));
 const cmsCases_1 = __importDefault(require("../services/cmsCases"));
+const adminBilling_1 = __importDefault(require("../services/adminBilling"));
 const router = (0, express_1.Router)();
 router.use("/auth", auth_1.default);
 router.use("/users", user_1.default);
@@ -39,4 +40,5 @@ router.use("/", doctorTreatmentExtras_1.default);
 router.use("/doctor/availability", doctorAvailability_1.default);
 router.use("/doctor/cases", doctorCases_1.default);
 router.use("/cms/clinic/cases", cmsCases_1.default);
+router.use("/admin/billing", adminBilling_1.default);
 exports.default = router;

@@ -2,12 +2,13 @@ import crypto from "node:crypto";
 import path from "node:path";
 import { v2 as cloudinary } from "cloudinary";
 
-// export type CmsUploadFolder = "dental-clinic/blog" | "dental-clinic/hero";
+// export type CmsUploadFolder = "dental-clinic/blog" | "dental-clinic/hero" | "dental-clinic/cases";
 
 export type CmsUploadFolder =
     | "dental-clinic/blog"
     | "dental-clinic/hero"
-    | "dental-clinic/profiles";
+    | "dental-clinic/profiles"
+    | "dental-clinic/cases";
     
 const ALLOWED_MIME_TYPES = new Set([
     "image/jpeg",

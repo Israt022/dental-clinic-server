@@ -74,6 +74,7 @@ model User {
 
   patientClinicalNotes ClinicalNote[] @relation("PatientClinicalNotes")
   dentistClinicalNotes ClinicalNote[] @relation("DentistClinicalNotes")
+  beforeAfterCases     BeforeAfterCase[] @relation("DentistBeforeAfterCases")
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -524,6 +525,7 @@ model DentalService {
   appointments       Appointment[]
 
   appointmentItems AppointmentService[]
+  beforeAfterCases BeforeAfterCase[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -903,4 +905,38 @@ model ReceptionAlert {
 
   @@index([branchId, isRead, createdAt])
   @@index([dentistId, createdAt])
+}
+
+enum CaseModerationStatus {
+  Pending
+  Approved
+  Rejected
+}
+
+model BeforeAfterCase {
+  id                 String               @id @default(uuid())
+  dentistId          String
+  serviceId          String?
+  title              String
+  diagnosis          String?              @db.Text
+  treatmentDuration  String?
+  beforeImageUrl     String
+  beforePublicId     String?
+  afterImageUrl      String
+  afterPublicId      String?
+  consentRefId       String
+  consentVerified    Boolean              @default(false)
+  procedureTags      String[]             @default([])
+  status             CaseModerationStatus @default(Pending)
+  moderationFeedback String?              @db.Text
+  reviewedAt         DateTime?
+  createdAt          DateTime             @default(now())
+  updatedAt          DateTime             @updatedAt
+
+  dentist User           @relation("DentistBeforeAfterCases", fields: [dentistId], references: [id], onDelete: Cascade)
+  service DentalService? @relation(fields: [serviceId], references: [id], onDelete: SetNull)
+
+  @@index([dentistId, status])
+  @@index([status, createdAt])
+  @@map("before_after_cases")
 }

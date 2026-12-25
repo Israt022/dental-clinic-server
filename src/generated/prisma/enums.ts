@@ -144,3 +144,12 @@ export const PostOpInstructionStatus = {
 } as const
 
 export type PostOpInstructionStatus = (typeof PostOpInstructionStatus)[keyof typeof PostOpInstructionStatus]
+
+
+export const CaseModerationStatus = {
+  Pending: 'Pending',
+  Approved: 'Approved',
+  Rejected: 'Rejected'
+} as const
+
+export type CaseModerationStatus = (typeof CaseModerationStatus)[keyof typeof CaseModerationStatus]

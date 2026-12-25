@@ -427,7 +427,8 @@ export const ModelName = {
   PostOpInstruction: 'PostOpInstruction',
   TreatmentPlanPayment: 'TreatmentPlanPayment',
   PostOpTemplate: 'PostOpTemplate',
-  ReceptionAlert: 'ReceptionAlert'
+  ReceptionAlert: 'ReceptionAlert',
+  BeforeAfterCase: 'BeforeAfterCase'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -443,7 +444,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "medicalIntake" | "appointment" | "appointmentService" | "branch" | "dentistBranch" | "dentistSchedule" | "dentistScheduleBreak" | "dentistLeave" | "clinicChair" | "otpVerification" | "phoneOtpSession" | "auditLog" | "blogPost" | "heroBanner" | "faqItem" | "dentalService" | "dentalRecord" | "toothCondition" | "toothConditionHistory" | "treatmentPlan" | "treatmentPlanItem" | "paymentTransaction" | "clinicalNote" | "dentalMedicine" | "prescription" | "prescriptionItem" | "postOpInstruction" | "treatmentPlanPayment" | "postOpTemplate" | "receptionAlert"
+    modelProps: "user" | "medicalIntake" | "appointment" | "appointmentService" | "branch" | "dentistBranch" | "dentistSchedule" | "dentistScheduleBreak" | "dentistLeave" | "clinicChair" | "otpVerification" | "phoneOtpSession" | "auditLog" | "blogPost" | "heroBanner" | "faqItem" | "dentalService" | "dentalRecord" | "toothCondition" | "toothConditionHistory" | "treatmentPlan" | "treatmentPlanItem" | "paymentTransaction" | "clinicalNote" | "dentalMedicine" | "prescription" | "prescriptionItem" | "postOpInstruction" | "treatmentPlanPayment" | "postOpTemplate" | "receptionAlert" | "beforeAfterCase"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2741,6 +2742,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    BeforeAfterCase: {
+      payload: Prisma.$BeforeAfterCasePayload<ExtArgs>
+      fields: Prisma.BeforeAfterCaseFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.BeforeAfterCaseFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BeforeAfterCasePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.BeforeAfterCaseFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BeforeAfterCasePayload>
+        }
+        findFirst: {
+          args: Prisma.BeforeAfterCaseFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BeforeAfterCasePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.BeforeAfterCaseFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BeforeAfterCasePayload>
+        }
+        findMany: {
+          args: Prisma.BeforeAfterCaseFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BeforeAfterCasePayload>[]
+        }
+        create: {
+          args: Prisma.BeforeAfterCaseCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BeforeAfterCasePayload>
+        }
+        createMany: {
+          args: Prisma.BeforeAfterCaseCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.BeforeAfterCaseCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BeforeAfterCasePayload>[]
+        }
+        delete: {
+          args: Prisma.BeforeAfterCaseDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BeforeAfterCasePayload>
+        }
+        update: {
+          args: Prisma.BeforeAfterCaseUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BeforeAfterCasePayload>
+        }
+        deleteMany: {
+          args: Prisma.BeforeAfterCaseDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.BeforeAfterCaseUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.BeforeAfterCaseUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BeforeAfterCasePayload>[]
+        }
+        upsert: {
+          args: Prisma.BeforeAfterCaseUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BeforeAfterCasePayload>
+        }
+        aggregate: {
+          args: Prisma.BeforeAfterCaseAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBeforeAfterCase>
+        }
+        groupBy: {
+          args: Prisma.BeforeAfterCaseGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BeforeAfterCaseGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.BeforeAfterCaseCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BeforeAfterCaseCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -3331,6 +3406,30 @@ export const ReceptionAlertScalarFieldEnum = {
 export type ReceptionAlertScalarFieldEnum = (typeof ReceptionAlertScalarFieldEnum)[keyof typeof ReceptionAlertScalarFieldEnum]
 
 
+export const BeforeAfterCaseScalarFieldEnum = {
+  id: 'id',
+  dentistId: 'dentistId',
+  serviceId: 'serviceId',
+  title: 'title',
+  diagnosis: 'diagnosis',
+  treatmentDuration: 'treatmentDuration',
+  beforeImageUrl: 'beforeImageUrl',
+  beforePublicId: 'beforePublicId',
+  afterImageUrl: 'afterImageUrl',
+  afterPublicId: 'afterPublicId',
+  consentRefId: 'consentRefId',
+  consentVerified: 'consentVerified',
+  procedureTags: 'procedureTags',
+  status: 'status',
+  moderationFeedback: 'moderationFeedback',
+  reviewedAt: 'reviewedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BeforeAfterCaseScalarFieldEnum = (typeof BeforeAfterCaseScalarFieldEnum)[keyof typeof BeforeAfterCaseScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -3645,6 +3744,20 @@ export type ListEnumPostOpInstructionStatusFieldRefInput<$PrismaModel> = FieldRe
 
 
 /**
+ * Reference to a field of type 'CaseModerationStatus'
+ */
+export type EnumCaseModerationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CaseModerationStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'CaseModerationStatus[]'
+ */
+export type ListEnumCaseModerationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CaseModerationStatus[]'>
+    
+
+
+/**
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -3839,6 +3952,7 @@ export type GlobalOmitConfig = {
   treatmentPlanPayment?: Prisma.TreatmentPlanPaymentOmit
   postOpTemplate?: Prisma.PostOpTemplateOmit
   receptionAlert?: Prisma.ReceptionAlertOmit
+  beforeAfterCase?: Prisma.BeforeAfterCaseOmit
 }
 
 /* Types for Logging */

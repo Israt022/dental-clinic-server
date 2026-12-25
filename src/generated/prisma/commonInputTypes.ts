@@ -582,6 +582,23 @@ export type EnumPostOpInstructionStatusWithAggregatesFilter<$PrismaModel = never
   _max?: Prisma.NestedEnumPostOpInstructionStatusFilter<$PrismaModel>
 }
 
+export type EnumCaseModerationStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.CaseModerationStatus | Prisma.EnumCaseModerationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.CaseModerationStatus[] | Prisma.ListEnumCaseModerationStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CaseModerationStatus[] | Prisma.ListEnumCaseModerationStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCaseModerationStatusFilter<$PrismaModel> | $Enums.CaseModerationStatus
+}
+
+export type EnumCaseModerationStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CaseModerationStatus | Prisma.EnumCaseModerationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.CaseModerationStatus[] | Prisma.ListEnumCaseModerationStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CaseModerationStatus[] | Prisma.ListEnumCaseModerationStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCaseModerationStatusWithAggregatesFilter<$PrismaModel> | $Enums.CaseModerationStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCaseModerationStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCaseModerationStatusFilter<$PrismaModel>
+}
+
 export type NestedStringFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
@@ -1107,6 +1124,23 @@ export type NestedEnumPostOpInstructionStatusWithAggregatesFilter<$PrismaModel =
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumPostOpInstructionStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumPostOpInstructionStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumCaseModerationStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.CaseModerationStatus | Prisma.EnumCaseModerationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.CaseModerationStatus[] | Prisma.ListEnumCaseModerationStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CaseModerationStatus[] | Prisma.ListEnumCaseModerationStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCaseModerationStatusFilter<$PrismaModel> | $Enums.CaseModerationStatus
+}
+
+export type NestedEnumCaseModerationStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CaseModerationStatus | Prisma.EnumCaseModerationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.CaseModerationStatus[] | Prisma.ListEnumCaseModerationStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CaseModerationStatus[] | Prisma.ListEnumCaseModerationStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCaseModerationStatusWithAggregatesFilter<$PrismaModel> | $Enums.CaseModerationStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCaseModerationStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCaseModerationStatusFilter<$PrismaModel>
 }
 
 

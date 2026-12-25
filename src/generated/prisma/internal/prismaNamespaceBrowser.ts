@@ -81,7 +81,8 @@ export const ModelName = {
   PostOpInstruction: 'PostOpInstruction',
   TreatmentPlanPayment: 'TreatmentPlanPayment',
   PostOpTemplate: 'PostOpTemplate',
-  ReceptionAlert: 'ReceptionAlert'
+  ReceptionAlert: 'ReceptionAlert',
+  BeforeAfterCase: 'BeforeAfterCase'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -649,6 +650,30 @@ export const ReceptionAlertScalarFieldEnum = {
 } as const
 
 export type ReceptionAlertScalarFieldEnum = (typeof ReceptionAlertScalarFieldEnum)[keyof typeof ReceptionAlertScalarFieldEnum]
+
+
+export const BeforeAfterCaseScalarFieldEnum = {
+  id: 'id',
+  dentistId: 'dentistId',
+  serviceId: 'serviceId',
+  title: 'title',
+  diagnosis: 'diagnosis',
+  treatmentDuration: 'treatmentDuration',
+  beforeImageUrl: 'beforeImageUrl',
+  beforePublicId: 'beforePublicId',
+  afterImageUrl: 'afterImageUrl',
+  afterPublicId: 'afterPublicId',
+  consentRefId: 'consentRefId',
+  consentVerified: 'consentVerified',
+  procedureTags: 'procedureTags',
+  status: 'status',
+  moderationFeedback: 'moderationFeedback',
+  reviewedAt: 'reviewedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BeforeAfterCaseScalarFieldEnum = (typeof BeforeAfterCaseScalarFieldEnum)[keyof typeof BeforeAfterCaseScalarFieldEnum]
 
 
 export const SortOrder = {

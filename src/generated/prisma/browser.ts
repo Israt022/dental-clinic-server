@@ -172,3 +172,8 @@ export type PostOpTemplate = Prisma.PostOpTemplateModel
  * 
  */
 export type ReceptionAlert = Prisma.ReceptionAlertModel
+/**
+ * Model BeforeAfterCase
+ * 
+ */
+export type BeforeAfterCase = Prisma.BeforeAfterCaseModel

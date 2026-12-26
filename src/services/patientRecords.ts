@@ -1,6 +1,9 @@
 import { Request, Response, Router } from "express";
 import prisma from "../lib/prisma";
+import supabaseAdmin from "../lib/supabaseAdmin";
 import authenticate from "../middleware/auth";
+
+const PRIVATE_BUCKET = "medical-files";
 
 type ToothConditionRow = {
     toothNumber: number;
@@ -52,7 +55,7 @@ router.get("/summary", async (_req: Request, res: Response) => {
                 prisma.dentalRecord.count({
                     where: {
                         patientId,
-                        recordType: { in: ["XRay", "CBCT"] },
+                        recordType: { in: ["XRay", "CBCT", "ClinicalReport"] },
                     },
                 }),
                 prisma.treatmentPlan.count({
@@ -194,7 +197,7 @@ router.get("/diagnostics", async (_req: Request, res: Response) => {
             where: {
                 patientId,
                 recordType: {
-                    in: ["XRay", "CBCT"],
+                    in: ["XRay", "CBCT", "ClinicalReport"],
                 },
             },
             orderBy: { recordedAt: "desc" },
@@ -204,6 +207,7 @@ router.get("/diagnostics", async (_req: Request, res: Response) => {
                 description: true,
                 recordType: true,
                 originalFileName: true,
+                storageKey: true,
                 mimeType: true,
                 fileSizeBytes: true,
                 recordedAt: true,
@@ -222,9 +226,25 @@ router.get("/diagnostics", async (_req: Request, res: Response) => {
             },
         });
 
+        const recordsWithUrls = await Promise.all(
+            records.map(async ({ storageKey, ...rest }) => {
+                let signedUrl: string | null = null;
+                if (storageKey) {
+                    const { data } = await supabaseAdmin.storage
+                        .from(PRIVATE_BUCKET)
+                        .createSignedUrl(storageKey, 300);
+                    signedUrl = data?.signedUrl ?? null;
+                }
+                return {
+                    ...rest,
+                    signedUrl,
+                };
+            }),
+        );
+
         return res.status(200).json({
             success: true,
-            data: records,
+            data: recordsWithUrls,
         });
     } catch (error) {
         console.error("GET DIAGNOSTIC RECORDS ERROR:", error);

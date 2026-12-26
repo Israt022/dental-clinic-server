@@ -5,7 +5,9 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = require("express");
 const prisma_1 = __importDefault(require("../lib/prisma"));
+const supabaseAdmin_1 = __importDefault(require("../lib/supabaseAdmin"));
 const auth_1 = __importDefault(require("../middleware/auth"));
+const PRIVATE_BUCKET = "medical-files";
 const router = (0, express_1.Router)();
 router.use(auth_1.default);
 const getPatientId = (res) => {
@@ -34,7 +36,7 @@ router.get("/summary", async (_req, res) => {
             prisma_1.default.dentalRecord.count({
                 where: {
                     patientId,
-                    recordType: { in: ["XRay", "CBCT"] },
+                    recordType: { in: ["XRay", "CBCT", "ClinicalReport"] },
                 },
             }),
             prisma_1.default.treatmentPlan.count({
@@ -157,7 +159,7 @@ router.get("/diagnostics", async (_req, res) => {
             where: {
                 patientId,
                 recordType: {
-                    in: ["XRay", "CBCT"],
+                    in: ["XRay", "CBCT", "ClinicalReport"],
                 },
             },
             orderBy: { recordedAt: "desc" },
@@ -167,6 +169,7 @@ router.get("/diagnostics", async (_req, res) => {
                 description: true,
                 recordType: true,
                 originalFileName: true,
+                storageKey: true,
                 mimeType: true,
                 fileSizeBytes: true,
                 recordedAt: true,
@@ -184,9 +187,22 @@ router.get("/diagnostics", async (_req, res) => {
                 },
             },
         });
+        const recordsWithUrls = await Promise.all(records.map(async ({ storageKey, ...rest }) => {
+            let signedUrl = null;
+            if (storageKey) {
+                const { data } = await supabaseAdmin_1.default.storage
+                    .from(PRIVATE_BUCKET)
+                    .createSignedUrl(storageKey, 300);
+                signedUrl = data?.signedUrl ?? null;
+            }
+            return {
+                ...rest,
+                signedUrl,
+            };
+        }));
         return res.status(200).json({
             success: true,
-            data: records,
+            data: recordsWithUrls,
         });
     }
     catch (error) {
